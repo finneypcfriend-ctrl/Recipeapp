@@ -311,6 +311,7 @@ export function libraryServings(qty: number | null, unit: string | null, item: S
     return volumeServings(qty * 8, "tbsp", parsed, item.name) ?? weightServings(qty * 113.4, parsed, item.name);
   }
   if (known === "slice") {
+    if (parsed.countUnit === "slice" && parsed.count) return qty / parsed.count;
     const slice = item.name === "bacon" ? 24 : item.name === "pepperoni" ? 2 : /cheese|mozzarella|cheddar|swiss|provolone/.test(item.name) ? 28.35 : item.name === "pork rinds" ? 14 : (PIECE_G[item.name] ?? 28);
     if (slice != null) return weightServings(qty * slice, parsed, item.name);
     return null;

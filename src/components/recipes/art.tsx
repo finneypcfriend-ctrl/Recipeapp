@@ -1,6 +1,7 @@
 import { Play } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { COURSE_EMOJI } from "@/lib/recipes/classify";
+import { recipeMediaSrc } from "@/lib/recipes/engine";
 
 const PLACEHOLDER_CLASS: Record<string, string> = {
   Main: "ph-main",
@@ -34,15 +35,20 @@ export function RecipeArt({
   eager?: boolean;
   framed?: boolean;
 }) {
+  const remote = Boolean(thumb) && /^(https?:|data:|blob:)/i.test(thumb ?? "");
+  const [src, setSrc] = useState<string | undefined>(remote ? thumb ?? undefined : undefined);
+  useEffect(() => {
+    setSrc(recipeMediaSrc(thumb) ?? undefined);
+  }, [thumb]);
   const [failed, setFailed] = useState(false);
-  const showImage = Boolean(thumb) && !failed;
+  const showImage = Boolean(src) && !failed;
   const tone = PLACEHOLDER_CLASS[course] ?? "ph-howto";
 
   return (
     <div className="relative h-full w-full overflow-hidden">
       {showImage ? (
         <img
-          src={thumb ?? undefined}
+          src={src}
           alt=""
           loading={eager ? "eager" : "lazy"}
           referrerPolicy="no-referrer"

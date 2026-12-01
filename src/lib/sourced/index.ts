@@ -104,11 +104,22 @@ export function shopLink(item: SourcedIngredient): string {
   return blob.match(/https?:\/\/[^\s)]+/)?.[0] ?? "";
 }
 
+const SEARCH_ALIASES: Record<string, string[]> = {
+  sauerkraut: ["sour kraut", "sourkraut", "sour croute", "choucroute"],
+};
+
+export function ingredientMatches(item: SourcedIngredient, needle: string): boolean {
+  const query = normalize(needle);
+  if (!query) return true;
+  if ([item.name, ingredientTitle(item), item.fullName, item.brand].some((value) => normalize(value).includes(query))) return true;
+  return (SEARCH_ALIASES[item.name.trim().toLowerCase()] ?? []).some((alias) => alias.includes(query) || query.includes(alias));
+}
+
 export function searchIngredients(query: string): SourcedIngredient[] {
   const needle = normalize(query);
   if (!needle) return [];
   return listIngredients()
-    .filter((item) => [item.name, ingredientTitle(item), item.fullName, item.brand].some((value) => normalize(value).includes(needle)))
+    .filter((item) => ingredientMatches(item, needle))
     .sort((a, b) => rank(a, needle) - rank(b, needle) || ingredientTitle(a).localeCompare(ingredientTitle(b)));
 }
 

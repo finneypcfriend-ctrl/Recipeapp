@@ -13,6 +13,8 @@ import { applyAccountPlateIngredients, plateIngredientNames } from "@/components
 import { Sheet } from "@/components/recipes/sheet";
 import { addGroupsOnDays, addMeal, addPeopleOnDays, applyPlanDefaults, copyDaysOnto, copyIntoPlan, copyMealToChips, copyPersonDays, dropDaySeat, formatDay, goalForPlanPerson, goalTargets, mealPerson, newPlanId, parsePlanHash, planFromCopy, planHash, removeMeal, setPlanDates, setPlanRange, swapPlanDays, twoPeople, type BeefChoice, type ChipTarget, type DayCopyTarget, type DaySplit, type GoalTargets, type MealPlan, type PlanBatch, type PlanPerson, type PlanRoute, type PlannedMeal, type SnackDraw } from "@/lib/plans/model";
 import { definedBatchServings } from "@/lib/plans/batch-yield";
+import { chooseLanding } from "@/lib/plans/land-day";
+import { kitchenAmount, kitchenChoices, servingsForAmount } from "@/lib/plans/kitchen";
 import { buildDayLogs, logNote } from "@/lib/plans/logs";
 import { ingredientFromServings } from "@/lib/plans/toppings";
 import { loadSupplements } from "@/lib/plans/supplements";
@@ -28,8 +30,9 @@ import { makesLabel } from "@/lib/recipes/present";
 import type { FilterState, Recipe, RecipeFile, RecipeMeta, SlimRecipe, SortKey, ThemeChoice } from "@/lib/recipes/types";
 import { annotateRecipes } from "@/lib/sourced/pair";
 import { fitRecipe, fitScaleOf, portionForDay } from "@/lib/sourced/fit";
-import { honeDay } from "@/lib/sourced/hone";
-import { mealScale, recipeFromLines, scaledMealMacros, useBeefChoice } from "@/lib/sourced/meal";
+import { fatSupplementName, coverFatGap, honeDay } from "@/lib/sourced/hone";
+import { mealScale, planMealMath, recipeFromLines, scaledMealMacros, smoothedServings, sumPlanMeals, useBeefChoice, usedLibraryServings } from "@/lib/sourced/meal";
+import { addMacros, emptyMacros, getIngredient, scaleMacros, type Macros } from "@/lib/sourced";
 
 const PAGE = 60;
 
@@ -66,6 +69,334 @@ function scaledDayLines(lines: NonNullable<PlannedMeal["lines"]>, ratio: number)
 
 function clearHone(meal: PlannedMeal): PlannedMeal {
   return { ...meal, meatTrim: undefined, sideName: undefined, sideServings: undefined, carbItem: undefined, carbScale: undefined, tweaks: undefined };
+}
+
+function cookedBatch(meal: PlannedMeal): PlannedMeal {
+  return { ...clearHone(meal), fitScale: undefined, portion: batchPortion(meal) };
+}
+
+function batchPortion(meal: PlannedMeal): number {
+  const servings = meal.batchServings && meal.batchServings > 0 ? meal.batchServings : 1;
+  return meal.batchYield && meal.batchYield > 0 ? servings / meal.batchYield : meal.portion ?? 1;
+}
+
+function batchServingCount(meal: PlannedMeal | undefined): number | null {
+  if (!meal?.batchId) return null;
+  return meal.batchServings && meal.batchServings > 0 ? meal.batchServings : 1;
+}
+
+function batchServingRows(meal: PlannedMeal | undefined, recipe: Recipe, catalog: ReadonlyMap<string, Recipe>): Array<{ name: string; servings: number }> | null {
+  if (!meal?.batchId) return null;
+  const rows = usedLibraryServings(recipe, catalog, batchPortion(meal), meal.meatTrim ?? 1, meal.carbItem, meal.carbScale, meal.tweaks);
+  if (meal.sideName && meal.sideServings) rows.push({ name: meal.sideName, servings: meal.sideServings });
+  return rows;
+}
+
+function batchServingMacros(meal: PlannedMeal, catalog: ReadonlyMap<string, Recipe>, servings: number): Macros {
+  const recipe = dayRecipe(meal, catalog);
+  if (!recipe || servings <= 0) return emptyMacros();
+  const yieldCount = meal.batchYield && meal.batchYield > 0 ? meal.batchYield : 0;
+  const current = meal.batchServings && meal.batchServings > 0 ? meal.batchServings : 1;
+  const one = yieldCount > 0 ? 1 / yieldCount : (meal.portion ?? 1) / current;
+  return scaledMealMacros(recipe, catalog, one * servings).macros;
+}
+
+function targetsLeft(targets: GoalTargets, used: Macros): GoalTargets {
+  const left = (goal: number | null, spent: number) => (goal == null ? null : Math.max(goal * 0.05, goal - spent));
+  return {
+    calories: left(targets.calories, used.calories),
+    protein: left(targets.protein, used.proteinG),
+    carbs: left(targets.carbs, used.netCarbsG),
+    fat: left(targets.fat, used.fatG),
+  };
+}
+
+function tailorRoster(plan: MealPlan, date: string, only?: Record<string, string[] | null>): Array<PlanPerson | null> {
+  if (!twoPeople(plan)) return [null];
+  const people = plan.people ?? [];
+  if (only && Object.prototype.hasOwnProperty.call(only, date)) {
+    const picked = only[date];
+    if (picked?.length) return people.filter((person) => picked.includes(person.id));
+    const seated = people.filter((person) => (plan.days[date] ?? []).some((meal) => mealPerson(meal, plan) === person.id));
+    return seated.length ? seated : people;
+  }
+  return people.filter((person) => (plan.macroDays?.[person.id] ?? []).includes(date));
+}
+
+function releaseBatchMeals(plan: MealPlan, dates: string[]): MealPlan {
+  const days = { ...plan.days };
+  let changed = false;
+  for (const date of dates) {
+    const meals = days[date];
+    if (!meals?.some((meal) => meal.batchId)) continue;
+    days[date] = meals.map((meal) => (meal.batchId ? cookedBatch(meal) : meal));
+    changed = true;
+  }
+  return changed ? { ...plan, days, updatedAt: Date.now() } : plan;
+}
+
+function tuneBatchServings(meals: PlannedMeal[], catalog: ReadonlyMap<string, Recipe>, targets: GoalTargets): { meals: PlannedMeal[]; note: string } {
+  const batches = meals.filter((meal) => meal.batchId);
+  if (!batches.length) return { meals, note: "" };
+  const base = meals.filter((meal) => !meal.batchId).reduce((sum, meal) => {
+    const math = planMealMath(meal, catalog);
+    return math ? addMacros(sum, math.macros) : sum;
+  }, emptyMacros());
+  const units = batches.map((meal) => {
+    const current = meal.batchServings && meal.batchServings > 0 ? meal.batchServings : 1;
+    const max = meal.batchYield && meal.batchYield > 0 ? meal.batchYield : Math.max(4, current);
+    return { id: meal.id, title: meal.title, current, max, per: batchServingMacros(meal, catalog, 1) };
+  });
+  const chosen = new Map(units.map((unit) => [unit.id, Math.max(0.5, Math.round(unit.current * 2) / 2)]));
+  const errorAt = () => servingGap(base, units, chosen, targets);
+  for (let pass = 0; pass < 4; pass += 1) {
+    for (const unit of units) {
+      let best = chosen.get(unit.id) ?? unit.current;
+      let bestError = errorAt();
+      const cap = Math.max(0.5, Math.round(unit.max * 2) / 2);
+      for (let servings = 0.5; servings <= cap + 1e-9; servings += 0.5) {
+        chosen.set(unit.id, Math.round(servings * 2) / 2);
+        const error = errorAt();
+        if (error + 1e-9 < bestError) {
+          bestError = error;
+          best = chosen.get(unit.id) ?? best;
+        }
+      }
+      chosen.set(unit.id, best);
+    }
+  }
+  const notes: string[] = [];
+  const next = meals.map((meal) => {
+    if (!meal.batchId) return meal;
+    const servings = chosen.get(meal.id) ?? meal.batchServings ?? 1;
+    const before = meal.batchServings && meal.batchServings > 0 ? meal.batchServings : 1;
+    if (Math.abs(servings - before) >= 0.01) notes.push(`${meal.title} set to ${servings} ${servings === 1 ? "serving" : "servings"}`);
+    return cookedBatch({ ...meal, batchServings: servings });
+  });
+  return { meals: next, note: notes.join(". ") };
+}
+
+function applyFatCover(meals: PlannedMeal[], catalog: ReadonlyMap<string, Recipe>, targets: GoalTargets, approved: readonly string[]): { meals: PlannedMeal[]; note: string } {
+  const name = fatSupplementName(approved);
+  if (!name) return { meals, note: "" };
+  const bare = meals
+    .filter((meal) => !(meal.recipeUid === "" && meal.sideName === name))
+    .map((meal) => (meal.sideName === name ? { ...meal, sideName: undefined, sideServings: undefined } : meal));
+  const summed = sumPlanMeals(bare, catalog);
+  if (!summed) return { meals: bare, note: "" };
+  const cover = coverFatGap(summed.macros, targets, approved);
+  if (!cover) return { meals: bare, note: "" };
+  const host = (["supper", "lunch", "breakfast", "snack"] as const)
+    .map((slot) => bare.find((meal) => !meal.batchId && meal.slot === slot && (meal.recipeUid || meal.plate) && meal.sideName !== cover.name && !meal.sideName))
+    .find(Boolean);
+  const note = `${cover.servings} ${cover.name} added for the remaining fat`;
+  if (!host) {
+    return {
+      meals: [...bare, { id: crypto.randomUUID(), slot: "snack", recipeUid: "", title: cover.name, versionLabel: "", meatTrim: 1, sideName: cover.name, sideServings: cover.servings, tweaks: [] }],
+      note,
+    };
+  }
+  return {
+    meals: bare.map((meal) => (meal.id === host.id ? { ...meal, sideName: cover.name, sideServings: cover.servings } : meal)),
+    note,
+  };
+}
+
+function servingGap(base: Macros, units: Array<{ id: string; per: Macros }>, chosen: Map<string, number>, targets: GoalTargets): number {
+  let macros = base;
+  for (const unit of units) macros = addMacros(macros, scaleMacros(unit.per, chosen.get(unit.id) ?? 1));
+  let error = 0;
+  const score = (value: number, target: number | null, overOnly = false) => {
+    if (target == null || target <= 0) return;
+    const diff = (value - target) / target;
+    if (overOnly && diff < 0) return;
+    error += diff * diff;
+  };
+  score(macros.calories, targets.calories);
+  score(macros.proteinG, targets.protein);
+  score(macros.fatG, targets.fat);
+  score(macros.netCarbsG, targets.carbs, true);
+  return error;
+}
+
+function weightUnit(name: string): "lb" | "oz" | "serving" {
+  const choices = kitchenChoices(name);
+  if (choices.some((choice) => choice.id === "lb")) return "lb";
+  if (choices.some((choice) => choice.id === "oz")) return "oz";
+  return "serving";
+}
+
+function weightAmount(name: string, servings: number, unit: "lb" | "oz" | "serving"): number {
+  if (unit === "serving") return servings;
+  const choice = kitchenChoices(name).find((item) => item.id === unit);
+  return choice ? kitchenAmount(servings, choice) : servings;
+}
+
+function servingsForWeight(name: string, amount: number, unit: "lb" | "oz" | "serving"): number {
+  if (unit === "serving") return amount;
+  const choice = kitchenChoices(name).find((item) => item.id === unit);
+  return choice ? servingsForAmount(amount, choice) : amount;
+}
+
+function weightSteps(current: number, unit: "lb" | "oz" | "serving"): number[] {
+  const safe = Number.isFinite(current) && current > 0 ? current : unit === "oz" ? 8 : unit === "lb" ? 0.5 : 1;
+  const values: number[] = [];
+  if (unit === "oz") {
+    const end = Math.min(32, Math.max(safe + 8, 16));
+    for (let value = 2; value <= end + 1e-9 && values.length < 20; value += 1) values.push(value);
+    return values;
+  }
+  if (unit === "serving") {
+    const end = Math.min(8, Math.max(safe * 2, 4));
+    for (let value = 0.5; value <= end + 1e-9 && values.length < 20; value += 0.5) values.push(Math.round(value * 2) / 2);
+    return values.length ? values : [1];
+  }
+  const end = Math.min(2, Math.max(safe + 1, 1.5));
+  for (let value = 0.2; value <= end + 1e-9 && values.length < 40; value += 0.05) values.push(Math.round(value * 20) / 20);
+  return values;
+}
+
+function bakePlate(meal: PlannedMeal): PlannedMeal {
+  if (!meal.plate) return meal;
+  const food = mealScale(meal);
+  const meat = food * (meal.meatTrim && meal.meatTrim > 0 ? meal.meatTrim : 1);
+  const scaleLine = (line: { name: string; servings: number }) => ({ ...line, servings: smoothedServings(line.name, line.servings * food) });
+  return {
+    ...meal,
+    fitScale: undefined,
+    portion: 1,
+    meatTrim: undefined,
+    carbItem: undefined,
+    carbScale: undefined,
+    tweaks: undefined,
+    plate: {
+      ...meal.plate,
+      beef: meal.plate.beef * meat,
+      extras: meal.plate.extras.map(scaleLine),
+      rows: meal.plate.rows.map((row) => ({ ...row, lines: row.lines.map(scaleLine) })),
+    },
+  };
+}
+
+function landDay(meals: PlannedMeal[], catalog: ReadonlyMap<string, Recipe>, targets: GoalTargets, approved: readonly string[], personId?: string): { meals: PlannedMeal[]; note: string } {
+  const fatName = fatSupplementName(approved);
+  const protein = approved.map((name) => getIngredient(name)).find((item) => item && item.perServing.proteinG >= 4);
+  const proteinName = protein?.name;
+  let working = meals.map((meal) => (meal.plate && !meal.batchId ? bakePlate(meal) : meal.batchId ? cookedBatch(meal) : meal));
+  working = working.filter((meal) => !(meal.recipeUid === "" && (meal.sideName === fatName || meal.sideName === proteinName)));
+  working = working.map((meal) => (meal.sideName === fatName || meal.sideName === proteinName ? { ...meal, sideName: undefined, sideServings: undefined } : meal));
+  const batch = working.find((meal) => meal.batchId);
+  const slots = working.flatMap((meal) => {
+    if (!meal.plate || meal.batchId || !(meal.plate.beef > 0) || !meal.plate.beefName) return [];
+    const unit = weightUnit(meal.plate.beefName);
+    const current = weightAmount(meal.plate.beefName, meal.plate.beef, unit);
+    return [{ mealId: meal.id, name: meal.plate.beefName, unit, current, choices: weightSteps(current, unit) }];
+  });
+  const chosen = new Map(slots.map((slot) => [slot.mealId, slot.current]));
+  const batchChoices = batch ? halfSteps(batch.batchServings && batch.batchServings > 0 ? batch.batchServings : 1, Math.min(8, batch.batchYield && batch.batchYield > 0 ? batch.batchYield : 4)) : [0];
+  const fatChoices = fatName ? Array.from({ length: 33 }, (_, index) => index / 4) : [0];
+  const host = working.find((meal) => slots.some((slot) => slot.mealId === meal.id)) ?? [...working].reverse().find((meal) => !meal.batchId && (meal.recipeUid || meal.plate));
+  const fatPer = fatName ? getIngredient(fatName)?.perServing : undefined;
+  const others = working.filter((meal) => meal.id !== batch?.id && !slots.some((slot) => slot.mealId === meal.id));
+  const base = others.reduce((sum, meal) => {
+    const math = planMealMath({ ...meal, sideName: undefined, sideServings: undefined }, catalog);
+    return math ? addMacros(sum, math.macros) : sum;
+  }, emptyMacros());
+  const plateAt = new Map<string, Map<number, Macros>>();
+  for (const slot of slots) {
+    const table = new Map<number, Macros>();
+    const meal = working.find((item) => item.id === slot.mealId);
+    for (const amount of slot.choices) {
+      const trial = meal?.plate ? { ...meal, sideName: undefined, sideServings: undefined, plate: { ...meal.plate, beef: servingsForWeight(slot.name, amount, slot.unit) } } : meal;
+      table.set(amount, trial ? planMealMath(trial, catalog)?.macros ?? emptyMacros() : emptyMacros());
+    }
+    plateAt.set(slot.mealId, table);
+  }
+  const batchAt = new Map<number, Macros>();
+  for (const servings of batchChoices) {
+    batchAt.set(servings, batch ? planMealMath(cookedBatch({ ...batch, batchServings: servings }), catalog)?.macros ?? emptyMacros() : emptyMacros());
+  }
+  const batches = batchChoices.map((servings) => ({ amount: servings, macros: batchAt.get(servings) ?? emptyMacros() }));
+  const eggChoices = [0, 0.5, 1, 1.5, 2, 2.5, 3];
+  let pick = chooseLanding({
+    targets,
+    base,
+    meats: [],
+    batches,
+    fats: fatChoices,
+    fatPer: fatPer ?? null,
+    eggs: eggChoices,
+    eggPer: protein?.perServing ?? null,
+  });
+  if (slots.length) {
+    for (const slot of slots) {
+      const other = slots
+        .filter((item) => item.mealId !== slot.mealId)
+        .reduce((sum, item) => addMacros(sum, plateAt.get(item.mealId)?.get(chosen.get(item.mealId) ?? item.current) ?? emptyMacros()), emptyMacros());
+      const table = plateAt.get(slot.mealId);
+      pick = chooseLanding({
+        targets,
+        base: addMacros(base, other),
+        meats: slot.choices.map((amount) => ({ amount, macros: table?.get(amount) ?? emptyMacros() })),
+        batches,
+        fats: fatChoices,
+        fatPer: fatPer ?? null,
+        eggs: eggChoices,
+        eggPer: protein?.perServing ?? null,
+      });
+      chosen.set(slot.mealId, pick.meat);
+    }
+  }
+  for (const [id, amount] of chosen) chosen.set(id, amount);
+  let best = applyLanding(working, batch?.id, pick.batch, chosen, slots, host?.id, fatName, pick.fat);
+  if (protein && pick.eggs > 0) best = [...best, supplementSnack(protein.name, pick.eggs, personId)];
+  const parts: string[] = [];
+  if (batch && best.find((meal) => meal.id === batch.id)?.batchServings !== batch.batchServings) {
+    const next = best.find((meal) => meal.id === batch.id)?.batchServings;
+    if (next) parts.push(`batch set to ${next} ${next === 1 ? "serving" : "servings"}`);
+  }
+  if (slots.length) {
+    const moved = slots.some((slot) => {
+      const next = best.find((meal) => meal.id === slot.mealId)?.plate?.beef ?? 0;
+      return Math.abs(next - servingsForWeight(slot.name, slot.current, slot.unit)) > 0.01;
+    });
+    if (moved) parts.push("plate meat adjusted");
+  }
+  const fat = best.find((meal) => meal.sideName === fatName && meal.sideServings);
+  if (fat?.sideServings && fatName) parts.push(`${fat.sideServings} ${fatName}`);
+  const eggs = best.find((meal) => meal.sideName === proteinName && meal.sideServings);
+  if (eggs?.sideServings && proteinName) parts.push(`${eggs.sideServings} ${proteinName}`);
+  const gap = pick.gap;
+  const within = gap <= 0.03 ? "Within 3% of calories, protein, and fat." : `Still ${Math.round(gap * 100)}% off the furthest target.`;
+  return { meals: best, note: [parts.join(". "), within].filter(Boolean).join(" ") };
+}
+
+function halfSteps(current: number, max: number): number[] {
+  const cap = Math.min(8, Math.max(0.5, Number.isFinite(max) ? max : 0.5, Number.isFinite(current) ? Math.min(current, 8) : 0.5));
+  const values: number[] = [];
+  for (let value = 0.5; value <= cap + 1e-9 && values.length < 16; value += 0.5) values.push(Math.round(value * 2) / 2);
+  return values.length ? values : [0.5];
+}
+
+function applyLanding(meals: PlannedMeal[], batchId: string | undefined, servings: number, chosen: Map<string, number>, slots: Array<{ mealId: string; name: string; unit: "lb" | "oz" | "serving" }>, hostId: string | undefined, fatName: string | null, fat: number): PlannedMeal[] {
+  const byId = new Map(slots.map((slot) => [slot.mealId, slot]));
+  return meals.map((meal) => {
+    if (batchId && meal.id === batchId) return cookedBatch({ ...meal, batchServings: servings });
+    let next = meal;
+    const slot = byId.get(meal.id);
+    const amount = chosen.get(meal.id);
+    if (slot && meal.plate && amount && amount > 0) {
+      next = { ...meal, plate: { ...meal.plate, beef: servingsForWeight(slot.name, amount, slot.unit) } };
+    }
+    if (fatName && hostId && meal.id === hostId) {
+      return fat > 0 ? { ...next, sideName: fatName, sideServings: fat } : { ...next, sideName: undefined, sideServings: undefined };
+    }
+    return next;
+  });
+}
+
+function supplementSnack(name: string, servings: number, personId?: string): PlannedMeal {
+  return { id: crypto.randomUUID(), slot: "snack", recipeUid: "", title: name, versionLabel: "", personId, meatTrim: 1, sideName: name, sideServings: servings, tweaks: [] };
 }
 
 function dayRecipe(meal: PlannedMeal, catalog: ReadonlyMap<string, Recipe>): Recipe | null {
@@ -111,7 +442,7 @@ function seatOf(personId?: string): { personId?: string; groupId?: string } {
   return personId ? { personId } : {};
 }
 
-async function fitInto(plan: MealPlan, dates: string[], recipes: Recipe[]): Promise<{ plan: MealPlan; note: string }> {
+async function fitInto(plan: MealPlan, dates: string[], recipes: Recipe[], only?: Record<string, string[] | null>): Promise<{ plan: MealPlan; note: string }> {
   const paired = twoPeople(plan);
   const goals = paired ? await readSavedMacroGoals() : null;
   const household = paired ? null : await readSavedMacroGoal();
@@ -121,10 +452,9 @@ async function fitInto(plan: MealPlan, dates: string[], recipes: Recipe[]): Prom
   const swaps: Array<{ date: string; mealId: string; scale?: number; portion: number; bake?: number }> = [];
   const problems: string[] = [];
   let fitted = 0;
-  const people = paired ? (plan.people ?? []) : [null];
   for (const date of dates) {
+    const people = tailorRoster(plan, date, only);
     for (const person of people) {
-      if (person && !(plan.macroDays?.[person.id] ?? []).includes(date)) continue;
       const targets = person ? goalTargets(goalForPlanPerson(goals ?? [], person)?.goals) : goalTargets(household?.goals);
       const meals = (plan.days[date] ?? []).filter((meal) => !person || mealPerson(meal, plan) === person.id);
       if (!targets) {
@@ -135,8 +465,12 @@ async function fitInto(plan: MealPlan, dates: string[], recipes: Recipe[]): Prom
         problems.push(person ? `${formatDay(date)} has no meals for ${person.name}` : `${formatDay(date)} has no meals`);
         continue;
       }
+      const batchMeals = meals.filter((meal) => meal.batchId);
+      const freeMeals = meals.filter((meal) => !meal.batchId);
+      const batchMacros = batchMeals.reduce((sum, meal) => addMacros(sum, batchServingMacros(meal, catalog, meal.batchServings && meal.batchServings > 0 ? meal.batchServings : 1)), emptyMacros());
+      const fitTargets = freeMeals.length && batchMeals.length ? targetsLeft(targets, batchMacros) : targets;
       const resolved: Array<{ id: string; slot: PlannedMeal["slot"]; calories: number; scale?: number; bake?: number }> = [];
-      for (const meal of meals) {
+      for (const meal of freeMeals) {
         const source = dayRecipe(meal, catalog);
         if (!source) continue;
         if (meal.slot === "snack") {
@@ -144,7 +478,7 @@ async function fitInto(plan: MealPlan, dates: string[], recipes: Recipe[]): Prom
           resolved.push({ id: meal.id, slot: meal.slot, calories, scale: meal.fitScale });
           continue;
         }
-        const scaled = useBeefChoice(plan.beefChoice, () => fitScaleOf(source, catalog, targets));
+        const scaled = useBeefChoice(plan.beefChoice, () => fitScaleOf(source, catalog, fitTargets));
         if ("error" in scaled) {
           problems.push(person ? `${person.name}: ${scaled.error}` : scaled.error);
           continue;
@@ -157,7 +491,7 @@ async function fitInto(plan: MealPlan, dates: string[], recipes: Recipe[]): Prom
       for (const meal of resolved) swaps.push({ date, mealId: meal.id, scale: meal.scale, portion: portions[meal.id] ?? 1, bake: meal.bake });
     }
   }
-  if (!swaps.length) return { plan, note: problems[0] || (paired ? "Check the day, then tap the person's name." : "Nothing was fitted.") };
+  if (!swaps.length) return { plan: releaseBatchMeals(plan, dates), note: problems[0] || (paired ? "Check the day, then tap the person's name." : "Nothing was fitted.") };
   const days = { ...plan.days };
   const touched = new Set(swaps.map((swap) => swap.date));
   if (!paired) {
@@ -175,10 +509,10 @@ async function fitInto(plan: MealPlan, dates: string[], recipes: Recipe[]): Prom
   }
   const extra = problems.length ? ` ${problems.join(". ")}.` : "";
   const note = `Fitted ${fitted} ${fitted === 1 ? "meal" : "meals"}${paired ? " for the marked people" : ""}.${extra}`;
-  return { plan: { ...plan, days, updatedAt: Date.now() }, note };
+  return { plan: releaseBatchMeals({ ...plan, days, updatedAt: Date.now() }, dates), note };
 }
 
-async function honeInto(plan: MealPlan, dates: string[], recipes: Recipe[]): Promise<{ plan: MealPlan; note: string }> {
+async function honeInto(plan: MealPlan, dates: string[], recipes: Recipe[], only?: Record<string, string[] | null>): Promise<{ plan: MealPlan; note: string }> {
   const paired = twoPeople(plan);
   const goals = paired ? await readSavedMacroGoals() : null;
   const household = paired ? null : await readSavedMacroGoal();
@@ -186,12 +520,11 @@ async function honeInto(plan: MealPlan, dates: string[], recipes: Recipe[]): Pro
   const notes: string[] = [];
   const days = { ...plan.days };
   let any = false;
-  const people = paired ? (plan.people ?? []) : [null];
   for (const date of dates) {
     let next = days[date] ?? [];
     let touched = false;
+    const people = tailorRoster(plan, date, only);
     for (const person of people) {
-      if (person && !(plan.macroDays?.[person.id] ?? []).includes(date)) continue;
       const targets = person ? goalTargets(goalForPlanPerson(goals ?? [], person)?.goals) : goalTargets(household?.goals);
       if (!targets) {
         notes.push(person ? `${person.name || "That person"} has no saved macro` : "No macro goal on file.");
@@ -206,7 +539,8 @@ async function honeInto(plan: MealPlan, dates: string[], recipes: Recipe[]): Pro
         id: meal.id,
         slot: meal.slot,
         recipe: dayRecipe(meal, catalog),
-        portion: mealScale(meal),
+        portion: meal.batchId ? batchPortion(meal) : mealScale(meal),
+        locked: Boolean(meal.batchId),
       }));
       const items = loadSupplements().filter((item) => item.kind === "ingredient");
       const approved = [...items.filter((item) => item.starred), ...items.filter((item) => !item.starred)].map((item) => item.name);
@@ -216,6 +550,7 @@ async function honeInto(plan: MealPlan, dates: string[], recipes: Recipe[]): Pro
         continue;
       }
       const honed = meals.map((meal) => {
+        if (meal.batchId) return cookedBatch(meal);
         const side = result.sides[meal.id];
         return {
           ...meal,
@@ -227,30 +562,35 @@ async function honeInto(plan: MealPlan, dates: string[], recipes: Recipe[]): Pro
           tweaks: result.tweaks.filter((tweak) => tweak.mealId === meal.id).map((tweak) => ({ name: tweak.name, factor: tweak.factor })),
         };
       });
-      if (result.extraEggs > 0 && result.extraName) {
+      const addSnack = (name: string, servings: number) => {
         honed.push({
           id: crypto.randomUUID(),
           slot: "snack",
           recipeUid: "",
-          title: result.extraName,
+          title: name,
           versionLabel: "",
           personId: person?.id,
           meatTrim: 1,
-          sideName: result.extraName,
-          sideServings: result.extraEggs,
+          sideName: name,
+          sideServings: servings,
           carbItem: undefined,
           carbScale: undefined,
           tweaks: [],
         });
-      }
+      };
+      if (result.extraEggs > 0 && result.extraName) addSnack(result.extraName, result.extraEggs);
+      if (result.fatSnack && result.fatSnack.servings > 0) addSnack(result.fatSnack.name, result.fatSnack.servings);
+      const landed = useBeefChoice(plan.beefChoice, () => landDay(honed, catalog, targets, approved, person?.id));
+      const finished = landed.meals.map((meal) => ({ ...meal, tailored: true }));
       if (person) {
         const ids = new Set(meals.map((meal) => meal.id));
-        next = [...next.filter((meal) => !ids.has(meal.id) && mealPerson(meal, plan) !== person.id), ...honed];
+        next = [...next.filter((meal) => !ids.has(meal.id) && mealPerson(meal, plan) !== person.id), ...finished];
       } else {
-        next = honed;
+        next = finished;
       }
       touched = true;
-      notes.push(person ? `${person.name} ${formatDay(date)}: ${result.note}` : `${formatDay(date)}: ${result.note}`);
+      const servingNote = landed.note ? ` ${landed.note}` : "";
+      notes.push(person ? `${person.name} ${formatDay(date)}: ${result.note}${servingNote}` : `${formatDay(date)}: ${result.note}${servingNote}`);
     }
     if (touched) {
       days[date] = next;
@@ -281,6 +621,7 @@ export function RecipeApp() {
   const [accountOpen, setAccountOpen] = useState(false);
   const householdEmail = useHouseholdEmail();
   const [settingsError, setSettingsError] = useState("");
+  const [backupNote, setBackupNote] = useState("");
   const [showTop, setShowTop] = useState(false);
   const [selectedUid, setSelectedUid] = useState<string | null>(null);
   const [planRoute, setPlanRoute] = useState<PlanRoute | null>(null);
@@ -518,7 +859,7 @@ export function RecipeApp() {
       });
   }, []);
 
-  const originals = useMemo(() => index.filter((recipe) => !recipe.isVersion), [index]);
+  const originals = useMemo(() => index.filter((recipe) => !recipe.isVersion && recipe.collection !== "plate-meal"), [index]);
   const versionsByBase = useMemo(() => {
     const map = new Map<string, SlimRecipe[]>();
     for (const recipe of index) {
@@ -637,6 +978,10 @@ export function RecipeApp() {
       return;
     }
     if (planRoute?.kind === "recipe") {
+      if (planRoute.menuSlot && planRoute.personId) {
+        openPlan({ kind: "edit", planId: planRoute.planId, menu: { date: planRoute.date, seat: planRoute.personId, slot: planRoute.menuSlot } });
+        return;
+      }
       if (planRoute.mealId) {
         openPlan({ kind: "day", planId: planRoute.planId, date: planRoute.date });
         return;
@@ -730,6 +1075,7 @@ export function RecipeApp() {
     await writeRecipes();
     if (!stay) openRecipe(version.uid);
     setToast(`Saved as V${number}.`);
+    return { uid: version.uid, label: `V${number}` };
   };
 
   const writeRecipes = async () => {
@@ -847,13 +1193,13 @@ export function RecipeApp() {
     return planWrite.current;
   };
 
-  const tailorCheckedDays = async (dates: string[]) => {
+  const tailorCheckedDays = async (dates: string[], only?: Record<string, string[] | null>) => {
     if (planRoute?.kind !== "edit") return "Open a plan first.";
     const plan = plansRef.current.find((item) => item.id === planRoute.planId);
     const recipes = recipeFileRef.current?.recipes;
     if (!plan || !recipes) return "That plan is not loaded.";
-    const fitted = await fitInto(plan, dates, recipes);
-    const honed = await honeInto(fitted.plan, dates, recipes);
+    const fitted = await fitInto(plan, dates, recipes, only);
+    const honed = await honeInto(fitted.plan, dates, recipes, only);
     await savePlanList((current) => current.map((item) => (item.id === plan.id ? honed.plan : item)));
     return `${fitted.note} ${honed.note}`;
   };
@@ -893,7 +1239,7 @@ export function RecipeApp() {
           updatedAt: Date.now(),
           days: {
             ...plan.days,
-            [route.date]: day.map((item) => (item.id === route.mealId ? { ...item, title: meal.title, versionLabel: meal.versionLabel, lines: meal.lines } : item)),
+            [route.date]: day.map((item) => (item.id === route.mealId ? { ...item, recipeUid: meal.recipeUid, title: meal.title, versionLabel: meal.versionLabel, lines: meal.lines } : item)),
           },
         };
       });
@@ -902,13 +1248,41 @@ export function RecipeApp() {
   };
 
   const downloadBlob = (json: string, name: string) => {
-    const blob = new Blob([json], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = name;
-    link.click();
-    URL.revokeObjectURL(url);
+    const file = new File([json], name, { type: "application/json" });
+    if (navigator.share && navigator.canShare?.({ files: [file] })) {
+      setBackupNote("Choose Save to Files.");
+      void navigator.share({ files: [file], title: name }).then(() => setBackupNote("")).catch((error: unknown) => {
+        if (error instanceof Error && error.name === "AbortError") setBackupNote("");
+      });
+      return;
+    }
+    setBackupNote("This view can’t save files. Tap •••, then Open in Browser, and tap the download there.");
+  };
+
+  const saveBackup = (file: string, name: string, type: string) => {
+    setBackupNote("Preparing the file…");
+    void fetch(publicAsset(`api/backup?file=${file}`))
+      .then((response) => {
+        if (!response.ok) throw new Error("missing");
+        return response.blob();
+      })
+      .then(async (blob) => {
+        const shared = new File([blob], name, { type });
+        if (navigator.share && navigator.canShare?.({ files: [shared] })) {
+          setBackupNote("Choose Save to Files.");
+          await navigator.share({ files: [shared], title: name });
+          setBackupNote("");
+          return;
+        }
+        setBackupNote("This view can’t save files. Tap •••, then Open in Browser, and tap the download there.");
+      })
+      .catch((error: unknown) => {
+        if (error instanceof Error && error.name === "AbortError") {
+          setBackupNote("");
+          return;
+        }
+        setBackupNote("Couldn’t save here. Tap •••, then Open in Browser, and tap the download there.");
+      });
   };
 
   const meatChoices = index.length ? MEAT_ORDER.filter((meat) => (totals.meats[meat] ?? 0) > 0 || filters.meats.includes(meat)) : MEAT_ORDER.filter((meat) => meat !== "Turkey");
@@ -1191,36 +1565,17 @@ export function RecipeApp() {
             >
               Download recipe file
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                void fetch(publicAsset("all_recipes.json"))
-                  .then((response) => response.text())
-                  .then((json) => downloadBlob(json, "all_recipes.draft1.json"));
-              }}
-              className="inline-flex h-11 items-center rounded-full border border-line px-4 text-sm font-semibold"
-            >
+            <button type="button" onClick={() => saveBackup("draft-1", "all_recipes.draft1.json", "application/json")} className="inline-flex h-11 items-center rounded-full border border-line px-4 text-sm font-semibold">
               Download Draft 1 backup
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                void fetch(publicAsset("layng-version-3.zip"))
-                  .then((response) => response.blob())
-                  .then((blob) => {
-                    const url = URL.createObjectURL(blob);
-                    const link = document.createElement("a");
-                    link.href = url;
-                    link.download = "layng-version-3.zip";
-                    link.click();
-                    URL.revokeObjectURL(url);
-                  });
-              }}
-              className="inline-flex h-11 items-center rounded-full border border-line px-4 text-sm font-semibold"
-            >
+            <button type="button" onClick={() => saveBackup("version-3", "layng-version-3.zip", "application/zip")} className="inline-flex h-11 items-center rounded-full border border-line px-4 text-sm font-semibold">
               Download Version 3
             </button>
-            <p className="text-sm text-muted">Draft 1 is the untouched original recipe file. Version 3 is a backup of the whole app from Nov 22, 2026. Versions of a recipe are saved in your recipe file as V1, V2, and so on.</p>
+            <button type="button" onClick={() => saveBackup("version-4", "layng-version-4.zip", "application/zip")} className="inline-flex h-11 items-center rounded-full border border-line px-4 text-sm font-semibold">
+              Download Version 4
+            </button>
+            {backupNote ? <p className="text-sm text-muted">{backupNote}</p> : null}
+            <p className="text-sm text-muted">Draft 1 is the untouched original recipe file. Version 3 is a backup of the whole app from Nov 22, 2026. Version 4 is the current code backup from Dec 1, 2026. Versions of a recipe are saved in your recipe file as V1, V2, and so on.</p>
           </div>
           <fieldset>
             <legend className="mb-2 text-sm font-semibold tracking-wide text-muted uppercase">Appearance</legend>
@@ -1283,7 +1638,7 @@ export function RecipeApp() {
           onOpen={openRecipe}
           titleFor={(uid) => recipeByUid.get(uid)?.title || "Recipe"}
           makesFor={(uid) => makesLabel(recipeByUid.get(uid))}
-          onNewVersion={(notes) => saveAsNewVersion(selected, linesFromRecipe(selected), notes, "")}
+          onNewVersion={(notes) => saveAsNewVersion(selected, linesFromRecipe(selected), notes, "").then(() => undefined)}
           onSave={(lines, notes, label) => saveVersion(selected, lines, notes, label)}
           onSaveAsNew={(lines, notes, label, stay) => saveAsNewVersion(selected, lines, notes, label, stay)}
           onRename={(label) => renameVersion(selected, label)}
@@ -1344,6 +1699,16 @@ export function RecipeApp() {
                       lines: lines.map((line) => ({ id: line.id, quantity: line.quantity, unit: line.unit, name: line.name })),
                     }).then(() => setToast(planRoute.mealId ? "Updated the meal. No recipe version was saved." : "Added the changed meal. No recipe version was saved."));
                   },
+                  onSaveAndAdd: async (lines) => {
+                    const saved = await saveAsNewVersion(selected, lines, selected.custom_notes ?? "", "", true);
+                    await placeOnPlan(planRoute, {
+                      recipeUid: saved.uid,
+                      title: selected.title,
+                      versionLabel: saved.label,
+                      lines: lines.map((line) => ({ id: line.id, quantity: line.quantity, unit: line.unit, name: line.name })),
+                    });
+                    setToast(`Saved as ${saved.label} and updated the meal.`);
+                  },
                 }
               : null
           }
@@ -1355,6 +1720,9 @@ export function RecipeApp() {
                 })
               : null
           }
+          startEditing={planRoute?.kind === "recipe" && planRoute.edit === true}
+          servingRows={planRoute?.kind === "recipe" && planRoute.mealId ? batchServingRows(plansRef.current.find((plan) => plan.id === planRoute.planId)?.days[planRoute.date]?.find((item) => item.id === planRoute.mealId), selected, recipeByUid) : null}
+          mealServings={planRoute?.kind === "recipe" && planRoute.mealId ? batchServingCount(plansRef.current.find((plan) => plan.id === planRoute.planId)?.days[planRoute.date]?.find((item) => item.id === planRoute.mealId)) : null}
         />
       ) : selectedUid && detailError ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-bg p-6">
@@ -1543,16 +1911,19 @@ export function RecipeApp() {
             const existing = planRoute.mealId ? plansRef.current.find((item) => item.id === planRoute.planId)?.days[planRoute.date]?.find((item) => item.id === planRoute.mealId) : undefined;
             let uid = existing?.recipeUid ?? "";
             const found = uid ? file.recipes.find((recipe) => recipe.uid === uid) : undefined;
-            if (found) {
+            const owned = found && (found.collection === "plate-meal" || found.custom_recipe);
+            if (owned && found) {
               found.title = meal.title;
+              found.collection = "plate-meal";
+              found.custom_recipe = true;
               found.ingredients = meal.lines.map((line) => ingredientFromServings(line.name, line.servings));
             } else {
-              uid = `custom-${Date.now().toString(36)}`;
+              uid = `plate-${Date.now().toString(36)}`;
               file.recipes.push({
                 uid,
                 title: meal.title,
                 custom_recipe: true,
-                collection: "custom",
+                collection: "plate-meal",
                 variant: "original",
                 favorite: false,
                 ingredients: meal.lines.map((line) => ingredientFromServings(line.name, line.servings)),
@@ -1561,15 +1932,18 @@ export function RecipeApp() {
             await writeRecipes();
             await savePlanList((current) => {
               if (!existing) return addMeal(current, planRoute.planId, planRoute.date, { slot: planRoute.slot, recipeUid: uid, title: meal.title, versionLabel: "", plate: meal.draft, personId: planRoute.personId });
+              const side = existing.sideName;
+              const kept = side ? meal.draft.extras.find((line) => line.name === side && line.servings > 0) : undefined;
+              const draft = side ? { ...meal.draft, extras: meal.draft.extras.filter((line) => line.name !== side) } : meal.draft;
               return current.map((plan) => {
                 if (plan.id !== planRoute.planId) return plan;
                 const day = plan.days[planRoute.date] ?? [];
-                return { ...plan, updatedAt: Date.now(), days: { ...plan.days, [planRoute.date]: day.map((item) => (item.id === existing.id ? { ...item, recipeUid: uid, title: meal.title, plate: meal.draft } : item)) } };
+                return { ...plan, updatedAt: Date.now(), days: { ...plan.days, [planRoute.date]: day.map((item) => (item.id === existing.id ? { ...item, recipeUid: uid, title: meal.title, plate: draft, sideName: kept ? side : undefined, sideServings: kept?.servings } : item)) } };
               });
             });
             openPlan({ kind: "day", planId: planRoute.planId, date: planRoute.date });
           }}
-          onTailorDays={(dates) => tailorCheckedDays(dates)}
+          onTailorDays={(dates, only) => tailorCheckedDays(dates, only)}
           onFitPrefs={(planId, daySplit, snackDraw) => {
             void savePlanList((current) => current.map((plan) => (plan.id === planId ? { ...plan, daySplit, snackDraw, updatedAt: Date.now() } : plan)));
           }}

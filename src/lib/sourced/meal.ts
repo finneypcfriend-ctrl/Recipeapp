@@ -1,5 +1,6 @@
 import type { BeefChoice, GoalTargets, PlannedMeal } from "@/lib/plans/model";
 import { loadPlateTemplates } from "@/lib/plans/toppings";
+import { recipeMediaSrc } from "@/lib/recipes/engine";
 import { formatAmount, formatTsp, parseAmount } from "@/lib/recipes/amount";
 import { stepGroups } from "@/lib/recipes/present";
 import type { EstimatedIngredient, IngredientObj, Recipe } from "@/lib/recipes/types";
@@ -138,7 +139,11 @@ export function planMealMath(
     let partial = false;
     let any = false;
     const plated = plateMath(meal);
-    if (plated) return plated;
+    if (plated) {
+      const side = sideMacros(meal.sideName, meal.sideServings);
+      if (!side) return plated;
+      return { macros: addMacros(plated.macros, side), partial: plated.partial };
+    }
     const stored = meal.recipeUid ? catalog.get(meal.recipeUid) : undefined;
     if (stored) {
       const basis = meal.lines?.length ? recipeFromLines(stored, meal.lines) : stored;
@@ -170,7 +175,7 @@ function plateMath(meal: { title?: string; portion?: number; fitScale?: number; 
   let any = false;
   for (const line of lines) {
     const factor = scale * (isMeatName(line.name) ? trim : 1);
-    const piece = macrosForServings(line.name, line.servings * factor);
+    const piece = macrosForServings(line.name, smoothedServings(line.name, line.servings * factor));
     if (!piece) {
       partial = true;
       continue;
@@ -352,7 +357,7 @@ function walkParts(
 }
 
 function recipePhoto(recipe: Recipe): string {
-  return recipe.image_url?.trim() || recipe.video_thumbnail_url?.trim() || "";
+  return recipeMediaSrc(recipe.image_url) || recipeMediaSrc(recipe.video_thumbnail_url) || "";
 }
 
 export function usedLibraryServings(

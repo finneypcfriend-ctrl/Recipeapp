@@ -440,6 +440,9 @@ const ALIAS_ROWS: Array<[string, string]> = [
   ["smoked salt", "smoked salt"],
   ["old bay", "old bay"],
   ["taco seasoning", "taco seasoning"],
+  ["taco sauce", "taco sauce (Smash Kitchen mild)"],
+  ["mild taco sauce", "taco sauce (Smash Kitchen mild)"],
+  ["medium taco sauce", "taco sauce (Smash Kitchen medium)"],
   ["ranch seasoning", "ranch seasoning"],
   ["poultry seasoning", "poultry seasoning"],
   ["curry powder", "curry powder"],
@@ -1807,6 +1810,7 @@ export function pairLine(item: IngredientObj | EstimatedIngredient | string): In
   if (typeof item !== "string" && (item.sourced_match != null || item.sourced_name != null)) {
     if (!item.sourced_match) return null;
     const stamped = item.sourced_name ?? null;
+    if (/\bsalt pork\b/i.test(text)) return { name: "bacon", match: "closest" };
     if (stamped === "beef bones" && !/\bbones?\b|\bmarrow\b/i.test(text)) return pairIngredient(text);
     if ((stamped === "ground pork" || stamped === "pork chop") && /pork rinds?|pork skins?/i.test(text)) return pairIngredient(text);
     if (/mini pepper|shishito|padron/i.test(text)) return { name: "mini peppers", match: "closest" };
@@ -1815,6 +1819,7 @@ export function pairLine(item: IngredientObj | EstimatedIngredient | string): In
     return { name: stamped, match: item.sourced_match };
   }
   if (/dry dipping ingredients/i.test(text)) return { name: null, match: "none" };
+  if (/\bsalt pork\b/i.test(text)) return { name: "bacon", match: "closest" };
   return pairIngredient(text);
 }
 

@@ -30,12 +30,13 @@ export const MEAT_ORDER = [
 
 export type MeatName = (typeof MEAT_ORDER)[number];
 
-export const SOURCE_ORDER = ["diabetic_chef", "cary_kelly", "ketocarnivore9", "custom"] as const;
+export const SOURCE_ORDER = ["diabetic_chef", "cary_kelly", "ketocarnivore9", "girl_come_eat", "custom"] as const;
 
 export const SOURCE_SHORT: Record<string, string> = {
   diabetic_chef: "Diabetic Chef",
   cary_kelly: "Cary Kelly",
   ketocarnivore9: "Keto Carnivore 9",
+  girl_come_eat: "Girl Come Eat",
   custom: "Custom",
 };
 
@@ -81,12 +82,12 @@ const DC_PRIORITY: Array<[string, CourseName]> = [
 
 const TITLE_GROUPS: Array<[CourseName, string[]]> = [
   ["Dessert", ["cake", "cheesecake", "cookie", "brownie", "pie", "fudge", "candy", "ice cream", "mousse", "pudding", "fat bomb", "fatbomb", "dessert", "tart", "custard", "truffle", "cobbler", "blondie"]],
-  ["Sauce & Condiment", ["sauce", "gravy", "dressing", "dip", "mayo", "mayonnaise", "aioli", "butter", "seasoning", "rub", "marinade", "salsa", "vinaigrette", "ketchup", "pesto", "chimichurri", "glaze"]],
+  ["Sauce & Condiment", ["sauce", "gravy", "dressing", "dip", "mayo", "mayonnaise", "aioli", "butter", "seasoning", "rub", "marinade", "salsa", "vinaigrette", "ketchup", "pesto", "chimichurri", "glaze", "ghee", "syrup", "dust", "hollandaise"]],
   ["Soup", ["soup", "stew", "chowder", "bisque", "chili", "broth"]],
   ["Salad", ["salad", "slaw"]],
-  ["Bread & Baking", ["bread", "bun", "roll", "biscuit", "muffin", "crust", "tortilla", "cracker", "waffle", "pancake", "bagel", "flour"]],
+  ["Bread & Baking", ["bread", "bun", "roll", "biscuit", "muffin", "crust", "tortilla", "cracker", "waffle", "pancake", "bagel", "flour", "loaf", "chaffle", "crouton"]],
   ["Breakfast", ["breakfast", "omelet", "omelette", "frittata", "quiche", "crepe", "crêpe"]],
-  ["Appetizer & Snack", ["chips", "snack", "bites", "jerky", "appetizer", "deviled", "poppers", "wings"]],
+  ["Appetizer & Snack", ["chips", "snack", "bites", "jerky", "appetizer", "deviled", "poppers", "wings", "granola"]],
 ];
 
 const PROTEIN_KEYWORDS: Array<[MeatName, string[]]> = [

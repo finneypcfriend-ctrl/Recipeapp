@@ -10,13 +10,18 @@ const TAGS: Record<string, string> = {
   mustard: "Condiment",
   "mustard (stone ground)": "Condiment",
   salsa: "Condiment",
+  "taco sauce (Smash Kitchen mild)": "Condiment",
+  "taco sauce (Smash Kitchen medium)": "Condiment",
   "sf relish": "Condiment",
   "dill relish": "Condiment",
   "cranberry orange relish": "Condiment",
   "pickles (dill chips)": "Ferments/Pickled",
   "pickled jalapeno": "Ferments/Pickled",
   "banana peppers (pickled)": "Ferments/Pickled",
+  "banana pepper rings (Vlasic)": "Ferments/Pickled",
+  "pork rinds": "Meat",
   "fermented black beans": "Ferments/Pickled",
+  sauerkraut: "Ferments/Pickled",
   acv: "Ferments/Pickled",
   "apple cider vinegar (White House)": "Ferments/Pickled",
   "tortilla (Mission zero net carb)": "Pantry",
@@ -24,6 +29,8 @@ const TAGS: Record<string, string> = {
 
 const FOOD_KEY = "recipes.ingredient-food-tags";
 const RESTOCK_KEY = "recipes.restock-tags";
+const RESTOCK_KEEP_KEY = "recipes.restock-keep-2026-12-01";
+const RESTOCK_KEEP = ["taco sauce (Smash Kitchen mild)", "taco sauce (Smash Kitchen medium)"];
 
 export function libraryTag(name: string): string | undefined {
   return TAGS[name];
@@ -67,7 +74,13 @@ export function seedRestock(names: string[]) {
 }
 
 export function restockNames(): string[] {
-  return readNames(RESTOCK_KEY);
+  const names = readNames(RESTOCK_KEY);
+  if (typeof localStorage === "undefined" || localStorage.getItem(RESTOCK_KEEP_KEY) === "1") return names;
+  const next = [...names];
+  for (const name of RESTOCK_KEEP) if (!next.includes(name)) next.push(name);
+  localStorage.setItem(RESTOCK_KEY, JSON.stringify(next));
+  localStorage.setItem(RESTOCK_KEEP_KEY, "1");
+  return next;
 }
 
 export function isRestock(name: string): boolean {

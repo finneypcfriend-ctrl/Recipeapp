@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiBackupRouteImport } from './routes/api/backup'
 import { Route as ApiBotHouseholdRouteImport } from './routes/api/bot/household'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiBackupRoute = ApiBackupRouteImport.update({
+  id: '/api/backup',
+  path: '/api/backup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiBotHouseholdRoute = ApiBotHouseholdRouteImport.update({
@@ -25,27 +31,31 @@ const ApiBotHouseholdRoute = ApiBotHouseholdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/backup': typeof ApiBackupRoute
   '/api/bot/household': typeof ApiBotHouseholdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/backup': typeof ApiBackupRoute
   '/api/bot/household': typeof ApiBotHouseholdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/backup': typeof ApiBackupRoute
   '/api/bot/household': typeof ApiBotHouseholdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/bot/household'
+  fullPaths: '/' | '/api/backup' | '/api/bot/household'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/bot/household'
-  id: '__root__' | '/' | '/api/bot/household'
+  to: '/' | '/api/backup' | '/api/bot/household'
+  id: '__root__' | '/' | '/api/backup' | '/api/bot/household'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiBackupRoute: typeof ApiBackupRoute
   ApiBotHouseholdRoute: typeof ApiBotHouseholdRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/backup': {
+      id: '/api/backup'
+      path: '/api/backup'
+      fullPath: '/api/backup'
+      preLoaderRoute: typeof ApiBackupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/bot/household': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiBackupRoute: ApiBackupRoute,
   ApiBotHouseholdRoute: ApiBotHouseholdRoute,
 }
 export const routeTree = rootRouteImport

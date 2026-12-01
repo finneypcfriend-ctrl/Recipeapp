@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AccountBar, useHouseholdEmail, useHouseholdName } from "@/components/plans/account";
 import { CookBoard, CookingPage, PrepPage } from "@/components/plans/cook";
 import { PlatePage } from "@/components/plans/plate";
-import { loadPlateTemplates, loadToppings, restorePlate, servingsFromRaw } from "@/lib/plans/toppings";
+import { loadToppings, restorePlate, servingsFromRaw } from "@/lib/plans/toppings";
 import { FindMacros } from "@/components/plans/find";
 import { AddPersonButton, PersonSelect, useSavedPeople } from "@/components/plans/people";
 import { CLOUD_EVENT, addTemplates, archiveHistory, renameHousehold, saveHistory, saveTemplates, watchHistory, watchTemplates } from "@/lib/cloud/sync";
@@ -66,7 +66,7 @@ import { formatCount } from "@/lib/recipes/format";
 import { DEFAULT_FILTERS, activeFilterCount } from "@/lib/recipes/prefs";
 import { loadSupplements, saveSupplements, type SupplementItem } from "@/lib/plans/supplements";
 import { getIngredient, searchIngredients } from "@/lib/sourced";
-import { formatGoalLine, formatGoalPercents, formatMealLine, formatSide, isMeatName, mealScale, planMealMath, plateServings, recipeFromLines, sumPlanMeals, usedIngredientLines, usedLibraryServings } from "@/lib/sourced/meal";
+import { formatGoalLine, formatGoalPercents, formatMealLine, formatSide, isMeatName, libraryServingLabel, mealScale, planMealMath, plateServings, recipeFromLines, sumPlanMeals, usedIngredientLines, usedLibraryServings } from "@/lib/sourced/meal";
 import { isVersionRecipe, versionLabelOf } from "@/lib/recipes/lines";
 import type { Recipe, FilterState, SlimRecipe, SortKey } from "@/lib/recipes/types";
 
@@ -311,7 +311,10 @@ export function Planner({
   if (route.kind === "plate") {
     const meal = route.mealId ? (plan.days[route.date] ?? []).find((item) => item.id === route.mealId) : undefined;
     const recipe = meal ? recipeByUid.get(meal.recipeUid) : undefined;
-    const initial = meal?.plate ?? (recipe ? draftFromRecipe(recipe) : undefined);
+    const stored = meal?.plate ?? (recipe ? draftFromRecipe(recipe) : undefined);
+    const initial = stored && meal?.sideName && meal.sideServings
+      ? { ...stored, extras: stored.extras.some((line) => line.name === meal.sideName) ? stored.extras.map((line) => (line.name === meal.sideName ? { ...line, servings: meal.sideServings ?? line.servings } : line)) : [...stored.extras, { name: meal.sideName, servings: meal.sideServings }] }
+      : stored;
     return <PlatePage plan={plan} date={route.date} slot={route.slot} personId={route.personId} initial={initial} initialTitle={meal?.title} back={route.back} savedId={route.savedId} plateMode={route.plateMode} onOpen={onOpen} onSave={onSavePlate} />;
   }
   return null;
@@ -1723,6 +1726,7 @@ function RangePage({
   const [defaultsOpen, setDefaultsOpen] = useState(false);
   const [copyMeal, setCopyMeal] = useState<PlannedMeal | null>(null);
   const [copyDaysOpen, setCopyDaysOpen] = useState(false);
+  const [goals, setGoals] = useState<SavedMacroGoal[]>([]);
   const [tailorIds, setTailorIds] = useState<string[]>([]);
   const [tailorOn, setTailorOn] = useState(false);
   const days = planDates(plan);
@@ -1742,6 +1746,14 @@ function RangePage({
         setTailorIds([...ids]);
         setTailorOn(Boolean(saved.tailorOn));
       }).catch(() => { setTailorIds([]); setTailorOn(false); });
+    };
+    load();
+    window.addEventListener(CLOUD_EVENT, load);
+    return () => window.removeEventListener(CLOUD_EVENT, load);
+  }, []);
+  useEffect(() => {
+    const load = () => {
+      readSavedMacroGoals().then(setGoals).catch(() => setGoals([]));
     };
     load();
     window.addEventListener(CLOUD_EVENT, load);
@@ -1945,7 +1957,7 @@ function RangePage({
           ) : null}
           <ul className="flex flex-col gap-2">
             {days.map((date) => (
-              <DayRow key={date} plan={plan} date={date} recipeByUid={recipeByUid} targets={targets} menu={menu?.date === date ? menu : undefined} onOpen={onOpen} picked={picked.includes(date)} onToggle={() => toggleDay(date)} onSelectSeat={(id) => toggleSeat(date, id)} seatOn={(id) => seatOn(date, id)} onRemoveMeal={onRemoveMeal} onAssignBatch={onAssignBatch} onRemoveSeat={(seat) => onRemoveSeat(plan.id, date, seat)} onCopyMeal={setCopyMeal} />
+              <DayRow key={date} plan={plan} date={date} recipeByUid={recipeByUid} targets={targets} goals={goals} menu={menu?.date === date ? menu : undefined} onOpen={onOpen} picked={picked.includes(date)} onToggle={() => toggleDay(date)} onSelectSeat={(id) => toggleSeat(date, id)} seatOn={(id) => seatOn(date, id)} onRemoveMeal={onRemoveMeal} onAssignBatch={onAssignBatch} onRemoveSeat={(seat) => onRemoveSeat(plan.id, date, seat)} onCopyMeal={setCopyMeal} />
             ))}
           </ul>
         </>
@@ -2684,7 +2696,11 @@ function CopySelection({
   );
 }
 
-function DayRow({ plan, date, recipeByUid, targets, menu, onOpen, picked, onToggle, onSelectSeat, seatOn, onRemoveMeal, onAssignBatch, onRemoveSeat, onCopyMeal }: { plan: MealPlan; date: string; recipeByUid: ReadonlyMap<string, Recipe>; targets: GoalTargets | null | undefined; menu?: { date: string; seat: string; slot: MealSlot }; onOpen: (route: PlanRoute) => void; picked: boolean; onToggle: () => void; onSelectSeat: (id: string) => void; seatOn: (id: string) => boolean; onRemoveMeal: (planId: string, date: string, mealId: string) => void; onAssignBatch: (planId: string, batch: PlanBatch, date: string, slot: MealSlot, servings: number, personId?: string) => void; onRemoveSeat: (seat: { kind: "person" | "group"; id: string }) => void; onCopyMeal: (meal: PlannedMeal) => void }) {
+function mealWasTailored(meal: PlannedMeal): boolean {
+  return Boolean(meal.tailored || meal.fitScale != null || meal.meatTrim != null || meal.sideName || meal.carbItem || meal.tweaks?.length);
+}
+
+function DayRow({ plan, date, recipeByUid, targets, goals, menu, onOpen, picked, onToggle, onSelectSeat, seatOn, onRemoveMeal, onAssignBatch, onRemoveSeat, onCopyMeal }: { plan: MealPlan; date: string; recipeByUid: ReadonlyMap<string, Recipe>; targets: GoalTargets | null | undefined; goals: SavedMacroGoal[]; menu?: { date: string; seat: string; slot: MealSlot }; onOpen: (route: PlanRoute) => void; picked: boolean; onToggle: () => void; onSelectSeat: (id: string) => void; seatOn: (id: string) => boolean; onRemoveMeal: (planId: string, date: string, mealId: string) => void; onAssignBatch: (planId: string, batch: PlanBatch, date: string, slot: MealSlot, servings: number, personId?: string) => void; onRemoveSeat: (seat: { kind: "person" | "group"; id: string }) => void; onCopyMeal: (meal: PlannedMeal) => void }) {
   const when = parseKey(date);
   const breakfast = mealsFor(plan, date, "breakfast");
   const lunch = mealsFor(plan, date, "lunch");
@@ -2696,16 +2712,10 @@ function DayRow({ plan, date, recipeByUid, targets, menu, onOpen, picked, onTogg
   const seated = people.length + groups.length > 0;
   const openChip = (meal: PlannedMeal, personId: string, menuSlot: MealSlot) => {
     if (meal.plate) {
-      const title = meal.title.trim().toLowerCase();
-      const saved = loadPlateTemplates()
-        .filter((item) => item.title.trim().toLowerCase() === title)
-        .sort((a, b) => (b.version || 0) - (a.version || 0))[0];
-      if (saved) {
-        onOpen({ kind: "plate", planId: plan.id, date, slot: meal.slot, mealId: meal.id, personId, back: "plan", savedId: saved.id });
-        return;
-      }
+      onOpen({ kind: "plate", planId: plan.id, date, slot: meal.slot, mealId: meal.id, personId, back: "plan" });
+      return;
     }
-    onOpen({ kind: "recipe", planId: plan.id, date, slot: meal.slot, uid: meal.recipeUid, mealId: meal.id, personId, menuSlot });
+    onOpen({ kind: "recipe", planId: plan.id, date, slot: meal.slot, uid: meal.recipeUid, mealId: meal.id, personId, menuSlot, ...(meal.lines?.length ? { edit: true } : {}) });
   };
   return (
     <li className="rounded-card border border-line bg-surface p-2">
@@ -2725,9 +2735,16 @@ function DayRow({ plan, date, recipeByUid, targets, menu, onOpen, picked, onTogg
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           {seated ? (
             <>
-              {people.map((person) => (
-                <SeatBubbles key={person.id} name={person.name} seat={person.id} startSlot={menu?.seat === person.id ? menu.slot : null} batches={plan.batches ?? []} catalog={recipeByUid} selected={seatOn(person.id)} marked={mealsFor(plan, date, undefined, person.id).some((meal) => meal.fitScale != null || meal.meatTrim != null || Boolean(meal.sideName) || Boolean(meal.carbItem) || Boolean(meal.tweaks?.length))} onSelect={() => onSelectSeat(person.id)} breakfast={mealsFor(plan, date, "breakfast", person.id)} lunch={mealsFor(plan, date, "lunch", person.id)} supper={mealsFor(plan, date, "supper", person.id)} snacks={mealsFor(plan, date, "snack", person.id)} onAdd={(slot, menuSlot) => onOpen({ kind: "add", planId: plan.id, date, slot, personId: person.id, menuSlot })} onPlate={(slot) => onOpen({ kind: "plate", planId: plan.id, date, slot, personId: person.id, back: "plan" })} onDropMeal={(mealId) => onRemoveMeal(plan.id, date, mealId)} onAssignBatch={(batch, slot, servings) => onAssignBatch(plan.id, batch, date, slot, servings, person.id)} onRemove={() => onRemoveSeat({ kind: "person", id: person.id })} onOpenMeal={(meal, menuSlot) => openChip(meal, person.id, menuSlot)} onCopyMeal={onCopyMeal} />
-              ))}
+              {people.map((person) => {
+                const mine = withBatchPortion(plan, mealsFor(plan, date, undefined, person.id), recipeByUid);
+                const marked = mine.some(mealWasTailored);
+                const personGoal = goalTargets(goalForPlanPerson(goals, person)?.goals);
+                const personMath = mine.length && recipeByUid.size ? sumPlanMeals(mine, recipeByUid, plan.beefChoice) : null;
+                const percent = marked && personMath && personGoal ? formatGoalPercents(personMath.macros, personGoal) : "";
+                return (
+                <SeatBubbles key={person.id} name={person.name} seat={person.id} percent={percent} startSlot={menu?.seat === person.id ? menu.slot : null} batches={plan.batches ?? []} catalog={recipeByUid} selected={seatOn(person.id)} marked={marked} onSelect={() => onSelectSeat(person.id)} breakfast={mealsFor(plan, date, "breakfast", person.id)} lunch={mealsFor(plan, date, "lunch", person.id)} supper={mealsFor(plan, date, "supper", person.id)} snacks={mealsFor(plan, date, "snack", person.id)} onAdd={(slot, menuSlot) => onOpen({ kind: "add", planId: plan.id, date, slot, personId: person.id, menuSlot })} onPlate={(slot) => onOpen({ kind: "plate", planId: plan.id, date, slot, personId: person.id, back: "plan" })} onDropMeal={(mealId) => onRemoveMeal(plan.id, date, mealId)} onAssignBatch={(batch, slot, servings) => onAssignBatch(plan.id, batch, date, slot, servings, person.id)} onRemove={() => onRemoveSeat({ kind: "person", id: person.id })} onOpenMeal={(meal, menuSlot) => openChip(meal, person.id, menuSlot)} onCopyMeal={onCopyMeal} />
+                );
+              })}
               {groups.map((group) => (
                 <SeatBubbles key={group.id} name={group.name} seat={`group:${group.id}`} startSlot={menu?.seat === `group:${group.id}` ? menu.slot : null} batches={plan.batches ?? []} catalog={recipeByUid} breakfast={mealsForGroup(plan, date, group.id, "breakfast")} lunch={mealsForGroup(plan, date, group.id, "lunch")} supper={mealsForGroup(plan, date, group.id, "supper")} snacks={mealsForGroup(plan, date, group.id, "snack")} onAdd={(slot, menuSlot) => onOpen({ kind: "add", planId: plan.id, date, slot, personId: `group:${group.id}`, menuSlot })} onPlate={(slot) => onOpen({ kind: "plate", planId: plan.id, date, slot, personId: `group:${group.id}`, back: "plan" })} onDropMeal={(mealId) => onRemoveMeal(plan.id, date, mealId)} onAssignBatch={(batch, slot, servings) => onAssignBatch(plan.id, batch, date, slot, servings, `group:${group.id}`)} onRemove={() => onRemoveSeat({ kind: "group", id: group.id })} onOpenMeal={(meal, menuSlot) => openChip(meal, `group:${group.id}`, menuSlot)} onCopyMeal={onCopyMeal} />
               ))}
@@ -2772,7 +2789,7 @@ function MealChip({ meal, onOpen, onRemove, onCopy }: { meal: PlannedMeal; onOpe
   );
 }
 
-function SeatBubbles({ name, seat, startSlot, batches, catalog, selected, marked, onSelect, breakfast, lunch, supper, snacks, onAdd, onPlate, onDropMeal, onAssignBatch, onRemove, onOpenMeal, onCopyMeal }: { name: string; seat: string; startSlot?: MealSlot | null; batches: PlanBatch[]; catalog: ReadonlyMap<string, Recipe>; selected?: boolean; marked?: boolean; onSelect?: () => void; breakfast: PlannedMeal[]; lunch: PlannedMeal[]; supper: PlannedMeal[]; snacks: PlannedMeal[]; onAdd: (slot: MealSlot, menuSlot: MealSlot) => void; onPlate: (slot: MealSlot) => void; onDropMeal: (mealId: string) => void; onAssignBatch: (batch: PlanBatch, slot: MealSlot, servings: number) => void; onRemove: () => void; onOpenMeal: (meal: PlannedMeal, menuSlot: MealSlot) => void; onCopyMeal?: (meal: PlannedMeal) => void }) {
+function SeatBubbles({ name, seat, percent, startSlot, batches, catalog, selected, marked, onSelect, breakfast, lunch, supper, snacks, onAdd, onPlate, onDropMeal, onAssignBatch, onRemove, onOpenMeal, onCopyMeal }: { name: string; seat: string; percent?: string; startSlot?: MealSlot | null; batches: PlanBatch[]; catalog: ReadonlyMap<string, Recipe>; selected?: boolean; marked?: boolean; onSelect?: () => void; breakfast: PlannedMeal[]; lunch: PlannedMeal[]; supper: PlannedMeal[]; snacks: PlannedMeal[]; onAdd: (slot: MealSlot, menuSlot: MealSlot) => void; onPlate: (slot: MealSlot) => void; onDropMeal: (mealId: string) => void; onAssignBatch: (batch: PlanBatch, slot: MealSlot, servings: number) => void; onRemove: () => void; onOpenMeal: (meal: PlannedMeal, menuSlot: MealSlot) => void; onCopyMeal?: (meal: PlannedMeal) => void }) {
   const [menu, setMenu] = useState<MealSlot | null>(startSlot ?? null);
   const [batchOpen, setBatchOpen] = useState(false);
   const [batchView, setBatchView] = useState<"choose" | "recipes" | "leftovers">("choose");
@@ -2812,6 +2829,7 @@ function SeatBubbles({ name, seat, startSlot, batches, catalog, selected, marked
           M<Check className="size-3" />
         </span>
       </div>
+      {percent ? <p className="mt-1 truncate pl-7 text-[11px] tabular-nums text-muted">{percent}</p> : null}
       {snacks.length ? <p className="mt-1 truncate pl-8 text-xs text-muted">Snack: {snacks.map((meal) => shortName(meal)).join(", ")}</p> : null}
       {menu ? (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 px-4 pt-4 pb-[6.4rem]" role="dialog" aria-modal="true" aria-label={`${SLOT_LABEL[menu]} for ${name}`} onClick={() => setMenu(null)}>
@@ -2977,7 +2995,7 @@ function PersonTrack({
   const goal = goalTargets(goalForPlanPerson(goals, person)?.goals);
   const macro = macroDayOn(plan, person.id, date);
   const other = (plan.people ?? []).find((item) => item.id !== person.id);
-  const tailored = meals.some((meal) => meal.fitScale != null || meal.meatTrim != null || Boolean(meal.sideName) || Boolean(meal.carbItem) || Boolean(meal.tweaks?.length));
+  const tailored = meals.some(mealWasTailored);
   const canCopy = Boolean(picked && macro && other && meals.some((meal) => meal.recipeUid));
   return (
     <div className="rounded-2xl border border-line px-2 py-2">
@@ -3161,7 +3179,7 @@ function DayPage({
             const goal = goalTargets(goalForPlanPerson(goals, person)?.goals);
             const mineWeights = dayWeights(mine, recipeByUid, plan.beefChoice);
             const plateSlot = SLOT_ORDER.find((item) => item !== "snack" && !mine.some((meal) => meal.slot === item)) ?? "supper";
-            const tailored = mine.some((meal) => meal.fitScale != null || meal.meatTrim != null || Boolean(meal.sideName) || Boolean(meal.carbItem) || Boolean(meal.tweaks?.length));
+            const tailored = mine.some(mealWasTailored);
             const shut = !openSections[person.id];
             const chosen = pickedNames.includes(person.id);
             return (
@@ -3234,7 +3252,10 @@ function DayPage({
                 {shop.lines.length ? (
                   <ul className="mt-3 flex flex-col gap-1">
                     {shop.lines.map((line) => (
-                      <li key={line} className="text-sm leading-snug">{line}</li>
+                      <li key={line.label} className="flex items-baseline justify-between gap-3 text-sm leading-snug">
+                        <span className="min-w-0">{line.label}</span>
+                        <span className="shrink-0 tabular-nums text-muted">{money(line.cost)}</span>
+                      </li>
                     ))}
                   </ul>
                 ) : null}
@@ -3330,7 +3351,7 @@ function DayMeals({
           ? plated.map((line) => {
               const item = getIngredient(line.name);
               const servings = line.servings * mealScale(meal) * (isMeatName(line.name) ? meal.meatTrim ?? 1 : 1);
-              return item ? `${line.name} · ${describeUse(item, servings)}` : line.name;
+              return item ? `${line.name} · ${libraryServingLabel(line.name, servings) ?? describeUse(item, servings)}` : line.name;
             })
           : recipe
             ? usedIngredientLines(edited ?? recipe, recipeByUid, mealScale(meal), meal.meatTrim ?? 1, meal.carbItem, meal.carbScale, meal.tweaks, plan.beefChoice)
@@ -3350,7 +3371,7 @@ function DayMeals({
               <button
                 type="button"
                 aria-label={`Edit ${meal.title}`}
-                onClick={() => onOpen({ kind: "recipe", planId: plan.id, date, slot: meal.slot, uid: meal.recipeUid, mealId: meal.id, ...who })}
+                onClick={() => onOpen({ kind: "recipe", planId: plan.id, date, slot: meal.slot, uid: meal.recipeUid, mealId: meal.id, ...who, ...(meal.lines?.length ? { edit: true } : {}) })}
                 className="absolute inset-0 z-0 rounded-card"
               />
             ) : null}
@@ -4081,7 +4102,7 @@ function SplitChip({ label, selected, onClick }: { label: string; selected: bool
   );
 }
 
-function dayShop(plan: MealPlan, date: string, catalog: ReadonlyMap<string, Recipe>): { cost: number; partial: boolean; lines: string[] } | null {
+function dayShop(plan: MealPlan, date: string, catalog: ReadonlyMap<string, Recipe>): { cost: number; partial: boolean; lines: Array<{ label: string; cost: number }> } | null {
   const meals = withBatchPortion(plan, mealsFor(plan, date), catalog);
   if (!meals.length || !catalog.size) return null;
   const totals = new Map<string, number>();
@@ -4108,9 +4129,11 @@ function dayShop(plan: MealPlan, date: string, catalog: ReadonlyMap<string, Reci
     .sort((a, b) => a[0].localeCompare(b[0]))
     .map(([name, servings]) => {
       const item = getIngredient(name);
-      return item ? `${name} · ${describeUse(item, servings)}` : name;
+      const each = item && item.price != null && item.price > 0 && item.servingsPerPackage && item.servingsPerPackage > 0 ? item.price / item.servingsPerPackage : item?.costPerServing ?? item?.perServing.cost ?? 0;
+      return { label: item ? `${name} · ${libraryServingLabel(name, servings) ?? describeUse(item, servings)}` : name, cost: each * servings };
     });
-  return { cost: math?.macros.cost ?? 0, partial: Boolean(math?.partial), lines };
+  const cost = lines.reduce((sum, line) => sum + line.cost, 0);
+  return { cost, partial: Boolean(math?.partial) || lines.some((line) => !getIngredient(line.label.split(" · ")[0] ?? "")), lines };
 }
 
 function dayWeights(meals: PlannedMeal[], catalog: ReadonlyMap<string, Recipe>, beef?: BeefChoice): string {

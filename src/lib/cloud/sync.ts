@@ -158,7 +158,11 @@ function isRemoteGoal(value: unknown): value is SavedMacroGoal {
 
 async function applyRemote(data: RemoteRecord) {
   await muteCloud(async () => {
-    if (Array.isArray(data.plans)) await writePlans((data.plans as MealPlan[]).map((plan) => plan.people?.some((person) => person.name.trim().toLowerCase() === "bethany") ? { ...plan, people: plan.people.map((person) => person.name.trim().toLowerCase() === "bethany" ? { ...person, name: "Beth" } : person) } : plan));
+    if (Array.isArray(data.plans)) {
+      const incoming = (data.plans as MealPlan[]).map((plan) => plan.people?.some((person) => person.name.trim().toLowerCase() === "bethany") ? { ...plan, people: plan.people.map((person) => person.name.trim().toLowerCase() === "bethany" ? { ...person, name: "Beth" } : person) } : plan);
+      if (incoming.length > 0) await writePlans(incoming);
+      for (const listener of planListeners) listener(incoming);
+    }
     if (Array.isArray(data.groceryLists)) await writeGroceryLists(data.groceryLists);
     if (Array.isArray(data.macroGoals)) await writeSavedMacroGoals(data.macroGoals.filter(isRemoteGoal));
     else if (data.macroGoal && typeof data.macroGoal === "object" && !Array.isArray(data.macroGoal)) await writeSavedMacroGoal(data.macroGoal as SavedMacroGoal);
@@ -174,9 +178,6 @@ async function applyRemote(data: RemoteRecord) {
     if (data.planDefaults && typeof data.planDefaults === "object" && typeof (data.planDefaults as PlanDefaults).peopleOn === "boolean") await writePlanDefaults(data.planDefaults as PlanDefaults);
     if (Array.isArray(data.macroLogs)) await writeMacroLogs(data.macroLogs.filter((entry): entry is MacroLog => !!entry && typeof entry === "object" && typeof (entry as MacroLog).id === "string" && typeof (entry as MacroLog).date === "string" && typeof (entry as MacroLog).personId === "string"));
   });
-  if (Array.isArray(data.plans)) {
-    for (const listener of planListeners) listener(data.plans as MealPlan[]);
-  }
   window.dispatchEvent(new Event(CLOUD_EVENT));
 }
 
@@ -184,6 +185,12 @@ export function startHouseholdSync() {
   if (started || typeof window === "undefined") return;
   started = true;
   setCloudSink((patch) => {
+    if (Array.isArray(patch.plans) && patch.plans.length === 0) {
+      const rest = { ...patch };
+      delete rest.plans;
+      if (Object.keys(rest).length) push(rest);
+      return;
+    }
     push(patch);
   });
   void client()
@@ -215,11 +222,10 @@ export function startHouseholdSync() {
           if (token !== generation) return;
           try {
             const existing = await getDoc(ref);
-            const remote = existing.data();
             const local = await localMemory();
             if (token !== generation) return;
-            if (!hasHouseholdData(remote) && (hasHouseholdData(local) || !existing.exists())) {
-              const payload = stamp(local);
+            if (!existing.exists() && hasHouseholdData(local)) {
+              const payload = stamp(local.plans.length ? local : { ...local, plans: undefined });
               await setDoc(ref, payload);
               lastWriteAt = payload.updatedAt;
             }

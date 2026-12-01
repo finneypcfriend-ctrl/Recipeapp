@@ -9,7 +9,7 @@ import { formatAmount } from "@/lib/recipes/amount";
 import type { Recipe, SlimRecipe } from "@/lib/recipes/types";
 import { packageMeasure, parentBuy, parentPackage } from "@/lib/plans/grocery";
 import { COURSE_ORDER, MEAT_ORDER, SOURCE_ORDER, SOURCE_SHORT, meatLabel } from "@/lib/recipes/classify";
-import { getIngredient, ingredientTitle, listIngredients, searchIngredients, shopLink, type SourcedIngredient } from "@/lib/sourced";
+import { getIngredient, ingredientMatches, ingredientTitle, listIngredients, searchIngredients, shopLink, type SourcedIngredient } from "@/lib/sourced";
 
 export function RecipeLibrary({
   recipes,
@@ -140,7 +140,7 @@ export function IngredientLibrary({ onClose }: { onClose: () => void }) {
   const lists = USE_TAGS.map((id) => ({ id, label: LIST_LABEL[id] ?? id, names: namesOnList(id, saved) }));
   const listed = listFilter ? rows.filter((item) => lists.find((list) => list.id === listFilter)?.names.includes(item.name)) : rows;
   const visible = needle
-    ? listed.filter((item) => [item.name, ingredientTitle(item), item.fullName, item.brand].some((value) => value.toLowerCase().includes(needle)))
+    ? listed.filter((item) => ingredientMatches(item, needle))
     : listed;
   const groups = listFilter ? groupPlateNames(visible.map((item) => item.name)) : [];
 

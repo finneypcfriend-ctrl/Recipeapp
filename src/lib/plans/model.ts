@@ -39,6 +39,8 @@ export interface PlannedMeal {
   batchServings?: number;
   /** How many of those servings the batch makes. One meal serving is 1 / this of the pot. */
   batchYield?: number;
+  /** Set after Tailor runs for this meal. The plan row uses it for the macro mark. */
+  tailored?: boolean;
 }
 
 /** How two meals share a day, in meal order. 25/75 gives the earlier meal the smaller share. */
@@ -111,7 +113,7 @@ export type PlanRoute =
   | { kind: "day"; planId: string; date: string }
   | { kind: "add"; planId: string; date: string; slot: MealSlot; personId?: string; menuSlot?: MealSlot }
   | { kind: "plate"; planId: string; date: string; slot: MealSlot; mealId?: string; personId?: string; back?: "plan"; savedId?: string; plateMode?: "edit" | "version" }
-  | { kind: "recipe"; planId: string; date: string; slot: MealSlot; uid: string; mealId?: string; personId?: string; menuSlot?: MealSlot }
+  | { kind: "recipe"; planId: string; date: string; slot: MealSlot; uid: string; mealId?: string; personId?: string; menuSlot?: MealSlot; edit?: boolean }
   | { kind: "shop"; planIds: string[] }
   | { kind: "restock" }
   | { kind: "groceries" }
@@ -371,8 +373,10 @@ export function parsePlanHash(hash: string): PlanRoute | null {
       if (isMealSlot(picked)) menuSlot = picked;
       rest = rest.slice(0, -2);
     }
-    if (rest[6] === "meal" && rest[7]) return { kind: "recipe", planId, date, slot, uid: rest[5], mealId: rest[7], personId, ...(menuSlot ? { menuSlot } : {}) };
-    return { kind: "recipe", planId, date, slot, uid: rest.slice(5).join("/"), personId, ...(menuSlot ? { menuSlot } : {}) };
+    const edit = rest.includes("edited");
+    if (edit) rest = rest.filter((part) => part !== "edited");
+    if (rest[6] === "meal" && rest[7]) return { kind: "recipe", planId, date, slot, uid: rest[5], mealId: rest[7], personId, ...(menuSlot ? { menuSlot } : {}), ...(edit ? { edit: true } : {}) };
+    return { kind: "recipe", planId, date, slot, uid: rest.slice(5).join("/"), personId, ...(menuSlot ? { menuSlot } : {}), ...(edit ? { edit: true } : {}) };
   }
   return { kind: "add", planId, date, slot, personId };
 }
@@ -411,7 +415,8 @@ export function planHash(route: PlanRoute): string {
   }
   const meal = route.mealId ? `/meal/${encodeURIComponent(route.mealId)}` : "";
   const menuBit = route.menuSlot ? `/menu/${route.menuSlot}` : "";
-  return `#/plan/${encodeURIComponent(route.planId)}/${route.date}/add/${route.slot}/recipe/${encodeURIComponent(route.uid)}${meal}${menuBit}${person}`;
+  const editBit = route.edit ? "/edited" : "";
+  return `#/plan/${encodeURIComponent(route.planId)}/${route.date}/add/${route.slot}/recipe/${encodeURIComponent(route.uid)}${meal}${editBit}${menuBit}${person}`;
 }
 
 export function todayKey(now = new Date()): string {

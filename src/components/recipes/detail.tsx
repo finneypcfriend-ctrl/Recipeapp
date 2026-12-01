@@ -1,8 +1,9 @@
 import { ArrowLeft, ChevronLeft, ChevronRight, CopyPlus, ExternalLink, Pencil, Scale, Star, Trash2 } from "lucide-react";
 import { useEffect, useState, type TouchEvent } from "react";
 import { RecipeArt } from "@/components/recipes/art";
+import { PlanMealEditor, PlanMealView } from "@/components/plans/plate";
 import { RecipeEditor } from "@/components/recipes/editor";
-import { meatLabel } from "@/lib/recipes/classify";
+import { courseOf, meatLabel } from "@/lib/recipes/classify";
 import { libraryMeats } from "@/lib/plans/grocery";
 import { formatAmount, parseAmount, scaleRatio } from "@/lib/recipes/amount";
 import { formatPublished } from "@/lib/recipes/format";
@@ -34,6 +35,9 @@ export function RecipeDetail({
   addAction,
   resumeLines,
   catalog,
+  startEditing,
+  servingRows,
+  mealServings,
 }: {
   recipe: Recipe;
   slim: SlimRecipe;
@@ -48,7 +52,7 @@ export function RecipeDetail({
   makesFor: (uid: string) => string;
   onNewVersion: (notes: string) => Promise<void>;
   onSave: (lines: EditableLine[], notes: string, label: string) => Promise<void>;
-  onSaveAsNew: (lines: EditableLine[], notes: string, label: string, stay?: boolean) => Promise<void>;
+  onSaveAsNew: (lines: EditableLine[], notes: string, label: string, stay?: boolean) => Promise<void | { uid: string; label: string }>;
   onRename: (label: string) => Promise<void>;
   onDelete: () => Promise<void>;
   onNotes: (notes: string) => Promise<void>;
@@ -57,6 +61,9 @@ export function RecipeDetail({
   addAction?: { label: string; onClick: () => void; onApply?: (lines: EditableLine[]) => void; onSaveAndAdd?: (lines: EditableLine[]) => void } | null;
   resumeLines?: EditableLine[] | null;
   catalog: ReadonlyMap<string, Recipe>;
+  startEditing?: boolean;
+  servingRows?: Array<{ name: string; servings: number }> | null;
+  mealServings?: number | null;
 }) {
   const videos = videoLinks(recipe);
   const groups = ingredientGroups(recipe);
@@ -79,6 +86,8 @@ export function RecipeDetail({
   const [versionName, setVersionName] = useState(slim.versionLabel);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [tool, setTool] = useState<"rebalance" | "edit" | null>(null);
+  const [plateEdit, setPlateEdit] = useState(false);
+  const [mealView, setMealView] = useState(Boolean(startEditing || servingRows));
   const isVersion = slim.isVersion;
 
   useEffect(() => {
@@ -504,7 +513,7 @@ export function RecipeDetail({
           </p>
           {addAction ? (
             <div className="sticky bottom-3 flex flex-col gap-2">
-              <button type="button" onClick={() => { startMode("rebalance"); setTool("rebalance"); }} className="h-11 w-full rounded-full border border-line bg-surface text-sm font-semibold">
+              <button type="button" onClick={() => (addAction.onApply ? setPlateEdit(true) : (startMode("rebalance"), setTool("rebalance")))} className="h-11 w-full rounded-full border border-line bg-surface text-sm font-semibold">
                 Rebalance/edit
               </button>
               <button type="button" onClick={addAction.onClick} className="h-11 w-full rounded-full bg-tomato text-sm font-semibold text-tomato-ink">
@@ -514,7 +523,50 @@ export function RecipeDetail({
           ) : null}
         </div>
       </div>
-      {tool && addAction ? (
+      {mealView && !plateEdit ? (
+        <PlanMealView
+          title={recipe.title || "Meal"}
+          lines={draft.length ? draft : linesFromRecipe(recipe)}
+          originalLines={servingRows ? undefined : linesFromRecipe(recipe)}
+          rows={servingRows ?? undefined}
+          servings={mealServings}
+          onBack={onClose}
+          onEdit={servingRows ? undefined : () => setPlateEdit(true)}
+          onRecipe={(pick) => {
+            if (pick) {
+              const found = (pick.uid ? catalog.get(pick.uid) : undefined) ?? [...catalog.values()].find((item) => item.title === pick.title);
+              if (found && found.uid !== recipe.uid) {
+                onOpen(found.uid);
+                return;
+              }
+            }
+            setMealView(false);
+          }}
+        />
+      ) : null}
+      {plateEdit && addAction?.onApply ? (
+        <PlanMealEditor
+          title={recipe.title || "Meal"}
+          lines={(draft.length ? draft : linesFromRecipe(recipe))}
+          originalLines={linesFromRecipe(recipe)}
+          saveLabel={addAction.label}
+          sides={[...catalog.values()].filter((item) => item.title && item.variant !== "version").map((item) => ({ uid: item.uid, title: item.title, course: courseOf(item) }))}
+          linesFor={(uid) => {
+            const found = catalog.get(uid);
+            return found ? linesFromRecipe(found) : [];
+          }}
+          onBack={() => setPlateEdit(false)}
+          onSave={(lines) => {
+            setDraft(lines);
+            addAction.onApply?.(lines);
+          }}
+          onSaveVersion={addAction.onSaveAndAdd ? (lines) => {
+            setDraft(lines);
+            void addAction.onSaveAndAdd?.(lines);
+          } : undefined}
+        />
+      ) : null}
+      {tool && addAction && !addAction.onApply ? (
         <div className="fixed inset-0 z-[60] overflow-y-auto bg-black/60 p-3" role="dialog" aria-modal="true" aria-label="Rebalance and edit">
           <div className="mx-auto flex w-full max-w-lg flex-col gap-3">
             <div className="flex gap-2">

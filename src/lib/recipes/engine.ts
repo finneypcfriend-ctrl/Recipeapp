@@ -9,6 +9,14 @@ export function publicAsset(path: string): string {
   return `${prefix}/${clean}`;
 }
 
+/** Remote photos stay as-is. Files saved with the app are served from public/. */
+export function recipeMediaSrc(url: string | null | undefined): string | null {
+  const value = url?.trim();
+  if (!value) return null;
+  if (/^(https?:|data:|blob:)/i.test(value)) return value;
+  return publicAsset(value);
+}
+
 export function peekRecipeCount(json: string): number | null {
   const match = json.slice(0, 1200).match(/"recipe_count"\s*:\s*(\d+)/);
   return match ? Number(match[1]) : null;

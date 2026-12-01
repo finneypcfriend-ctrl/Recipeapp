@@ -26,6 +26,8 @@ export interface HoneMeal {
   slot: MealSlot;
   recipe: Recipe | null;
   portion: number;
+  /** Already cooked, such as a batch serving. Ingredients stay put. */
+  locked?: boolean;
 }
 
 export interface HoneSide {
@@ -52,6 +54,7 @@ export interface HoneResult {
   tweaks: HoneTweak[];
   extraEggs: number;
   extraName: string;
+  fatSnack: HoneSide | null;
   note: string;
 }
 
@@ -64,10 +67,11 @@ export function honeDay(
   if (!targets || (targets.calories == null && targets.protein == null && targets.fat == null && targets.carbs == null)) return { error: "No macro goal on file." };
   const real = meals.filter((meal) => meal.recipe);
   if (!real.length) return { error: "That day has no meals to hone." };
+  const flexible = real.filter((meal) => !meal.locked);
   const trims: Record<string, number> = {};
   for (const meal of real) trims[meal.id] = 1;
   const converted: HoneTweak[] = [];
-  for (const meal of real) {
+  for (const meal of flexible) {
     if (!meal.recipe || meal.slot === "snack") continue;
     for (const tweak of eggSnapTweaks(meal.recipe, catalog, meal.portion, 1)) {
       converted.push({ mealId: meal.id, name: tweak.name, factor: tweak.factor });
@@ -79,12 +83,12 @@ export function honeDay(
     }
   }
   const base = total(real, catalog, trims, {}, null, "", 0, converted);
-  if (targets.protein != null && base.proteinG > targets.protein * (1 + TOLERANCE)) {
+  if (flexible.length && targets.protein != null && base.proteinG > targets.protein * (1 + TOLERANCE)) {
     let bestFactor = 1;
     let bestError = relative(base.proteinG, targets.protein);
     for (let step = 1; step <= 60; step += 1) {
       const factor = Math.round((1 - step * 0.01) * 1000) / 1000;
-      for (const meal of real) trims[meal.id] = factor;
+      for (const meal of flexible) trims[meal.id] = factor;
       const macros = total(real, catalog, trims, {}, null, "", 0, converted);
       const error = relative(macros.proteinG, targets.protein);
       if (error + 1e-9 < bestError) {
@@ -92,10 +96,10 @@ export function honeDay(
         bestFactor = factor;
       }
     }
-    for (const meal of real) trims[meal.id] = bestFactor;
+    for (const meal of flexible) trims[meal.id] = bestFactor;
   }
   const trimmed = total(real, catalog, trims, {}, null, "", 0, converted);
-  const carbCut = cutCarbs(real, catalog, trims, trimmed, targets, converted);
+  const carbCut = cutCarbs(real, flexible, catalog, trims, trimmed, targets, converted);
   const cut = total(real, catalog, trims, {}, carbCut, "", 0, converted);
   let extraEggs = 0;
   let extraName = "";
@@ -109,10 +113,12 @@ export function honeDay(
   const sides: Record<string, HoneSide> = {};
   let fatServings = 0;
   let fatName = "";
+  let fatSnack: HoneSide | null = null;
   if (fat && (short(withProtein.fatG, targets.fat) || short(withProtein.calories, targets.calories))) {
     fatServings = bestServings(withProtein, fat.name, fat.perServing, targets, 12, servingStep(fat));
     fatName = fat.name;
-    spread(real, sides, fat.name, fatServings);
+    if (flexible.length) spread(flexible, sides, fat.name, fatServings);
+    else if (fatServings > 0) fatSnack = { name: fat.name, servings: fatServings };
   }
   return {
     trims,
@@ -121,21 +127,23 @@ export function honeDay(
     tweaks: converted,
     extraEggs,
     extraName,
-    note: honeNote(trims, carbCut, fatName, fatServings, extraName, extraEggs, real.length),
+    fatSnack,
+    note: honeNote(trims, carbCut, fatName, fatServings, extraName, extraEggs, flexible.length, real.some((meal) => meal.locked), Boolean(fatSnack)),
   };
 }
 
 function cutCarbs(
   meals: HoneMeal[],
+  adjustable: HoneMeal[],
   catalog: ReadonlyMap<string, Recipe>,
   trims: Record<string, number>,
   trimmed: Macros,
   targets: GoalTargets,
   tweaks: HoneTweak[],
 ): HoneCarbCut | null {
-  if (targets.carbs == null || trimmed.netCarbsG <= targets.carbs * (1 + TOLERANCE)) return null;
+  if (!adjustable.length || targets.carbs == null || trimmed.netCarbsG <= targets.carbs * (1 + TOLERANCE)) return null;
   let bestLine: { mealId: string; name: string; net: number } | null = null;
-  for (const meal of meals) {
+  for (const meal of adjustable) {
     if (!meal.recipe) continue;
     const top = topCarbLine(meal.recipe, catalog, meal.portion, trims[meal.id] ?? 1);
     if (!top) continue;
@@ -201,6 +209,38 @@ function pickFat(approved: readonly string[]) {
     if (per.fatG >= 8 && per.proteinG < 2 && per.netCarbsG < 2) return item;
   }
   return undefined;
+}
+
+/** Enough of the first real fat supplement to close a fat or calorie gap. A few percent over on calories is allowed so a short fat day is not left short. */
+export function coverFatGap(base: Macros, targets: GoalTargets, approved: readonly string[]): HoneSide | null {
+  const fat = pickFat(approved);
+  if (!fat) return null;
+  const fatShort = targets.fat != null && base.fatG < targets.fat * (1 - TOLERANCE);
+  const calorieShort = targets.calories != null && base.calories < targets.calories * (1 - TOLERANCE);
+  if (!fatShort && !calorieShort) return null;
+  let best = 0;
+  let bestError = gapError(base, targets);
+  for (let index = 1; index <= 24; index += 1) {
+    const servings = index / 2;
+    const shown = smoothedServings(fat.name, servings);
+    const next = addMacros(base, scaleMacros(fat.perServing, shown));
+    if (targets.calories && next.calories > targets.calories * 1.08) continue;
+    const error = gapError(next, targets);
+    if (error + 1e-9 < bestError) {
+      bestError = error;
+      best = shown;
+    }
+  }
+  if (best <= 0 && fatShort && targets.fat && fat.perServing.fatG > 0) {
+    const shown = smoothedServings(fat.name, Math.max(0.5, (targets.fat - base.fatG) / fat.perServing.fatG));
+    const next = addMacros(base, scaleMacros(fat.perServing, shown));
+    if (!targets.calories || next.calories <= targets.calories * 1.08) best = shown;
+  }
+  return best > 0 ? { name: fat.name, servings: best } : null;
+}
+
+export function fatSupplementName(approved: readonly string[]): string | null {
+  return pickFat(approved)?.name ?? null;
 }
 
 function pickProtein(approved: readonly string[], base: Macros, targets: GoalTargets) {
@@ -286,13 +326,15 @@ function spread(meals: HoneMeal[], sides: Record<string, HoneSide>, name: string
   });
 }
 
-function honeNote(trims: Record<string, number>, carbCut: HoneCarbCut | null, fatName: string, fatServings: number, proteinName: string, proteinServings: number, meals: number): string {
+function honeNote(trims: Record<string, number>, carbCut: HoneCarbCut | null, fatName: string, fatServings: number, proteinName: string, proteinServings: number, meals: number, locked: boolean, fatSnack: boolean): string {
   const factors = Object.values(trims).filter((factor) => factor < 0.999);
   const parts: string[] = [];
   if (factors.length) parts.push(`Meat trimmed to ${Math.round(factors[0] * 100)}% on each meal`);
   if (carbCut) parts.push(`${carbCut.name} cut to ${Math.round(carbCut.factor * 100)}% for net carbs`);
   if (proteinServings > 0) parts.push(`${formatShare(proteinServings)} ${proteinName} added as a snack`);
-  if (fatServings > 0) parts.push(`${formatShare(fatServings)} ${fatName} split across ${meals} ${meals === 1 ? "item" : "items"}`);
+  if (fatServings > 0 && fatSnack) parts.push(`${formatShare(fatServings)} ${fatName} added as a snack`);
+  else if (fatServings > 0) parts.push(`${formatShare(fatServings)} ${fatName} split across ${meals} ${meals === 1 ? "item" : "items"}`);
+  if (locked) parts.push("A cooked batch keeps its ingredients. Only its serving count can change");
   if (!parts.length) return "Already within a couple of points. Nothing added.";
   return `${parts.join(". ")}.`;
 }
