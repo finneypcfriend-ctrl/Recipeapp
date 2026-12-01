@@ -31,6 +31,23 @@ export function CookBoard({
   return (
     <>
       <CookLegend />
+      {(plan.batches ?? []).length ? (
+        <section className="flex flex-col gap-2">
+          <h3 className="font-display text-lg font-semibold">Batches to make</h3>
+          <div className="flex flex-col gap-1">
+            {(plan.batches ?? []).map((batch) => {
+              const id = `batch:${batch.id}`;
+              const on = picked.includes(id);
+              return (
+                <button key={batch.id} type="button" aria-pressed={on} onClick={() => toggle(id)} className={`min-h-11 w-full rounded-2xl border px-3 py-2 text-left text-sm font-semibold ${on ? "border-tomato bg-tomato text-tomato-ink" : "border-line bg-chip"}`}>
+                  {batch.title}
+                  {batch.yieldAmount ? ` · ${batch.yieldAmount} ${batch.yieldUnit || ""}` : ""}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
       <p className="text-sm text-muted">Tap the meals and snacks to cook. Names stay plain. Red means picked for prep or cook.</p>
       <ul className="flex flex-col gap-2">
         {days.map((date) => {
@@ -207,11 +224,14 @@ function IngredientFolders({ groups, startOpen, label }: { groups: Array<{ categ
 function gatherGroups(plan: MealPlan, catalog: ReadonlyMap<string, Recipe>, mealIds: string[]): Array<{ category: string; lines: string[] }> {
   const wanted = new Set(mealIds);
   const hits: Array<{ who: string; recipeKey: string; date: string; servings: Map<string, number> }> = [];
+  const batchIds = new Set<string>();
   for (const date of planDates(plan)) {
     for (const meal of plan.days[date] ?? []) {
       if (!wanted.has(meal.id)) continue;
+      if (meal.batchId) batchIds.add(meal.batchId);
+      for (const topping of meal.toppings ?? []) if (topping.batchId) batchIds.add(topping.batchId);
       const servings = new Map<string, number>();
-      const recipe = meal.recipeUid ? catalog.get(meal.recipeUid) : undefined;
+      const recipe = meal.recipeUid && !meal.batchId && meal.portion !== 0 ? catalog.get(meal.recipeUid) : undefined;
       if (recipe) {
         const basis = meal.lines?.length ? recipeFromLines(recipe, meal.lines) : recipe;
         for (const row of usedLibraryServings(basis, catalog, mealScale(meal), meal.meatTrim ?? 1, meal.carbItem, meal.carbScale, meal.tweaks, plan.beefChoice)) {
@@ -219,11 +239,16 @@ function gatherGroups(plan: MealPlan, catalog: ReadonlyMap<string, Recipe>, meal
         }
       }
       if (meal.sideName && meal.sideServings) servings.set(meal.sideName, (servings.get(meal.sideName) ?? 0) + meal.sideServings);
+      for (const topping of meal.toppings ?? []) {
+        if (topping.batchId || topping.recipeUid || !topping.libraryName) continue;
+        servings.set(topping.libraryName, (servings.get(topping.libraryName) ?? 0) + topping.amount);
+      }
       const personId = mealPerson(meal, plan);
       const who = plan.people?.find((person) => person.id === personId)?.name || "You";
       hits.push({ who, recipeKey: `${date}\0${meal.recipeUid || meal.title}`, date, servings });
     }
   }
+  for (const id of mealIds) if (id.startsWith("batch:")) batchIds.add(id.slice("batch:".length));
   const people = [...new Set(hits.map((hit) => hit.who))];
   const split = people.length > 1;
   const totals = new Map<string, Map<string, number>>();
@@ -244,6 +269,15 @@ function gatherGroups(plan: MealPlan, catalog: ReadonlyMap<string, Recipe>, meal
     for (const hit of group) {
       const bucket = shared ? "both" : split ? hit.who : "";
       for (const [name, servings] of hit.servings) add(bucket, name, servings);
+    }
+  }
+  for (const batchId of batchIds) {
+    const batch = (plan.batches ?? []).find((item) => item.id === batchId);
+    const recipe = batch ? catalog.get(batch.recipeUid) : undefined;
+    if (!batch || !recipe) continue;
+    const scale = batch.scale && batch.scale > 0 ? batch.scale : 1;
+    for (const row of usedLibraryServings(recipe, catalog, scale, 1, undefined, undefined, undefined, plan.beefChoice)) {
+      add("", row.name, row.servings);
     }
   }
   const cards: Array<{ category: string; lines: string[] }> = [];

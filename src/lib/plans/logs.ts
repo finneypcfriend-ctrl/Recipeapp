@@ -38,7 +38,7 @@ export function buildDayLogs(plan: MealPlan, dates: string[], catalog: ReadonlyM
     for (const person of people) {
       const meals = (plan.days[date] ?? []).filter((meal) => !person || mealPerson(meal, plan) === person.id);
       if (!meals.some((meal) => meal.recipeUid || meal.title)) continue;
-      const math = catalog.size ? sumPlanMeals(meals, catalog, plan.beefChoice) : null;
+      const math = catalog.size ? sumPlanMeals(meals, catalog, plan.beefChoice, plan.batches) : null;
       const saved = person ? goalForPlanPerson(goals, person) : household;
       const targets = goalTargets(saved?.goals);
       entries.push({
@@ -53,7 +53,7 @@ export function buildDayLogs(plan: MealPlan, dates: string[], catalog: ReadonlyM
         meals: meals.map((meal) => {
           const recipe = meal.recipeUid ? catalog.get(meal.recipeUid) : undefined;
           const basis = recipe && meal.lines?.length ? recipeFromLines(recipe, meal.lines) : recipe;
-          const mealMath = planMealMath(meal, catalog, plan.beefChoice);
+          const mealMath = planMealMath(meal, catalog, plan.beefChoice, plan.batches);
           const ingredients = basis
             ? usedIngredientLines(basis, catalog, mealScale(meal), meal.meatTrim ?? 1, meal.carbItem, meal.carbScale, meal.tweaks, plan.beefChoice)
             : [];

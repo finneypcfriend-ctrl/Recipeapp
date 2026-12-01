@@ -1,9 +1,10 @@
-import type { BeefChoice, GoalTargets, PlannedMeal } from "@/lib/plans/model";
+import type { BeefChoice, GoalTargets, PlanBatch, PlannedMeal } from "@/lib/plans/model";
 import { loadPlateTemplates } from "@/lib/plans/toppings";
 import { recipeMediaSrc } from "@/lib/recipes/engine";
 import { formatAmount, formatTsp, parseAmount } from "@/lib/recipes/amount";
 import { stepGroups } from "@/lib/recipes/present";
 import type { EstimatedIngredient, IngredientObj, Recipe } from "@/lib/recipes/types";
+import { shareOfYield } from "@/lib/plans/portion";
 import { amountFromText, libraryServings, snapSpiceTsp, spoonGrams, spoonLabel } from "./convert";
 import { addMacros, emptyMacros, getIngredient, macrosForServings, scaleMacros, type Macros } from "./index";
 import { linkedRecipe, pairLine } from "./pair";
@@ -11,8 +12,8 @@ import { linkedRecipe, pairLine } from "./pair";
 /**
  * Macros for a planned meal. Amounts come from the recipe on the plan
  * (including a day-only edited list), then Fit's ratio, the day's portion,
- * Hone's meat trim, and any ingredient tweaks. A linked recipe is counted
- * whole, scaled by how many of that recipe the line asks for.
+ * Hone's meat trim, and any ingredient tweaks. A linked recipe is a fraction
+ * of that recipe's yield. A spoonful with no yield is partial, not the whole pot.
  */
 
 export interface MealMath {
@@ -69,10 +70,14 @@ export function mealMacros(recipe: Recipe, catalog: ReadonlyMap<string, Recipe> 
   for (const line of linesOf(recipe)) {
     const nested = catalog ? referencedRecipe(line, catalog, recipe.uid) : null;
     if (nested) {
-      const math = mealMacros(nested.recipe, catalog);
-      macros = addMacros(macros, scaleMacros(math.macros, nested.qty));
-      partial = partial || math.partial;
-      any = true;
+      if (nested.qty == null) {
+        partial = true;
+      } else {
+        const math = mealMacros(nested.recipe, catalog);
+        macros = addMacros(macros, scaleMacros(math.macros, nested.qty));
+        partial = partial || math.partial;
+        any = true;
+      }
       continue;
     }
     const pair = pairLine(line);
@@ -130,9 +135,10 @@ export function mealScale(meal: { portion?: number; fitScale?: number; lines?: r
 }
 
 export function planMealMath(
-  meal: { recipeUid: string; title?: string; portion?: number; fitScale?: number; meatTrim?: number; sideName?: string; sideServings?: number; carbItem?: string; carbScale?: number; tweaks?: IngredientScale[]; lines?: Array<{ quantity: string; unit: string; name: string }>; plate?: { beefName: string; beef: number; extras: Array<{ name: string; servings: number }>; rows: Array<{ lines: Array<{ name: string; servings: number }> }> } },
+  meal: { recipeUid: string; title?: string; portion?: number; fitScale?: number; meatTrim?: number; sideName?: string; sideServings?: number; carbItem?: string; carbScale?: number; tweaks?: IngredientScale[]; lines?: Array<{ quantity: string; unit: string; name: string }>; toppings?: Array<{ label: string; amount: number; unit: string; libraryName?: string; recipeUid?: string; batchId?: string }>; plate?: { beefName: string; beef: number; extras: Array<{ name: string; servings: number }>; rows: Array<{ lines: Array<{ name: string; servings: number }> }> } },
   catalog: ReadonlyMap<string, Recipe>,
   beef?: BeefChoice,
+  batches?: readonly PlanBatch[],
 ): MealMath | null {
   const run = () => {
     let macros = emptyMacros();
@@ -145,7 +151,9 @@ export function planMealMath(
       return { macros: addMacros(plated.macros, side), partial: plated.partial };
     }
     const stored = meal.recipeUid ? catalog.get(meal.recipeUid) : undefined;
-    if (stored) {
+    if (stored && meal.portion === 0) {
+      partial = true;
+    } else if (stored) {
       const basis = meal.lines?.length ? recipeFromLines(stored, meal.lines) : stored;
       const math = scaledMealMacros(basis, catalog, mealScale(meal), meal.meatTrim ?? 1, meal.carbItem, meal.carbScale, meal.tweaks);
       macros = addMacros(macros, math.macros);
@@ -157,6 +165,16 @@ export function planMealMath(
     const side = sideMacros(meal.sideName, meal.sideServings);
     if (side) {
       macros = addMacros(macros, side);
+      any = true;
+    }
+    for (const topping of meal.toppings ?? []) {
+      const piece = toppingMath(topping, catalog, batches);
+      if (!piece) {
+        partial = true;
+        continue;
+      }
+      macros = addMacros(macros, piece.macros);
+      partial = partial || piece.partial;
       any = true;
     }
     return any ? { macros, partial } : null;
@@ -323,7 +341,7 @@ function walkParts(
   for (const line of linesOf(recipe)) {
     const nested = catalog ? referencedRecipe(line, catalog, recipe.uid) : null;
     if (nested) {
-      if (Number.isFinite(nested.qty) && !next.has(nested.recipe.uid)) {
+      if (Number.isFinite(nested.qty) && nested.qty != null && !next.has(nested.recipe.uid)) {
         subs.push(walkParts(nested.recipe, catalog, nest * nested.qty, meatTrim, carbItem, carbScale, tweaks, next));
       }
       continue;
@@ -414,7 +432,7 @@ function walkLeaves(recipe: Recipe, catalog: ReadonlyMap<string, Recipe> | undef
   for (const line of linesOf(recipe)) {
     const nested = catalog ? referencedRecipe(line, catalog, recipe.uid) : null;
     if (nested) {
-      if (Number.isFinite(nested.qty)) leaves.push(...walkLeaves(nested.recipe, catalog, nest * nested.qty, meatTrim, next));
+      if (nested.qty != null && Number.isFinite(nested.qty)) leaves.push(...walkLeaves(nested.recipe, catalog, nest * nested.qty, meatTrim, next));
       continue;
     }
     const name = lineLabel(line).trim();
@@ -674,13 +692,13 @@ export function formatSide(name: string, servings: number): string {
   return `${amount} ${name}`;
 }
 
-export function sumPlanMeals(meals: PlannedMeal[], catalog: ReadonlyMap<string, Recipe>, beef?: BeefChoice): MealMath | null {
+export function sumPlanMeals(meals: PlannedMeal[], catalog: ReadonlyMap<string, Recipe>, beef?: BeefChoice, batches?: readonly PlanBatch[]): MealMath | null {
   const run = () => {
     let macros = emptyMacros();
     let partial = false;
     let any = false;
     for (const meal of meals) {
-      const math = planMealMath(meal, catalog);
+      const math = planMealMath(meal, catalog, undefined, batches);
       if (!math) continue;
       macros = addMacros(macros, math.macros);
       partial = partial || math.partial;
@@ -737,17 +755,46 @@ function linesOf(recipe: Recipe): Line[] {
   return [];
 }
 
-function referencedRecipe(line: Line, catalog: ReadonlyMap<string, Recipe>, selfUid: string): { recipe: Recipe; qty: number } | null {
+function referencedRecipe(line: Line, catalog: ReadonlyMap<string, Recipe>, selfUid: string): { recipe: Recipe; qty: number | null } | null {
   if (typeof line !== "string" && line.sourced_recipe) {
     const recipe = catalog.get(line.sourced_recipe);
     if (!recipe) return null;
-    const amount = readAmount(line);
-    return { recipe, qty: amount.qty && amount.qty > 0 ? amount.qty : 1 };
+    return { recipe, qty: lineShare(line, recipe) };
   }
   const recipe = linkedRecipe(lineText(line), catalog.values(), selfUid);
   if (!recipe) return null;
+  return { recipe, qty: lineShare(line, recipe) };
+}
+
+function lineShare(line: Line, recipe: Recipe): number | null {
   const amount = readAmount(line);
-  return { recipe, qty: amount.qty && amount.qty > 0 ? amount.qty : 1 };
+  const qty = amount.qty && amount.qty > 0 ? amount.qty : 1;
+  return shareOfYield(qty, amount.unit || "recipe", recipe.batchYield?.amount, recipe.batchYield?.unit);
+}
+
+export function toppingMath(
+  topping: { amount: number; unit: string; libraryName?: string; recipeUid?: string; batchId?: string; label?: string },
+  catalog: ReadonlyMap<string, Recipe>,
+  batches?: readonly PlanBatch[],
+): MealMath | null {
+  if (topping.recipeUid) {
+    const recipe = catalog.get(topping.recipeUid);
+    if (!recipe) return null;
+    const batch = topping.batchId ? batches?.find((item) => item.id === topping.batchId) : undefined;
+    const yieldAmount = batch?.yieldAmount || recipe.batchYield?.amount;
+    const yieldUnit = batch?.yieldUnit || recipe.batchYield?.unit;
+    const share = shareOfYield(topping.amount, topping.unit, yieldAmount, yieldUnit);
+    if (share == null) return { macros: emptyMacros(), partial: true };
+    const math = mealMacros(recipe, catalog);
+    const scale = batch?.scale && batch.scale > 0 ? batch.scale : 1;
+    return { macros: scaleMacros(math.macros, share * scale), partial: math.partial };
+  }
+  if (!topping.libraryName) return null;
+  const item = getIngredient(topping.libraryName);
+  const servings = item ? libraryServings(topping.amount, topping.unit, item, topping.label ?? topping.libraryName) : null;
+  if (servings == null) return { macros: emptyMacros(), partial: true };
+  const piece = macrosForServings(topping.libraryName, servings);
+  return piece ? { macros: piece, partial: false } : { macros: emptyMacros(), partial: true };
 }
 
 function readAmount(line: Line): { qty: number | null; unit: string | null; hint: string } {

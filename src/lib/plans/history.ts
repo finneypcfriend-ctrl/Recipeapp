@@ -37,7 +37,7 @@ export function snapshotPlan(plan: MealPlan, catalog: ReadonlyMap<string, Recipe
     meals: (plan.days[date] ?? []).map((meal) => {
       const recipe = meal.recipeUid ? catalog.get(meal.recipeUid) : undefined;
       const edited = recipe && meal.lines?.length ? recipeFromLines(recipe, meal.lines) : null;
-      const math = planMealMath(meal, catalog, plan.beefChoice);
+      const math = planMealMath(meal, catalog, plan.beefChoice, plan.batches);
       const ingredients = recipe
         ? usedIngredientLines(edited ?? recipe, catalog, mealScale(meal), meal.meatTrim ?? 1, meal.carbItem, meal.carbScale, meal.tweaks, plan.beefChoice)
         : [];

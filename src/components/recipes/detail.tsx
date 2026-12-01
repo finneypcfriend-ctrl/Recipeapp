@@ -1,6 +1,9 @@
 import { ArrowLeft, ChevronLeft, ChevronRight, CopyPlus, ExternalLink, Pencil, Scale, Star, Trash2 } from "lucide-react";
 import { useEffect, useState, type TouchEvent } from "react";
+import { ToppingBoard } from "@/components/recipes/toppings";
 import { RecipeArt } from "@/components/recipes/art";
+import type { PlanBatch, PlannedMeal } from "@/lib/plans/model";
+import type { RecipeTopping } from "@/lib/recipes/types";
 import { PlanMealEditor, PlanMealView } from "@/components/plans/plate";
 import { RecipeEditor } from "@/components/recipes/editor";
 import { courseOf, meatLabel } from "@/lib/recipes/classify";
@@ -38,6 +41,10 @@ export function RecipeDetail({
   startEditing,
   servingRows,
   mealServings,
+  planBatches,
+  planMeals,
+  onAddToppings,
+  onCustomizeTopping,
 }: {
   recipe: Recipe;
   slim: SlimRecipe;
@@ -64,6 +71,10 @@ export function RecipeDetail({
   startEditing?: boolean;
   servingRows?: Array<{ name: string; servings: number }> | null;
   mealServings?: number | null;
+  planBatches?: PlanBatch[];
+  planMeals?: PlannedMeal[];
+  onAddToppings?: (toppings: Array<RecipeTopping & { batchId?: string }>) => void;
+  onCustomizeTopping?: (recipeUid: string) => void;
 }) {
   const videos = videoLinks(recipe);
   const groups = ingredientGroups(recipe);
@@ -438,6 +449,17 @@ export function RecipeDetail({
             )}
           </section>
 
+          <ToppingBoard
+            recipe={recipe}
+            catalog={catalog}
+            batches={planBatches}
+            meals={planMeals}
+            onOpen={onOpen}
+            onAdd={onAddToppings}
+            onCustomize={onCustomizeTopping}
+          />
+          <RelatedPlates recipe={recipe} catalog={catalog} onOpen={onOpen} />
+
           {steps.length ? (
             <section>
               <h3 className="font-display text-xl font-semibold">Steps</h3>
@@ -652,6 +674,23 @@ export function RecipeDetail({
   );
 }
 
+function RelatedPlates({ recipe, catalog, onOpen }: { recipe: Recipe; catalog: ReadonlyMap<string, Recipe>; onOpen: (uid: string) => void }) {
+  const plates = [...catalog.values()].filter((item) => item.preset?.baseUid === recipe.uid);
+  if (!plates.length) return null;
+  return (
+    <section className="flex flex-col gap-2">
+      <h3 className="font-display text-xl font-semibold">Plates with this recipe</h3>
+      <div className="flex flex-wrap gap-2">
+        {plates.map((plate) => (
+          <button key={plate.uid} type="button" onClick={() => onOpen(plate.uid)} className="h-11 rounded-full border border-line bg-surface px-3 text-sm font-semibold">
+            {plate.title}
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function meatFirst(lines: EditableLine[]): EditableLine[] {
   return [...lines.filter((line) => isMeatName(line.name)), ...lines.filter((line) => !isMeatName(line.name))];
 }
@@ -664,6 +703,8 @@ function infoBits(recipe: Recipe): string[] {
   if (written && !(crepes && /^\d+\s+servings?$/i.test(written))) bits.push(written);
   else if (!written && recipe.servings != null && String(recipe.servings).trim() && !crepes) bits.push(`${recipe.servings} servings`);
   if (recipe.serving_basis?.trim()) bits.push(recipe.serving_basis.trim());
+  if (recipe.batchYield?.amount) bits.push(`Batch ${formatAmount(recipe.batchYield.amount)} ${recipe.batchYield.unit}`);
+  if (recipe.yieldNote) bits.push(recipe.yieldNote);
   if (recipe.prep_time) bits.push(`Prep ${recipe.prep_time}`);
   if (recipe.cook_time) bits.push(`Cook ${recipe.cook_time}`);
   if (recipe.total_time) bits.push(`Total ${recipe.total_time}`);

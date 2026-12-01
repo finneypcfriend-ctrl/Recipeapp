@@ -2,7 +2,7 @@ import { formatRange, planDates, type MealPlan } from "@/lib/plans/model";
 import { formatAmount, formatTsp, parseAmount } from "@/lib/recipes/amount";
 import type { Recipe } from "@/lib/recipes/types";
 import { getIngredient, listIngredients, shopLink, type SourcedIngredient } from "@/lib/sourced";
-import { spoonLabel } from "@/lib/sourced/convert";
+import { libraryServings, spoonLabel } from "@/lib/sourced/convert";
 import { mealScale, recipeFromLines, smoothedServings, usedLibraryServings } from "@/lib/sourced/meal";
 
 export interface GroceryLine {
@@ -234,20 +234,28 @@ export function collectUsage(plans: MealPlan[], planIds: string[], catalog: Read
     for (const date of planDates(plan)) {
       for (const meal of plan.days[date] ?? []) {
         const recipe = meal.recipeUid ? catalog.get(meal.recipeUid) : undefined;
-        if (recipe && !meal.batchId) {
+        if (recipe && !meal.batchId && meal.portion !== 0) {
           const basis = meal.lines?.length ? recipeFromLines(recipe, meal.lines) : recipe;
           for (const row of usedLibraryServings(basis, catalog, mealScale(meal), meal.meatTrim ?? 1, meal.carbItem, meal.carbScale, meal.tweaks, plan.beefChoice)) {
             add(row.name, row.servings);
           }
         }
         if (meal.sideName && meal.sideServings) add(meal.sideName, smoothedServings(meal.sideName, meal.sideServings));
+        for (const topping of meal.toppings ?? []) {
+          if (topping.batchId || topping.recipeUid) continue;
+          if (!topping.libraryName) continue;
+          const item = getIngredient(topping.libraryName);
+          const servings = item ? libraryServings(topping.amount, topping.unit, item, topping.label) : null;
+          if (servings) add(topping.libraryName, smoothedServings(topping.libraryName, servings));
+        }
       }
     }
     for (const batch of plan.batches ?? []) {
       const recipe = catalog.get(batch.recipeUid);
       if (!recipe) continue;
-      // The recipe amounts are the whole pot. batch.servings only says how many plates that pot splits into.
-      for (const row of usedLibraryServings(recipe, catalog, 1, 1, undefined, undefined, undefined, plan.beefChoice)) {
+      const scale = batch.scale && batch.scale > 0 ? batch.scale : 1;
+      // The recipe amounts are one pot. A topping claims a share and does not add these ingredients again.
+      for (const row of usedLibraryServings(recipe, catalog, scale, 1, undefined, undefined, undefined, plan.beefChoice)) {
         add(row.name, row.servings);
       }
     }

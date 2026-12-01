@@ -1517,6 +1517,9 @@ export function pairIngredient(text: string): IngredientPair {
   const phrase = normalize(stripParen(text));
   if (!phrase) return { name: null, match: "none" };
   if (phrase.includes("food coloring") || phrase.includes("oreo")) return { name: null, match: "zero" };
+  if (/apple flavor/.test(phrase) || /crystallized lemon/.test(phrase) || /everything bagel/.test(phrase) || /better than bouillon/.test(phrase) || /turkey dripping/.test(phrase) || /\bwhole turkey\b/.test(phrase)) {
+    return { name: null, match: "none" };
+  }
   if (phraseIncludes(phrase, "any meat")) return { name: "ground beef 80/20", match: "closest" };
   if ((/\b73\b/.test(phrase) && /\b27\b/.test(phrase)) || (/\b73\b/.test(phrase) && phrase.includes("beef"))) {
     return { name: "ground beef 73/27", match: "closest" };
@@ -1624,8 +1627,11 @@ export function linkReferencedRecipes(recipes: Recipe[]): boolean {
           delete item.sourced_match;
           changed = true;
         } else if (item.sourced_recipe && !isTacoMixSpoon(recipePhrase(item))) {
-          delete item.sourced_recipe;
-          changed = true;
+          const stillThere = recipes.some((recipe) => recipe.uid === item.sourced_recipe);
+          if (!stillThere) {
+            delete item.sourced_recipe;
+            changed = true;
+          }
         }
       }
     }

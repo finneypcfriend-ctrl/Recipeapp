@@ -2,13 +2,13 @@
  "metadata": {
   "title": "All recipes (Chef bot) - merged collections",
   "build_date": "2026-10-28T17:06:56-05:00",
-  "recipe_count": 1489,
+  "recipe_count": 1541,
   "counts_per_collection": {
    "diabetic_chef": 563,
    "cary_kelly": 703,
    "ketocarnivore9": 153,
    "custom": 1,
-   "girl_come_eat": 69
+   "girl_come_eat": 121
   },
   "source_files": [
    {
@@ -230185,8 +230185,8 @@
      "quantity": 6,
      "quantity_value": 6,
      "unit": "drop",
-     "sourced_name": "apple (Granny Smith)",
-     "sourced_match": "closest"
+     "sourced_name": null,
+     "sourced_match": "none"
     },
     {
      "raw": "6 drops green apple flavoring",
@@ -230194,8 +230194,8 @@
      "quantity": 6,
      "quantity_value": 6,
      "unit": "drop",
-     "sourced_name": "apple (Granny Smith)",
-     "sourced_match": "closest"
+     "sourced_name": null,
+     "sourced_match": "none"
     },
     {
      "raw": "A sprinkle of crystallized lemon",
@@ -230203,8 +230203,8 @@
      "quantity": 1,
      "quantity_value": 1,
      "unit": "sprinkle",
-     "sourced_name": "lemon",
-     "sourced_match": "closest"
+     "sourced_name": null,
+     "sourced_match": "none"
     },
     {
      "raw": "Pinch of salt",
@@ -230239,7 +230239,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:naomi-s-canned-chicken-chaffles",
@@ -230308,7 +230310,29 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 4,
+    "unit": "chaffle"
+   },
+   "bundleStamp": "2026-12-01-plates",
+   "plates": [
+    "girl_come_eat:the-chaffle-and-dip-plate"
+   ],
+   "toppings": [
+    {
+     "label": "Blue Cheese Dressing",
+     "amount": 2.0,
+     "unit": "tbsp",
+     "recipeUid": "girl_come_eat:blue-cheese-dressing"
+    },
+    {
+     "label": "1 dill pickle spear",
+     "amount": 1.0,
+     "unit": "piece",
+     "libraryName": "pickles (dill chips)"
+    }
+   ]
   },
   {
    "uid": "girl_come_eat:bacon-cheeseburger-soup",
@@ -230427,7 +230451,29 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 3,
+    "unit": "serving"
+   },
+   "bundleStamp": "2026-12-01-plates",
+   "plates": [
+    "girl_come_eat:the-loaded-cheeseburger-bowl"
+   ],
+   "toppings": [
+    {
+     "label": "Carnivore Croutons",
+     "amount": 0.25,
+     "unit": "batch",
+     "recipeUid": "girl_come_eat:carnivore-croutons"
+    },
+    {
+     "label": "1 diced dill pickle spear",
+     "amount": 1.0,
+     "unit": "piece",
+     "libraryName": "pickles (dill chips)"
+    }
+   ]
   },
   {
    "uid": "girl_come_eat:beef-raviolis",
@@ -230480,7 +230526,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:carnivore-french-toast",
@@ -230498,8 +230546,7 @@
      "quantity": 4,
      "quantity_value": 4,
      "unit": "slice",
-     "sourced_name": null,
-     "sourced_match": "none"
+     "sourced_recipe": "girl_come_eat:carnivore-loaf"
     },
     {
      "raw": "3 large eggs",
@@ -230557,7 +230604,31 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": [
+    "girl_come_eat:the-sunday-morning-classic"
+   ],
+   "toppings": [
+    {
+     "label": "2 fried eggs",
+     "amount": 2.0,
+     "unit": "piece",
+     "libraryName": "eggs (large)"
+    },
+    {
+     "label": "4 slices crispy bacon",
+     "amount": 4.0,
+     "unit": "slice",
+     "libraryName": "bacon"
+    },
+    {
+     "label": "Butter Me Up Syrup",
+     "amount": 1.0,
+     "unit": "serving",
+     "recipeUid": "girl_come_eat:butter-me-up-syrup"
+    }
+   ]
   },
   {
    "uid": "girl_come_eat:carnivore-buns",
@@ -230604,12 +230675,6 @@
      "unit": "tsp",
      "sourced_name": "baking soda",
      "sourced_match": "closest"
-    },
-    {
-     "raw": "Note: You can also use 1½ cups heavy cream powder or 1½ cups milk powder, depending on your preference. This recipe uses a half-and-half blend.",
-     "item": "Note: You can also use 1½ cups heavy cream powder or 1½ cups milk powder, depending on your preference. This recipe uses a half-and-half blend.",
-     "sourced_name": "milk powder",
-     "sourced_match": "closest"
     }
    ],
    "instructions": [
@@ -230636,7 +230701,54 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 4,
+    "unit": "bun"
+   },
+   "bundleStamp": "2026-12-01-plates",
+   "plates": [
+    "girl_come_eat:classic-cheeseburger",
+    "girl_come_eat:runny-yolk-breakfast-sandwich"
+   ],
+   "toppings": [
+    {
+     "label": "6-ounce beef burger",
+     "amount": 6.0,
+     "unit": "oz",
+     "libraryName": "ground beef 80/20"
+    },
+    {
+     "label": "1 slice cheddar cheese",
+     "amount": 1.0,
+     "unit": "slice",
+     "libraryName": "cheddar"
+    },
+    {
+     "label": "Bacon",
+     "amount": 1.0,
+     "unit": "serving",
+     "libraryName": "bacon"
+    },
+    {
+     "label": "Cheddar Cheese",
+     "amount": 1.0,
+     "unit": "serving",
+     "libraryName": "cheddar"
+    },
+    {
+     "label": "2 Fried Eggs",
+     "amount": 2.0,
+     "unit": "piece",
+     "libraryName": "eggs (large)"
+    },
+    {
+     "label": "Butter",
+     "amount": 1.0,
+     "unit": "serving",
+     "libraryName": "butter"
+    }
+   ]
   },
   {
    "uid": "girl_come_eat:carnivore-loaf",
@@ -230738,7 +230850,55 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": [
+    "girl_come_eat:the-holy-melt",
+    "girl_come_eat:the-chicken-salad-caf-plate"
+   ],
+   "toppings": [
+    {
+     "label": "1 oz mozzarella",
+     "amount": 1.0,
+     "unit": "oz",
+     "libraryName": "mozzarella"
+    },
+    {
+     "label": "1 oz extra-sharp cheddar",
+     "amount": 1.0,
+     "unit": "oz",
+     "libraryName": "cheddar"
+    },
+    {
+     "label": "1 tbsp butter",
+     "amount": 1.0,
+     "unit": "tbsp",
+     "libraryName": "butter"
+    },
+    {
+     "label": "1 serving Easy Chicken & Egg",
+     "amount": 1.0,
+     "unit": "serving",
+     "libraryName": "eggs (large)"
+    },
+    {
+     "label": "Salad",
+     "amount": 1.0,
+     "unit": "serving"
+    },
+    {
+     "label": "6 Grillo's pickle slices",
+     "amount": 6.0,
+     "unit": "slice",
+     "libraryName": "pickles (dill chips)"
+    },
+    {
+     "label": "Mac & Cheese",
+     "amount": 1.0,
+     "unit": "serving",
+     "recipeUid": "girl_come_eat:mac-and-cheese"
+    }
+   ]
   },
   {
    "uid": "girl_come_eat:chicken-pasta",
@@ -230827,7 +230987,48 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 4,
+    "unit": "serving"
+   },
+   "bundleStamp": "2026-12-01-plates",
+   "plates": [
+    "girl_come_eat:the-cozy-chicken-noodle-bowl",
+    "girl_come_eat:olive-garden-dupe"
+   ],
+   "toppings": [
+    {
+     "label": "Jammy Eggs",
+     "amount": 1.0,
+     "unit": "piece",
+     "recipeUid": "girl_come_eat:jammy-eggs"
+    },
+    {
+     "label": "Carnivore Croutons",
+     "amount": 0.25,
+     "unit": "batch",
+     "recipeUid": "girl_come_eat:carnivore-croutons"
+    },
+    {
+     "label": "Classic Alfredo Sauce",
+     "amount": 0.25,
+     "unit": "cup",
+     "recipeUid": "girl_come_eat:classic-alfredo-sauce"
+    },
+    {
+     "label": "Chicken Fries",
+     "amount": 1.0,
+     "unit": "piece",
+     "recipeUid": "girl_come_eat:chicken-fries"
+    },
+    {
+     "label": "Carnivore Buns",
+     "amount": 0.25,
+     "unit": "batch",
+     "recipeUid": "girl_come_eat:carnivore-buns"
+    }
+   ]
   },
   {
    "uid": "girl_come_eat:cheesy-cheese-fingers",
@@ -230899,7 +231100,13 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 6,
+    "unit": "piece"
+   },
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:cheesy-chicken-balls",
@@ -231012,7 +231219,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:cheesy-meatballs",
@@ -231123,7 +231332,51 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": [
+    "girl_come_eat:meatballs-and-eggs-with-blue-cheese",
+    "girl_come_eat:the-cheesy-comfort-trio",
+    "girl_come_eat:the-meatball-crown"
+   ],
+   "toppings": [
+    {
+     "label": "3 Fried Eggs",
+     "amount": 3.0,
+     "unit": "piece",
+     "libraryName": "eggs (large)"
+    },
+    {
+     "label": "2 Tablespoons Blue Cheese",
+     "amount": 2.0,
+     "unit": "tbsp",
+     "libraryName": "blue cheese"
+    },
+    {
+     "label": "Mac & Cheese",
+     "amount": 1.0,
+     "unit": "serving",
+     "recipeUid": "girl_come_eat:mac-and-cheese"
+    },
+    {
+     "label": "Bacon Garlic Green Beans",
+     "amount": 1.0,
+     "unit": "serving",
+     "recipeUid": "girl_come_eat:bacon-garlic-green-beans"
+    },
+    {
+     "label": "½ cup Daisy cottage cheese",
+     "amount": 0.5,
+     "unit": "cup",
+     "libraryName": "cottage cheese (Daisy 4%)"
+    },
+    {
+     "label": "Mustard, drizzled over the top",
+     "amount": 1.0,
+     "unit": "serving",
+     "libraryName": "mustard"
+    }
+   ]
   },
   {
    "uid": "girl_come_eat:cheesy-taco-shells",
@@ -231165,7 +231418,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:cheesecake-bites",
@@ -231290,7 +231545,13 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 6,
+    "unit": "piece"
+   },
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:cheese-chips",
@@ -231331,7 +231592,38 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": [
+    "girl_come_eat:cheesy-pizza-chips",
+    "girl_come_eat:loaded-cheese-chip-nachos"
+   ],
+   "toppings": [
+    {
+     "label": "Pepperoni slices",
+     "amount": 1.0,
+     "unit": "serving",
+     "libraryName": "pepperoni"
+    },
+    {
+     "label": "Magic Taco Dust",
+     "amount": 4.0,
+     "unit": "oz",
+     "recipeUid": "girl_come_eat:magic-taco-dust"
+    },
+    {
+     "label": "1 ounce shredded cheddar",
+     "amount": 1.0,
+     "unit": "oz",
+     "libraryName": "cheddar"
+    },
+    {
+     "label": "1 tablespoon sour cream",
+     "amount": 1.0,
+     "unit": "tbsp",
+     "libraryName": "sour cream"
+    }
+   ]
   },
   {
    "uid": "girl_come_eat:chicken-bacon-alfredo-soup",
@@ -231450,7 +231742,13 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 2,
+    "unit": "serving"
+   },
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:chicken-club-chaffles",
@@ -231552,7 +231850,31 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": [
+    "girl_come_eat:loaded-chicken-club-chaffles"
+   ],
+   "toppings": [
+    {
+     "label": "About ½ cup cottage cheese",
+     "amount": 0.5,
+     "unit": "cup",
+     "libraryName": "cottage cheese (Daisy 4%)"
+    },
+    {
+     "label": "A drizzle of mustard",
+     "amount": 1.0,
+     "unit": "tsp",
+     "libraryName": "mustard"
+    },
+    {
+     "label": "Dill pickle chips",
+     "amount": 1.0,
+     "unit": "serving",
+     "libraryName": "pickles (dill chips)"
+    }
+   ]
   },
   {
    "uid": "girl_come_eat:chicken-fries",
@@ -231649,7 +231971,19 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": [
+    "girl_come_eat:the-crispy-chicken-comfort-plate"
+   ],
+   "toppings": [
+    {
+     "label": "Mac & Cheese",
+     "amount": 1.0,
+     "unit": "serving",
+     "recipeUid": "girl_come_eat:mac-and-cheese"
+    }
+   ]
   },
   {
    "uid": "girl_come_eat:crispy-steak-fingers",
@@ -231685,8 +232019,7 @@
      "quantity": 0.25,
      "quantity_value": 0.25,
      "unit": "cup",
-     "sourced_name": "pork rinds",
-     "sourced_match": "closest"
+     "sourced_recipe": "girl_come_eat:chicken-panko"
     },
     {
      "raw": "🫙 Tallow or ghee, optional for deep-frying",
@@ -231728,7 +232061,25 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": [
+    "girl_come_eat:the-steakhouse-snack-plate"
+   ],
+   "toppings": [
+    {
+     "label": "2 tbsp Blue Cheese",
+     "amount": 2.0,
+     "unit": "tbsp",
+     "libraryName": "blue cheese"
+    },
+    {
+     "label": "Toasty Parmesan Clouds",
+     "amount": 1.0,
+     "unit": "piece",
+     "recipeUid": "girl_come_eat:toasty-parmesan-clouds"
+    }
+   ]
   },
   {
    "uid": "girl_come_eat:cheddar-cheese-sauce",
@@ -231789,7 +232140,14 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 1,
+    "unit": "cup"
+   },
+   "yieldNote": "Book says 4 servings of about 1/4 cup.",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:crustless-quiche",
@@ -231859,7 +232217,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:deviled-eggs",
@@ -231914,7 +232274,92 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 8,
+    "unit": "piece"
+   },
+   "yieldNote": "Book says 8 deviled eggs (2 servings).",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": [
+    "girl_come_eat:girl-dinner-plate",
+    "girl_come_eat:loaded-deviled-eggs",
+    "girl_come_eat:loaded-steak-plate",
+    "girl_come_eat:the-backyard-plate",
+    "girl_come_eat:ultimate-carnivore-plate"
+   ],
+   "toppings": [
+    {
+     "label": "Butter Mayo",
+     "amount": 1.0,
+     "unit": "serving",
+     "recipeUid": "girl_come_eat:butter-mayo"
+    },
+    {
+     "label": "Three slices thick-cut bacon",
+     "amount": 3.0,
+     "unit": "slice",
+     "libraryName": "bacon"
+    },
+    {
+     "label": "Three slices beef summer sausage",
+     "amount": 3.0,
+     "unit": "slice"
+    },
+    {
+     "label": "2 Strips crumbled bacon",
+     "amount": 2.0,
+     "unit": "strip",
+     "libraryName": "bacon"
+    },
+    {
+     "label": "Smoked paprika",
+     "amount": 1.0,
+     "unit": "serving"
+    },
+    {
+     "label": "6-7 ounce chuck steak",
+     "amount": 6.0,
+     "unit": "oz",
+     "libraryName": "chuck steak"
+    },
+    {
+     "label": "Smoked Paprika Ghee Bombs",
+     "amount": 1.0,
+     "unit": "serving",
+     "recipeUid": "girl_come_eat:smoked-paprika-ghee-bombs"
+    },
+    {
+     "label": "3 slices thick-cut bacon",
+     "amount": 3.0,
+     "unit": "slice",
+     "libraryName": "bacon"
+    },
+    {
+     "label": "¼ H‑E‑B Polska Kielbasa",
+     "amount": 0.25,
+     "unit": "piece",
+     "libraryName": "kielbasa (plain ground pork)"
+    },
+    {
+     "label": "1 Grillo's dill pickle spear",
+     "amount": 1.0,
+     "unit": "piece",
+     "libraryName": "pickles (dill chips)"
+    },
+    {
+     "label": "6-ounce beef burger",
+     "amount": 6.0,
+     "unit": "oz",
+     "libraryName": "ground beef 80/20"
+    },
+    {
+     "label": "Four slices thick-cut bacon",
+     "amount": 4.0,
+     "unit": "slice",
+     "libraryName": "bacon"
+    }
+   ]
   },
   {
    "uid": "girl_come_eat:jammy-eggs",
@@ -231971,7 +232416,13 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 6,
+    "unit": "piece"
+   },
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:easy-chicken-and-egg-salad",
@@ -232006,8 +232457,7 @@
      "quantity": 1,
      "quantity_value": 1,
      "unit": "tbsp",
-     "sourced_name": "butter",
-     "sourced_match": "closest"
+     "sourced_recipe": "girl_come_eat:butter-mayo"
     },
     {
      "raw": "2-3 pickle slices, diced (optional)",
@@ -232044,7 +232494,19 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": [
+    "girl_come_eat:protein-power-lunch"
+   ],
+   "toppings": [
+    {
+     "label": "Crispy Bacon",
+     "amount": 1.0,
+     "unit": "serving",
+     "libraryName": "bacon"
+    }
+   ]
   },
   {
    "uid": "girl_come_eat:cinnamon-roll-ups",
@@ -232062,8 +232524,7 @@
      "quantity": 1,
      "quantity_value": 1,
      "unit": "egg",
-     "sourced_name": "eggs (large)",
-     "sourced_match": "closest"
+     "sourced_recipe": "girl_come_eat:egg-white-wrap"
     },
     {
      "raw": "½ cup ricotta cheese",
@@ -232148,7 +232609,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:egg-hug-ramen-soup",
@@ -232211,8 +232674,8 @@
      "quantity": 1,
      "quantity_value": 1,
      "unit": "tsp",
-     "sourced_name": "chicken base",
-     "sourced_match": "closest"
+     "sourced_name": null,
+     "sourced_match": "none"
     },
     {
      "raw": "Salt, to taste (if needed)",
@@ -232255,7 +232718,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:classic-alfredo-sauce",
@@ -232318,7 +232783,14 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 1,
+    "unit": "cup"
+   },
+   "yieldNote": "Book lists 4 servings. This batch is 1 cup, so a side is a fraction of the pot.",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:egg-white-crispy-chips",
@@ -232371,7 +232843,13 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 12,
+    "unit": "piece"
+   },
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:bacon-and-smoked-gouda-egg-bites",
@@ -232442,7 +232920,24 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 12,
+    "unit": "piece"
+   },
+   "yieldNote": "Book says about 12 egg bites, 4 hearty servings.",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": [
+    "girl_come_eat:the-coffeehouse-breakfast-plate"
+   ],
+   "toppings": [
+    {
+     "label": "3 slices crispy bacon",
+     "amount": 3.0,
+     "unit": "slice",
+     "libraryName": "bacon"
+    }
+   ]
   },
   {
    "uid": "girl_come_eat:carnivore-croutons",
@@ -232460,8 +232955,7 @@
      "quantity": 4,
      "quantity_value": 4,
      "unit": "slice",
-     "sourced_name": null,
-     "sourced_match": "none"
+     "sourced_recipe": "girl_come_eat:carnivore-loaf"
     },
     {
      "raw": "4 tbsp butter, melted",
@@ -232525,7 +233019,13 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 4,
+    "unit": "serving"
+   },
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:golden-chicken-crisps",
@@ -232603,8 +233103,8 @@
     {
      "raw": "Everything bagel seasoning,",
      "item": "Everything bagel seasoning",
-     "sourced_name": "sesame seed",
-     "sourced_match": "closest"
+     "sourced_name": null,
+     "sourced_match": "none"
     }
    ],
    "instructions": [
@@ -232635,7 +233135,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:golden-grid-waffles",
@@ -232679,6 +233181,15 @@
      "item": "Monk fruit sweetener",
      "sourced_name": "erythritol (GV monk fruit)",
      "sourced_match": "closest"
+    },
+    {
+     "raw": "Pinch of salt",
+     "item": "salt",
+     "quantity": 1,
+     "quantity_value": 1,
+     "unit": "pinch",
+     "sourced_name": "salt",
+     "sourced_match": "exact"
     }
    ],
    "instructions": [
@@ -232705,7 +233216,42 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 4,
+    "unit": "waffle"
+   },
+   "yieldNote": "Book is 2 large waffles or 4 small. This batch is 4 small waffles.",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": [
+    "girl_come_eat:the-savory-golden-grid-breakfast",
+    "girl_come_eat:the-sunday-stack"
+   ],
+   "toppings": [
+    {
+     "label": "3 fried eggs",
+     "amount": 3.0,
+     "unit": "piece",
+     "libraryName": "eggs (large)"
+    },
+    {
+     "label": "A sprinkle of Everything Bagel Seasoning",
+     "amount": 1.0,
+     "unit": "tsp"
+    },
+    {
+     "label": "Butter Me Up Syrup",
+     "amount": 1.0,
+     "unit": "serving",
+     "recipeUid": "girl_come_eat:butter-me-up-syrup"
+    },
+    {
+     "label": "1½ tbsp butter",
+     "amount": 1.5,
+     "unit": "tbsp",
+     "libraryName": "butter"
+    }
+   ]
   },
   {
    "uid": "girl_come_eat:hard-boiled-eggs",
@@ -232750,7 +233296,47 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": [
+    "girl_come_eat:protein-bento-box"
+   ],
+   "toppings": [
+    {
+     "label": "4 slices bacon",
+     "amount": 4.0,
+     "unit": "slice",
+     "libraryName": "bacon"
+    },
+    {
+     "label": "3 slices deli turkey",
+     "amount": 3.0,
+     "unit": "slice"
+    },
+    {
+     "label": "3 slices deli ham",
+     "amount": 3.0,
+     "unit": "slice"
+    },
+    {
+     "label": "2 string cheese",
+     "amount": 2.0,
+     "unit": "piece",
+     "libraryName": "string cheese"
+    },
+    {
+     "label": "Pickle spears",
+     "amount": 1.0,
+     "unit": "serving",
+     "libraryName": "pickles (dill chips)"
+    },
+    {
+     "label": "Homemade Ranch Dressing",
+     "amount": 1.0,
+     "unit": "serving",
+     "libraryName": "ranch dressing"
+    }
+   ]
   },
   {
    "uid": "girl_come_eat:mac-and-cheese",
@@ -232824,7 +233410,23 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 4,
+    "unit": "serving"
+   },
+   "bundleStamp": "2026-12-01-plates",
+   "plates": [
+    "girl_come_eat:steakhouse-mac-plate"
+   ],
+   "toppings": [
+    {
+     "label": "8 oz New York Strip Steak",
+     "amount": 8.0,
+     "unit": "oz",
+     "libraryName": "chuck steak"
+    }
+   ]
   },
   {
    "uid": "girl_come_eat:meatball-sub",
@@ -232841,16 +233443,14 @@
      "item": "Cheesy Meatballs",
      "quantity": 3,
      "quantity_value": 3,
-     "sourced_name": "ground beef 80/20",
-     "sourced_match": "closest"
+     "sourced_recipe": "girl_come_eat:cheesy-meatballs"
     },
     {
      "raw": "1 Carnivore Bun (or keto bun of choice)",
      "item": "Carnivore Bun (or keto bun of choice)",
      "quantity": 1,
      "quantity_value": 1,
-     "sourced_name": "mozzarella",
-     "sourced_match": "closest"
+     "sourced_recipe": "girl_come_eat:carnivore-buns"
     },
     {
      "raw": "¼ cup Queen's White Sauce",
@@ -232858,8 +233458,7 @@
      "quantity": 0.25,
      "quantity_value": 0.25,
      "unit": "cup",
-     "sourced_name": "eggs (large)",
-     "sourced_match": "closest"
+     "sourced_recipe": "girl_come_eat:queen-s-white-sauce"
     }
    ],
    "instructions": [
@@ -232880,7 +233479,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:pizza-balls",
@@ -232953,7 +233554,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:pizza-chaffles",
@@ -233049,7 +233652,24 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 4,
+    "unit": "chaffle"
+   },
+   "yieldNote": "Book says 4-5 mini or 3 large. This batch is 4 mini chaffles.",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": [
+    "girl_come_eat:the-pizza-night-chaffle-plate"
+   ],
+   "toppings": [
+    {
+     "label": "Pizza Butter",
+     "amount": 1.0,
+     "unit": "tbsp",
+     "recipeUid": "girl_come_eat:pizza-butter"
+    }
+   ]
   },
   {
    "uid": "girl_come_eat:queen-s-gravy",
@@ -233067,8 +233687,7 @@
      "quantity": 1,
      "quantity_value": 1,
      "unit": "cup",
-     "sourced_name": "beef roast cuts",
-     "sourced_match": "closest"
+     "sourced_recipe": "girl_come_eat:savory-roast"
     },
     {
      "raw": "2 ounces cream cheese",
@@ -233129,7 +233748,13 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 1.5,
+    "unit": "cup"
+   },
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:holiday-turkey",
@@ -233146,8 +233771,8 @@
      "item": "whole turkey, fully thawed",
      "quantity": 1,
      "quantity_value": 1,
-     "sourced_name": "chicken other",
-     "sourced_match": "closest"
+     "sourced_name": null,
+     "sourced_match": "none"
     },
     {
      "raw": "1 stick (½ cup) butter",
@@ -233195,7 +233820,37 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": [
+    "girl_come_eat:the-holiday-traditions-plate"
+   ],
+   "toppings": [
+    {
+     "label": "Mac & Cheese",
+     "amount": 1.0,
+     "unit": "serving",
+     "recipeUid": "girl_come_eat:mac-and-cheese"
+    },
+    {
+     "label": "Carnivore Holiday Stuffing",
+     "amount": 1.0,
+     "unit": "serving",
+     "recipeUid": "girl_come_eat:carnivore-holiday-stuffing"
+    },
+    {
+     "label": "Bacon Garlic Green Beans",
+     "amount": 1.0,
+     "unit": "serving",
+     "recipeUid": "girl_come_eat:bacon-garlic-green-beans"
+    },
+    {
+     "label": "Turkey Gravy",
+     "amount": 1.0,
+     "unit": "tbsp",
+     "recipeUid": "girl_come_eat:turkey-gravy"
+    }
+   ]
   },
   {
    "uid": "girl_come_eat:turkey-gravy",
@@ -233213,8 +233868,8 @@
      "quantity": 1,
      "quantity_value": 1,
      "unit": "cup",
-     "sourced_name": "chicken other",
-     "sourced_match": "closest"
+     "sourced_name": null,
+     "sourced_match": "none"
     },
     {
      "raw": "2 oz cream cheese",
@@ -233275,7 +233930,13 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 1.5,
+    "unit": "cup"
+   },
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:queen-s-gravy-roast-melt",
@@ -233292,8 +233953,7 @@
      "item": "Carnivore Bun, split",
      "quantity": 1,
      "quantity_value": 1,
-     "sourced_name": "mozzarella",
-     "sourced_match": "closest"
+     "sourced_recipe": "girl_come_eat:carnivore-buns"
     },
     {
      "raw": "Butter for toasting",
@@ -233307,8 +233967,7 @@
      "quantity": 6,
      "quantity_value": 6,
      "unit": "oz",
-     "sourced_name": "beef roast cuts",
-     "sourced_match": "closest"
+     "sourced_recipe": "girl_come_eat:savory-roast"
     },
     {
      "raw": "¼ cup Queen's Gravy",
@@ -233316,8 +233975,7 @@
      "quantity": 0.25,
      "quantity_value": 0.25,
      "unit": "cup",
-     "sourced_name": null,
-     "sourced_match": "none"
+     "sourced_recipe": "girl_come_eat:queen-s-gravy"
     }
    ],
    "instructions": [
@@ -233345,7 +234003,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:queen-s-ice-cream",
@@ -233421,7 +234081,13 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 1.5,
+    "unit": "cup"
+   },
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:no-bake-mini-cheesecakes",
@@ -233519,7 +234185,13 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 2,
+    "unit": "piece"
+   },
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:queen-s-white-sauce",
@@ -233622,7 +234294,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:savory-roast",
@@ -233663,8 +234337,8 @@
      "quantity": 1,
      "quantity_value": 1,
      "unit": "tbsp",
-     "sourced_name": "chicken base",
-     "sourced_match": "closest"
+     "sourced_name": null,
+     "sourced_match": "none"
     },
     {
      "raw": "Salt and pepper (if desired)",
@@ -233697,7 +234371,57 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": [
+    "girl_come_eat:butter-roast-and-fried-eggs",
+    "girl_come_eat:country-roast-breakfast",
+    "girl_come_eat:roast-and-relax"
+   ],
+   "toppings": [
+    {
+     "label": "4 fried eggs",
+     "amount": 4.0,
+     "unit": "piece",
+     "libraryName": "eggs (large)"
+    },
+    {
+     "label": "Butter",
+     "amount": 1.0,
+     "unit": "serving",
+     "libraryName": "butter"
+    },
+    {
+     "label": "Salt",
+     "amount": 1.0,
+     "unit": "serving",
+     "libraryName": "salt"
+    },
+    {
+     "label": "3 fried eggs",
+     "amount": 3.0,
+     "unit": "piece",
+     "libraryName": "eggs (large)"
+    },
+    {
+     "label": "Queen's Gravy",
+     "amount": 0.25,
+     "unit": "cup",
+     "recipeUid": "girl_come_eat:queen-s-gravy"
+    },
+    {
+     "label": "3 tablespoons butter",
+     "amount": 3.0,
+     "unit": "tbsp",
+     "libraryName": "butter"
+    },
+    {
+     "label": "½ cup cottage cheese",
+     "amount": 0.5,
+     "unit": "cup",
+     "libraryName": "cottage cheese (Daisy 4%)"
+    }
+   ]
   },
   {
    "uid": "girl_come_eat:pumpkin-fluff-pie",
@@ -233769,8 +234493,7 @@
      "quantity": 0.25,
      "quantity_value": 0.25,
      "unit": "cup",
-     "sourced_name": null,
-     "sourced_match": "none"
+     "sourced_recipe": "girl_come_eat:carnivore-granola"
     },
     {
      "raw": "Whipped cream, for topping",
@@ -233803,7 +234526,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:steakhouse-tacos",
@@ -233820,8 +234545,7 @@
      "item": "Cheesy Taco Shells",
      "quantity": 2,
      "quantity_value": 2,
-     "sourced_name": "cheddar",
-     "sourced_match": "closest"
+     "sourced_recipe": "girl_come_eat:cheesy-taco-shells"
     },
     {
      "raw": "About 1 teaspoon Taco Seasoning",
@@ -233862,7 +234586,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:taco-egg-muffins",
@@ -233928,7 +234654,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:toasty-parmesan-clouds",
@@ -234009,7 +234737,13 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 12,
+    "unit": "piece"
+   },
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:carnivore-holiday-stuffing",
@@ -234027,8 +234761,7 @@
      "quantity": 2,
      "quantity_value": 2,
      "unit": "cup",
-     "sourced_name": null,
-     "sourced_match": "none"
+     "sourced_recipe": "girl_come_eat:carnivore-croutons"
     },
     {
      "raw": "1 tbsp butter",
@@ -234097,7 +234830,13 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 4,
+    "unit": "serving"
+   },
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:bacon-garlic-green-beans",
@@ -234165,7 +234904,23 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 2,
+    "unit": "serving"
+   },
+   "bundleStamp": "2026-12-01-plates",
+   "plates": [
+    "girl_come_eat:the-steakhouse-classic"
+   ],
+   "toppings": [
+    {
+     "label": "8 oz Chuck Steak",
+     "amount": 8.0,
+     "unit": "oz",
+     "libraryName": "chuck steak"
+    }
+   ]
   },
   {
    "uid": "girl_come_eat:blue-cheese-dressing",
@@ -234275,7 +235030,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:butter-mayo",
@@ -234362,7 +235119,14 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 16,
+    "unit": "tbsp"
+   },
+   "yieldNote": "Book notes say about 20 tablespoons. This batch is 16 tbsp, so 2 tbsp is 2/16 of the pot.",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:butter-me-up-syrup",
@@ -234435,7 +235199,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:chocolate-fat-bombs",
@@ -234529,7 +235295,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:dreamy-ranch-dressing",
@@ -234613,7 +235381,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:creamy-boursin-spread",
@@ -234664,7 +235434,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:carnivore-granola",
@@ -234718,7 +235490,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:garlic-butter-base",
@@ -234783,7 +235557,13 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 0.5,
+    "unit": "cup"
+   },
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:ghee",
@@ -234829,7 +235609,14 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 32,
+    "unit": "tbsp"
+   },
+   "yieldNote": "Book says about 2 cups (32 tablespoons).",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:egg-white-wrap",
@@ -234880,7 +235667,35 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 1,
+    "unit": "piece"
+   },
+   "bundleStamp": "2026-12-01-plates",
+   "plates": [
+    "girl_come_eat:the-bacon-and-egg-breakfast-wrap"
+   ],
+   "toppings": [
+    {
+     "label": "4 slices crispy bacon",
+     "amount": 4.0,
+     "unit": "slice",
+     "libraryName": "bacon"
+    },
+    {
+     "label": "3 fried eggs",
+     "amount": 3.0,
+     "unit": "piece",
+     "libraryName": "eggs (large)"
+    },
+    {
+     "label": "Creamy Boursin Spread",
+     "amount": 1.0,
+     "unit": "tbsp",
+     "recipeUid": "girl_come_eat:creamy-boursin-spread"
+    }
+   ]
   },
   {
    "uid": "girl_come_eat:hollandaise",
@@ -234950,7 +235765,13 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "batchYield": {
+    "amount": 0.5,
+    "unit": "cup"
+   },
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:pizza-butter",
@@ -235038,7 +235859,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:smoked-paprika-ghee-bombs",
@@ -235085,7 +235908,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:savory-butter-bombs",
@@ -235155,7 +235980,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:brown-butter-bacon-bombs",
@@ -235209,7 +236036,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:chicken-panko",
@@ -235227,8 +236056,7 @@
      "quantity": 1,
      "quantity_value": 1,
      "unit": "batch",
-     "sourced_name": null,
-     "sourced_match": "none"
+     "sourced_recipe": "girl_come_eat:golden-chicken-crisps"
     }
    ],
    "instructions": [
@@ -235252,7 +236080,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:pork-panko-parmesan-crumbles",
@@ -235321,7 +236151,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:magic-taco-dust",
@@ -235434,7 +236266,9 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
   },
   {
    "uid": "girl_come_eat:burger-pinwheels",
@@ -235470,8 +236304,7 @@
      "quantity": 2,
      "quantity_value": 2,
      "unit": "tbsp",
-     "sourced_name": "butter",
-     "sourced_match": "closest"
+     "sourced_recipe": "girl_come_eat:butter-mayo"
     }
    ],
    "instructions": [
@@ -235493,7 +236326,2765 @@
    "tags": [
     "Girl Come Eat"
    ],
-   "date_published": "2026-12-01"
+   "date_published": "2026-12-01",
+   "bundleStamp": "2026-12-01-plates",
+   "plates": []
+  },
+  {
+   "uid": "girl_come_eat:cheesy-pizza-chips",
+   "id": "cheesy-pizza-chips",
+   "title": "Cheesy Pizza Chips",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/cheesy-pizza-chips.jpg",
+   "description": "1 Spoon — Just a few minutes of prep and the oven does the rest. Crunchy & Satisfying — Perfect when you're craving pizza and something crunchy. Pizza Flavor — All the cheesy, pepperoni goodness without the crust. Easy to Customize — Change the cheese, toppings, or seasonings to make them your own. Great Snack or Meal — Make a few for a snack or a whole tray for lunch or dinner. Cost Breakdown: 4 slices Havarti: ~$1.",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Swap the pepperoni for salami. Top with cooked Italian sausage crumbles. Try smoked Gouda, cheddar, mozzarella, or your favorite cheese. Sprinkle with Italian seasoning, pizza seasoning, garlic powder, or Parmesan before baking. Serve with warm pizza sauce or ranch for dipping."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~$2.00",
+   "preset": {
+    "baseUid": "girl_come_eat:cheese-chips",
+    "toppings": [
+     {
+      "label": "Pepperoni slices",
+      "amount": 1.0,
+      "unit": "serving",
+      "libraryName": "pepperoni"
+     }
+    ],
+    "book": "~$2.00",
+    "baseAmount": 1.0,
+    "baseUnit": "serving"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:butter-broth",
+   "id": "butter-broth",
+   "title": "Butter Broth",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/butter-broth.jpg",
+   "description": "Sometimes you don't need a full meal—you just need something warm, nourishing, and comforting. Holding a warm mug naturally encourages you to slow down, and that simple ritual can be surprisingly calming. The hot broth helps with hydration, while the butter and ghee provide satisfying fat that can help take the edge off hunger between meals. If you're feeling depleted, adding sodium and electrolytes can also help rep",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Mug Works Use beef bone broth, chicken broth, or homemade stock. Add butter, ghee, or both. Salt it until it tastes good. Add garlic powder or herbs. Finish with grated Parmesan. Add a splash of heavy cream if tolerated. Use smoked salt. Add a pinch of cayenne. Stir in collagen peptides if you use them. Make it in your favorite oversized coffee mug for a cozy meal. something warm, nourishing, and comforting. w down, "
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": null,
+   "preset": {
+    "baseUid": "",
+    "toppings": [
+     {
+      "label": "Beef or chicken bone broth",
+      "amount": 1.0,
+      "unit": "serving",
+      "libraryName": "beef bone broth"
+     },
+     {
+      "label": "Butter and/or ghee",
+      "amount": 1.0,
+      "unit": "serving",
+      "libraryName": "ghee"
+     },
+     {
+      "label": "Salt, to taste",
+      "amount": 1.0,
+      "unit": "serving",
+      "libraryName": "salt"
+     },
+     {
+      "label": "Magnesium and potassium electrolytes",
+      "amount": 1.0,
+      "unit": "serving"
+     }
+    ],
+    "book": null
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:back-to-basics-breakfast",
+   "id": "back-to-basics-breakfast",
+   "title": "Back to Basics Breakfast",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/back-to-basics-breakfast.jpg",
+   "description": "1 Spoon — Simple ingredients, minimal cleanup, and ready in minutes. Meal Prep Friendly — Cook your bacon ahead of time and keep it in the fridge. When you're hungry, all you have to do is scramble a couple of eggs. Fat-Forward & Satiating — The combination of eggs, bacon, and butter is rich, satisfying, and keeps many people full for hours. Sometimes Simple Is Perfect — Not every meal has to be complicated. This is ",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Add sliced avocado for extra healthy fats. Top with salsa or diced tomatoes if you're eating keto. Sprinkle with your favorite shredded cheese before serving. Enjoy the bacon with a side of cottage cheese for even more protein. Add sliced jalapeños or your favorite hot sauce if you like a little heat."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "950 cal · P 45g · F 82g · C 2g · $2.85",
+   "preset": {
+    "baseUid": "",
+    "toppings": [
+     {
+      "label": "Four strips of thick-cut bacon",
+      "amount": 4.0,
+      "unit": "strip",
+      "libraryName": "bacon"
+     },
+     {
+      "label": "Two scrambled eggs with two extra egg yolks",
+      "amount": 2.0,
+      "unit": "piece",
+      "libraryName": "eggs (large)"
+     },
+     {
+      "label": "Two tablespoons of butter",
+      "amount": 2.0,
+      "unit": "tbsp",
+      "libraryName": "butter"
+     }
+    ],
+    "book": "950 cal · P 45g · F 82g · C 2g · $2.85"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:bacon-butter-burger",
+   "id": "bacon-butter-burger",
+   "title": "Bacon Butter Burger",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/bacon-butter-burger.jpg",
+   "description": "1 Spoon — Three simple ingredients. Cook the burger and bacon, slice off a few pats of butter, and you've got a satisfying meal. Protein & Fat Forward — Beef, bacon, and butter provide complete protein and plenty of healthy fat to help keep you satisfied. Customize Every Bite — Eat it just as it is, or add cheese, Butter Mayo, Ranch, Blue Cheese, pickles, jalapeños, or your favorite toppings. Deeply Satisfying — This",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Add your favorite cheese. Dip each bite in Butter Mayo. Top with Ranch Dressing or Blue Cheese Dressing. Add dill pickles for a little crunch. Add jalapeños or your favorite hot sauce. Serve with sliced avocado for extra healthy fat."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~1,150 cal · P ~60g · F ~98g · C 0g · ~$4.70",
+   "preset": {
+    "baseUid": "",
+    "toppings": [
+     {
+      "label": "6-ounce beef burger",
+      "amount": 6.0,
+      "unit": "oz",
+      "libraryName": "ground beef 80/20"
+     },
+     {
+      "label": "Five slices bacon",
+      "amount": 5.0,
+      "unit": "slice",
+      "libraryName": "bacon"
+     },
+     {
+      "label": "Butter pats on the side",
+      "amount": 1.0,
+      "unit": "serving",
+      "libraryName": "butter"
+     }
+    ],
+    "book": "~1,150 cal · P ~60g · F ~98g · C 0g · ~$4.70"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:bacon-butter-sammies",
+   "id": "bacon-butter-sammies",
+   "title": "Bacon Butter Sammies",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/bacon-butter-sammies.jpg",
+   "description": "½ Spoon — Almost no prep and ready in minutes. Perfect Finger Food — Easy to eat, pack, and snack on. One Simple Upgrade — Add a runny egg when you want to make it extra satisfying. Tiny but Mighty — Crispy bacon, creamy butter, and a rich egg yolk create an incredibly satisfying bite.",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Add a runny fried egg for extra richness. Add your favorite cheese. Add jalapeños or hot sauce. Keto Version: Add avocado or tomato."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~890 cal · P ~32g · F ~82g · C ~1g · ~$2.25",
+   "preset": {
+    "baseUid": "",
+    "toppings": [
+     {
+      "label": "Crispy bacon",
+      "amount": 1.0,
+      "unit": "serving",
+      "libraryName": "bacon"
+     },
+     {
+      "label": "Butter",
+      "amount": 1.0,
+      "unit": "serving",
+      "libraryName": "butter"
+     },
+     {
+      "label": "Optional runny egg",
+      "amount": 1.0,
+      "unit": "serving",
+      "libraryName": "eggs (large)"
+     }
+    ],
+    "book": "~890 cal · P ~32g · F ~82g · C ~1g · ~$2.25"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:beefy-egg-bowl",
+   "id": "beefy-egg-bowl",
+   "title": "Beefy Egg Bowl",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/beefy-egg-bowl.jpg",
+   "description": "½ Spoon — One skillet, a few simple ingredients, and dinner is done. Protein & Fat Forward — Beef, eggs, and butter make a satisfying meal that keeps you full for hours. Easy to Customize — Change the seasoning, cheese, or toppings to create a completely different bowl whenever you want.",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Add shredded cheddar or freshly grated Parmesan. Top with Butter Mayo, Ranch Dressing, or Blue Cheese Dressing. Season with Magic Taco Dust for a taco- inspired bowl. Add crispy bacon for extra crunch. Keto Version: Add avocado, sautéed mushrooms, spinach, or jalapeños."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~1,030 cal · P ~66g · F ~80g · C ~2g · ~$3.15",
+   "preset": {
+    "baseUid": "",
+    "toppings": [
+     {
+      "label": "8 ounces browned ground beef",
+      "amount": 8.0,
+      "unit": "oz",
+      "libraryName": "ground beef 80/20"
+     },
+     {
+      "label": "3 scrambled eggs",
+      "amount": 3.0,
+      "unit": "piece",
+      "libraryName": "eggs (large)"
+     },
+     {
+      "label": "2 tablespoons butter",
+      "amount": 2.0,
+      "unit": "tbsp",
+      "libraryName": "butter"
+     }
+    ],
+    "book": "~1,030 cal · P ~66g · F ~80g · C ~2g · ~$3.15"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:butter-burger-bowl",
+   "id": "butter-burger-bowl",
+   "title": "Butter Burger Bowl",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/butter-burger-bowl.jpg",
+   "description": "½ Spoon — Brown the beef, add your toppings, and you're done. Protein & Fat Forward — Ground beef, butter, and Parmesan create a filling meal packed with complete protein and healthy fats. Endlessly Versatile — Change the seasoning, swap the cheese, add an egg, or pile on your favorite toppings. One simple bowl can become dozens of different meals. Budget Friendly — Ground beef is one of the most affordable proteins ",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Season it with Magic Taco Dust for a taco bowl. Add Butter Mayo, Ranch Dressing, Blue Cheese Dressing, or Queen’s White Sauce Top with a fried egg for even more protein. Swap Parmesan for cheddar, mozzarella, pepper jack, or your favorite cheese. Keto Version: Add avocado, salsa, tomatoes, jalapeños, or your favorite low-carb toppings."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~760 cal · P ~43g · F ~63g · C ~1g · ~$2.55",
+   "preset": {
+    "baseUid": "",
+    "toppings": [
+     {
+      "label": "6 ounces browned ground beef",
+      "amount": 6.0,
+      "unit": "oz",
+      "libraryName": "ground beef 80/20"
+     },
+     {
+      "label": "Freshly grated Parmesan cheese",
+      "amount": 1.0,
+      "unit": "serving",
+      "libraryName": "parmesan"
+     },
+     {
+      "label": "2 tablespoons butter",
+      "amount": 2.0,
+      "unit": "tbsp",
+      "libraryName": "butter"
+     }
+    ],
+    "book": "~760 cal · P ~43g · F ~63g · C ~1g · ~$2.55"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:butter-roast-and-fried-eggs",
+   "id": "butter-roast-and-fried-eggs",
+   "title": "Butter Roast and Fried Eggs",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/butter-roast-and-fried-eggs.jpg",
+   "description": "½ Spoon — Fry a few eggs, reheat the roast, and dinner is ready. Simple Never Gets Old — Sometimes butter, salt, eggs, and good beef are all you need. Meal Prep Friendly — Leftover roast makes this one of the fastest high-protein meals you can put together. Easy to Customize — Add gravy, cheese, sauces, or vegetables depending on what you're craving.",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Top with Queen's Gravy. Drizzle with Queen's White Sauce. Add Parmesan or blue cheese crumbles. Build a roast and fried egg sandwich on a Carnivore Bun. Keto Version: Serve with sautéed mushrooms, peppers, onions, or asparagus."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~1,040 cal · P ~74g · F ~76g · C ~2g · ~$6.15",
+   "preset": {
+    "baseUid": "girl_come_eat:savory-roast",
+    "toppings": [
+     {
+      "label": "4 fried eggs",
+      "amount": 4.0,
+      "unit": "piece",
+      "libraryName": "eggs (large)"
+     },
+     {
+      "label": "Butter",
+      "amount": 1.0,
+      "unit": "serving",
+      "libraryName": "butter"
+     },
+     {
+      "label": "Salt",
+      "amount": 1.0,
+      "unit": "serving",
+      "libraryName": "salt"
+     }
+    ],
+    "book": "~1,040 cal · P ~74g · F ~76g · C ~2g · ~$6.15",
+    "baseAmount": 7.0,
+    "baseUnit": "oz"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:butter-based-ribeye",
+   "id": "butter-based-ribeye",
+   "title": "Butter-Based Ribeye",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/butter-based-ribeye.jpg",
+   "description": "1 Spoon — Great steak doesn't have to be complicated. Nutrient Dense — Red meat is packed with complete protein, highly bioavailable iron, zinc, and B vitamins. Naturally Satisfying — The combination of marbled fat and butter makes this a meal that keeps you full for hours. Simple Is Enough — A quality steak doesn't need fancy sauces or complicated recipes to be incredible. Fits Your Budget — Ribeye is amazing when i",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Add eggs for an incredible steak and eggs breakfast. Serve with sliced avocado for extra healthy fat. Pair with cottage cheese if you want even more protein. Add steak sauce if that's your thing... I won't judge. Finish with cracked pepper, flaky salt, or a little garlic butter."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~980 cal · P ~62g · F ~81g · C 0g · ~$6.40",
+   "preset": {
+    "baseUid": "",
+    "toppings": [
+     {
+      "label": "Grilled ribeye steak",
+      "amount": 10.0,
+      "unit": "oz",
+      "libraryName": "ribeye"
+     },
+     {
+      "label": "Butter",
+      "amount": 1.0,
+      "unit": "serving",
+      "libraryName": "butter"
+     },
+     {
+      "label": "Fresh dill or parsley",
+      "amount": 1.0,
+      "unit": "serving"
+     },
+     {
+      "label": "Your favorite steak seasoning",
+      "amount": 1.0,
+      "unit": "serving",
+      "libraryName": "chuck steak"
+     }
+    ],
+    "book": "~980 cal · P ~62g · F ~81g · C 0g · ~$6.40"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:buttery-cloud-eggs",
+   "id": "buttery-cloud-eggs",
+   "title": "Buttery Cloud Eggs",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/buttery-cloud-eggs.jpg",
+   "description": "½ Spoon — One of the fastest, easiest meals you can make. Fat Forward — Extra yolks and butter create a rich, satisfying meal that helps keep you full. Cloud-Like Texture — Pull the eggs off the heat while they're still slightly shiny. They'll finish cooking from the residual heat, giving you soft, creamy eggs instead of dry, rubbery ones. Comfort Food — Warm, buttery eggs are simple, nourishing, and perfect when you",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Add your favorite cheese. Top with bacon, sausage, or leftover taco meat. Add sliced avocado for extra healthy fat. Add fresh tomato if you're keto. Finish with salsa or your favorite hot sauce. Toss in sautéed mushrooms, peppers, spinach, or onions for a keto version."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~720 cal · P ~27g · F ~66g · C ~2g · ~$1.35",
+   "preset": {
+    "baseUid": "",
+    "toppings": [
+     {
+      "label": "Three whole eggs",
+      "amount": 3.0,
+      "unit": "piece",
+      "libraryName": "eggs (large)"
+     },
+     {
+      "label": "Three egg yolks",
+      "amount": 3.0,
+      "unit": "piece",
+      "libraryName": "eggs (large)"
+     },
+     {
+      "label": "Three tablespoons butter",
+      "amount": 3.0,
+      "unit": "tbsp",
+      "libraryName": "butter"
+     },
+     {
+      "label": "Salt, to taste",
+      "amount": 1.0,
+      "unit": "serving",
+      "libraryName": "salt"
+     }
+    ],
+    "book": "~720 cal · P ~27g · F ~66g · C ~2g · ~$1.35"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:classic-cheeseburger",
+   "id": "classic-cheeseburger",
+   "title": "Classic Cheeseburger",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/classic-cheeseburger.jpg",
+   "description": "1 Spoon — Three simple ingredients. Cook the burger and bacon, slice off a few pats of butter, and you've got a satisfying meal. Protein & Fat Forward — Beef, bacon, and butter provide complete protein and plenty of healthy fat to help keep you satisfied. Customize Every Bite — Eat it just as it is, or add cheese, Butter Mayo, Ranch, Blue Cheese, pickles, jalapeños, or your favorite toppings. Deeply Satisfying — This",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Add crispy bacon. Spread on Butter Mayo. Try Ranch Dressing or Blue Cheese Dressing. Add dill pickles for extra crunch. Keto Version: Add lettuce, tomato, onion, or your favorite burger toppings. Add jalapeños or hot sauce for a little kick."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~900 cal · P ~65g · F ~68g · C ~5g · ~$3.85",
+   "preset": {
+    "baseUid": "girl_come_eat:carnivore-buns",
+    "toppings": [
+     {
+      "label": "6-ounce beef burger",
+      "amount": 6.0,
+      "unit": "oz",
+      "libraryName": "ground beef 80/20"
+     },
+     {
+      "label": "1 slice cheddar cheese",
+      "amount": 1.0,
+      "unit": "slice",
+      "libraryName": "cheddar"
+     }
+    ],
+    "book": "~900 cal · P ~65g · F ~68g · C ~5g · ~$3.85",
+    "baseAmount": 1.0,
+    "baseUnit": "bun"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:classic-steak-and-eggs",
+   "id": "classic-steak-and-eggs",
+   "title": "Classic Steak and Eggs",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/classic-steak-and-eggs.jpg",
+   "description": "1 Spoon — Simple ingredients, big payoff. Classic Comfort Food — Steak and eggs is a timeless combination that's satisfying any time of day. Protein & Fat Forward — Packed with complete protein and healthy fats to help keep you full. Easy to Customize — Change the eggs, swap the fat, or add your favorite toppings to keep it interesting.",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Swap the fried eggs for scrambled, poached, or hard- boiled eggs. Replace the butter with Ghee Bombs for extra flavor. Add shredded Parmesan or blue cheese crumbles. Add hot sauce or jalapeños for a little kick. Keto Version: Add avocado or your favorite low-carb vegetables."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~1,150 cal · P ~76g · F ~88g · C ~2g · ~$6.05",
+   "preset": {
+    "baseUid": "",
+    "toppings": [
+     {
+      "label": "6-7 ounce chuck steak",
+      "amount": 6.0,
+      "unit": "oz",
+      "libraryName": "chuck steak"
+     },
+     {
+      "label": "4 slices bacon",
+      "amount": 4.0,
+      "unit": "slice",
+      "libraryName": "bacon"
+     },
+     {
+      "label": "2 fried eggs",
+      "amount": 2.0,
+      "unit": "piece",
+      "libraryName": "eggs (large)"
+     },
+     {
+      "label": "3 tablespoons butter",
+      "amount": 3.0,
+      "unit": "tbsp",
+      "libraryName": "butter"
+     }
+    ],
+    "book": "~1,150 cal · P ~76g · F ~88g · C ~2g · ~$6.05"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:clean-out-the-fridge-bowl",
+   "id": "clean-out-the-fridge-bowl",
+   "title": "Clean Out the Fridge Bowl",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/clean-out-the-fridge-bowl.jpg",
+   "description": "1 Spoon — Most of the ingredients are already cooked, so this meal comes together in just a few minutes. Uses Up Leftovers — This is the perfect way to turn random odds and ends in your fridge into a satisfying meal instead of letting them go to waste. Protein & Fat Forward — Eggs, beef, cheese, and hot dogs create a hearty meal that's both filling and satisfying. Budget Friendly — One of the easiest ways to save mon",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Swap the hot dog for bacon or sausage. Add avocado for extra healthy fat. Top with salsa or hot sauce if you're eating keto. Toss in leftover taco meat, steak, chicken, or pork instead of ground beef. Add pickles or jalapeños for a little crunch and tang."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~960 cal · P ~58g · F ~77g · C ~4g · ~$3.70",
+   "preset": {
+    "baseUid": "",
+    "toppings": [
+     {
+      "label": "Three fried eggs",
+      "amount": 3.0,
+      "unit": "piece",
+      "libraryName": "eggs (large)"
+     },
+     {
+      "label": "About 5 ounces cooked ground beef",
+      "amount": 5.0,
+      "unit": "oz",
+      "libraryName": "ground beef 80/20"
+     },
+     {
+      "label": "One Nathan's hot dog",
+      "amount": 1.0,
+      "unit": "piece",
+      "libraryName": "hot dogs (beef franks)"
+     },
+     {
+      "label": "About 2 ounces shredded cheese",
+      "amount": 2.0,
+      "unit": "oz",
+      "libraryName": "cheddar"
+     },
+     {
+      "label": "One tablespoon sour cream",
+      "amount": 1.0,
+      "unit": "tbsp",
+      "libraryName": "sour cream"
+     }
+    ],
+    "book": "~960 cal · P ~58g · F ~77g · C ~4g · ~$3.70"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:country-roast-breakfast",
+   "id": "country-roast-breakfast",
+   "title": "Country Roast Breakfast",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/country-roast-breakfast.jpg",
+   "description": "1 Spoon — Leftover roast means breakfast is only a few minutes away. Comfort Food Without the Crash — Rich gravy, tender roast, and fried eggs make this feel like an old-fashioned country breakfast. Protein & Fat Forward — A hearty meal that keeps you satisfied for hours. Perfect for Leftovers — One roast can become sandwiches, bowls, breakfast plates, nachos, and more.",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Sprinkle with freshly grated Parmesan. Add sliced jalapeños or red pepper flakes for heat. Drizzle with Queen's White Sauce instead of gravy. Serve on a Carnivore Bun with melted cheese for an incredible roast sandwich. Keto Version: Add sautéed peppers, onions, mushrooms, or spinach."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~980 cal · P ~68g · F ~70g · C ~3g · ~$6.20",
+   "preset": {
+    "baseUid": "girl_come_eat:savory-roast",
+    "toppings": [
+     {
+      "label": "3 fried eggs",
+      "amount": 3.0,
+      "unit": "piece",
+      "libraryName": "eggs (large)"
+     },
+     {
+      "label": "Queen's Gravy",
+      "amount": 0.25,
+      "unit": "cup",
+      "recipeUid": "girl_come_eat:queen-s-gravy"
+     }
+    ],
+    "book": "~980 cal · P ~68g · F ~70g · C ~3g · ~$6.20",
+    "baseAmount": 7.0,
+    "baseUnit": "oz"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:dreamy-creamy-bacon",
+   "id": "dreamy-creamy-bacon",
+   "title": "Dreamy Creamy Bacon",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/dreamy-creamy-bacon.jpg",
+   "description": "½ Spoon — If you've already cooked your bacon, this meal comes together in less than five minutes. Protein & Fat Forward — Bacon and cottage cheese make a satisfying combination that can help keep you full. Warm Meets Cold — Warm, crispy bacon paired with cool, creamy cottage cheese creates an amazing contrast in texture and flavor. Simple Doesn't Mean Boring — A sprinkle of Everything But the Bagel seasoning takes t",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Spread a little butter under the cottage cheese for an extra fat-forward bite. Swap the cottage cheese for mashed avocado or enjoy both together. Add sliced tomatoes if you're eating keto. Top with dill pickle slices for a salty, tangy crunch. Prefer cream cheese? It makes an equally delicious spread."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~670 cal · P ~34g · F ~56g · C ~4g · ~$2.55",
+   "preset": {
+    "baseUid": "",
+    "toppings": [
+     {
+      "label": "Four strips of thick-cut bacon",
+      "amount": 4.0,
+      "unit": "strip",
+      "libraryName": "bacon"
+     },
+     {
+      "label": "¼ cup cottage cheese",
+      "amount": 0.25,
+      "unit": "cup",
+      "libraryName": "cottage cheese (Daisy 4%)"
+     },
+     {
+      "label": "Everything But the Bagel seasoning",
+      "amount": 1.0,
+      "unit": "serving"
+     }
+    ],
+    "book": "~670 cal · P ~34g · F ~56g · C ~4g · ~$2.55"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:five-minute-fry-up",
+   "id": "five-minute-fry-up",
+   "title": "Five Minute Fry-Up",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/five-minute-fry-up.jpg",
+   "description": "1 Spoon: Very little mental energy or effort required. This plate is fast, fat-forward, and deeply satisfying, with approximately 96 grams of fat and 50 grams of protein. It costs less than $3 to make and should keep you full for hours. At roughly 7 grams of carbs, it still fits comfortably into many low-carb approaches; omit the cottage cheese and mustard to reduce the carbs further.",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Keto Version Add grilled onions and peppers to the eggs. Top the eggs with sliced avocado. Swap the mustard for sugar-free ketchup. Carnivore Version Keep the plate as written, but omit the mustard. Buttery Cloud Eggs"
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~1,095 cal · P ~50 g · F ~96 g · C ~7 g · ~$2.95",
+   "preset": {
+    "baseUid": "",
+    "toppings": [
+     {
+      "label": "3 eggs + 3 egg yolks",
+      "amount": 3.0,
+      "unit": "piece",
+      "libraryName": "eggs (large)"
+     },
+     {
+      "label": "3 tablespoons butter",
+      "amount": 3.0,
+      "unit": "tbsp",
+      "libraryName": "butter"
+     },
+     {
+      "label": "4 ounces kielbasa",
+      "amount": 4.0,
+      "unit": "oz",
+      "libraryName": "kielbasa (plain ground pork)"
+     },
+     {
+      "label": "¼ cup cottage cheese",
+      "amount": 0.25,
+      "unit": "cup",
+      "libraryName": "cottage cheese (Daisy 4%)"
+     },
+     {
+      "label": "Drizzle of mustard",
+      "amount": 1.0,
+      "unit": "tsp",
+      "libraryName": "mustard"
+     }
+    ],
+    "book": "~1,095 cal · P ~50 g · F ~96 g · C ~7 g · ~$2.95"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:girl-dinner-plate",
+   "id": "girl-dinner-plate",
+   "title": "Girl Dinner Plate",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/girl-dinner-plate.jpg",
+   "description": "½ Spoon — No cooking required if your bacon and eggs are already prepped. Meal Prep Friendly — Make the deviled eggs and bacon ahead of time, then assemble in minutes. Protein Packed Perfect for Snacking or Lunch Great for Busy Days",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Add your favorite cheese, or cheese chips. Add dill pickles for extra crunch. Serve with Ranch Dressing or Blue Cheese Dressing for dipping. Add jalapeños if you like a little heat. Add sliced avocado for extra healthy fat. Swap the summer sausage for pepperoni, salami, beef sticks, or leftover steak."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~980 cal · P ~48g · F ~83g · C ~2g · ~$3.55",
+   "preset": {
+    "baseUid": "girl_come_eat:deviled-eggs",
+    "toppings": [
+     {
+      "label": "Butter Mayo",
+      "amount": 1.0,
+      "unit": "serving",
+      "recipeUid": "girl_come_eat:butter-mayo"
+     },
+     {
+      "label": "Three slices thick-cut bacon",
+      "amount": 3.0,
+      "unit": "slice",
+      "libraryName": "bacon"
+     },
+     {
+      "label": "Three slices beef summer sausage",
+      "amount": 3.0,
+      "unit": "slice"
+     }
+    ],
+    "book": "~980 cal · P ~48g · F ~83g · C ~2g · ~$3.55",
+    "baseAmount": 4.0,
+    "baseUnit": "piece"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:golden-cheese-omelet",
+   "id": "golden-cheese-omelet",
+   "title": "Golden Cheese Omelet",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/golden-cheese-omelet.jpg",
+   "description": "1 Spoon — Fast, comforting, and ready in minutes. Protein & Fat Forward — Eggs, cheese, and sour cream make for a filling, satisfying meal. Works Both Ways — Keep it strict carnivore, or add a handful of raspberries for a beautiful keto-friendly plate. Simple Can Be Beautiful — This plate is proof that you don't need a long ingredient list to make something that looks—and tastes—special.",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Add crispy bacon. Serve with sliced avocado. Top with cottage cheese for even more protein. Add hot sauce or salsa for a keto-friendly twist. Keto Version: Serve with a handful of raspberries or your favorite low-carb berries. Strict Carnivore: Skip the berries and enjoy it exactly as it is."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~700 cal · P ~34g · F ~58g · C ~3g · ~$2.65",
+   "preset": {
+    "baseUid": "",
+    "toppings": [
+     {
+      "label": "Three-egg cheese omelet",
+      "amount": 3.0,
+      "unit": "piece",
+      "libraryName": "eggs (large)"
+     },
+     {
+      "label": "Melted cheddar cheese",
+      "amount": 1.0,
+      "unit": "serving",
+      "libraryName": "cheddar"
+     },
+     {
+      "label": "Sour cream",
+      "amount": 1.0,
+      "unit": "serving",
+      "libraryName": "sour cream"
+     },
+     {
+      "label": "Fresh raspberries",
+      "amount": 1.0,
+      "unit": "serving"
+     }
+    ],
+    "book": "~700 cal · P ~34g · F ~58g · C ~3g · ~$2.65"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:golden-yolk-burger",
+   "id": "golden-yolk-burger",
+   "title": "Golden Yolk Burger",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/golden-yolk-burger.jpg",
+   "description": "½ Spoon — Cook a burger, fry an egg, and dinner is done. Protein Packed — Beef and eggs provide complete protein to help keep you satisfied. Rich & Satisfying — That runny yolk creates an instant sauce that pairs perfectly with Butter Mayo. Simple & Fast — This is proof that a satisfying meal doesn't have to be complicated or take all night to make. Comfort Food — Few things beat cutting into a perfectly cooked egg a",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Add your favorite cheese. Add crispy bacon for even more flavor. Try it with Ranch Dressing or Blue Cheese Dressing instead of Butter Mayo. Add dill pickles for extra crunch. Top with jalapeños or hot sauce if you like a little heat. Serve with sliced avocado for extra healthy fat."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~760 cal · P ~46g · F ~61g · C ~1g · ~$2.20",
+   "preset": {
+    "baseUid": "",
+    "toppings": [
+     {
+      "label": "6-ounce beef burger",
+      "amount": 6.0,
+      "unit": "oz",
+      "libraryName": "ground beef 80/20"
+     },
+     {
+      "label": "One fried egg with a runny yolk",
+      "amount": 1.0,
+      "unit": "piece",
+      "libraryName": "eggs (large)"
+     },
+     {
+      "label": "Butter Mayo",
+      "amount": 2.0,
+      "unit": "tbsp",
+      "recipeUid": "girl_come_eat:butter-mayo"
+     }
+    ],
+    "book": "~760 cal · P ~46g · F ~61g · C ~1g · ~$2.20"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:loaded-beef-omelet",
+   "id": "loaded-beef-omelet",
+   "title": "Loaded Beef Omelet",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/loaded-beef-omelet.jpg",
+   "description": "1 Spoon — Most of the ingredients are already cooked, so this meal comes together in just a few minutes. Uses Up Leftovers — This is the perfect way to turn random odds and ends in your fridge into a satisfying meal instead of letting them go to waste. Protein & Fat Forward — Eggs, beef, cheese, and hot dogs create a hearty meal that's both filling and satisfying. Budget Friendly — One of the easiest ways to save mon",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Add crispy bacon for even more flavor. Top with Blue Cheese Dressing for a rich, tangy twist. Drizzle with Ranch Dressing if that's more your style. Add hot sauce or salsa if you're eating keto. Add sliced avocado for extra healthy fat."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~960 cal · P ~58g · F ~77g · C ~4g · ~$3.70",
+   "preset": {
+    "baseUid": "",
+    "toppings": [
+     {
+      "label": "Three fried eggs",
+      "amount": 3.0,
+      "unit": "piece",
+      "libraryName": "eggs (large)"
+     },
+     {
+      "label": "About 5 ounces cooked ground beef",
+      "amount": 5.0,
+      "unit": "oz",
+      "libraryName": "ground beef 80/20"
+     },
+     {
+      "label": "One Nathan's hot dog",
+      "amount": 1.0,
+      "unit": "piece",
+      "libraryName": "hot dogs (beef franks)"
+     },
+     {
+      "label": "About 2 ounces shredded cheese",
+      "amount": 2.0,
+      "unit": "oz",
+      "libraryName": "cheddar"
+     },
+     {
+      "label": "One tablespoon sour cream",
+      "amount": 1.0,
+      "unit": "tbsp",
+      "libraryName": "sour cream"
+     }
+    ],
+    "book": "~960 cal · P ~58g · F ~77g · C ~4g · ~$3.70"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:loaded-chicken-club-chaffles",
+   "id": "loaded-chicken-club-chaffles",
+   "title": "Loaded Chicken Club Chaffles",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/loaded-chicken-club-chaffles.jpg",
+   "description": "1 Spoon — If you've already batch-prepped your chaffles, lunch is ready in just a couple of minutes. Perfect for Meal Prep — Keep chaffles in the freezer so you always have a satisfying meal ready to go. High Protein & Satiating — Plenty of protein and fat to help keep you full for hours. Simple Doesn't Mean Boring — Different textures and flavors make this feel like a real meal while keeping it incredibly easy to pu",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Add sliced avocado for extra healthy fats. Melt a slice of your favorite cheese over the warm chaffles. Top with jalapeños and a dollop of sour cream for a little kick. Add sliced tomatoes if you're eating keto. Chop everything up and turn it into a protein bowl or hearty salad. Skip the mustard or pickles—or swap in Ranch, Blue Cheese Dressing, or Pizza Butter for a completely different flavor."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~1,000 cal · P ~95g · F ~65g · C ~8g · ~$3.55",
+   "preset": {
+    "baseUid": "girl_come_eat:chicken-club-chaffles",
+    "toppings": [
+     {
+      "label": "About ½ cup cottage cheese",
+      "amount": 0.5,
+      "unit": "cup",
+      "libraryName": "cottage cheese (Daisy 4%)"
+     },
+     {
+      "label": "A drizzle of mustard",
+      "amount": 1.0,
+      "unit": "tsp",
+      "libraryName": "mustard"
+     },
+     {
+      "label": "Dill pickle chips",
+      "amount": 1.0,
+      "unit": "serving",
+      "libraryName": "pickles (dill chips)"
+     }
+    ],
+    "book": "~1,000 cal · P ~95g · F ~65g · C ~8g · ~$3.55",
+    "baseAmount": 2.0,
+    "baseUnit": "chaffle"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:loaded-cheese-chip-nachos",
+   "id": "loaded-cheese-chip-nachos",
+   "title": "Loaded Cheese Chip Nachos",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/loaded-cheese-chip-nachos.jpg",
+   "description": "1 Spoon — A fast meal that comes together with just a handful of ingredients. Comfort Food Without the Crash — It delivers all the cheesy, crunchy satisfaction of nachos while keeping the focus on protein and fat. Endlessly Customizable — Change the meat, cheese, toppings, or sauce to make a completely different plate every time. Great for Sharing...If You Want To — It makes a fun appetizer, quick lunch, or satisfyin",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Swap the ground beef for steak, chicken, or leftover roast. Top with Ranch Dressing, Blue Cheese Dressing, or extra sour cream. Add jalapeños for some heat. Keto Version: Add tomatoes, pico de gallo, shredded lettuce, olives, or avocado. Mix up the cheeses with pepper jack, mozzarella, or Colby Jack."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~690 cal · P ~43g · F ~52g · C ~4g · ~$2.55",
+   "preset": {
+    "baseUid": "girl_come_eat:cheese-chips",
+    "toppings": [
+     {
+      "label": "Magic Taco Dust",
+      "amount": 4.0,
+      "unit": "oz",
+      "recipeUid": "girl_come_eat:magic-taco-dust"
+     },
+     {
+      "label": "1 ounce shredded cheddar",
+      "amount": 1.0,
+      "unit": "oz",
+      "libraryName": "cheddar"
+     },
+     {
+      "label": "1 tablespoon sour cream",
+      "amount": 1.0,
+      "unit": "tbsp",
+      "libraryName": "sour cream"
+     }
+    ],
+    "book": "~690 cal · P ~43g · F ~52g · C ~4g · ~$2.55",
+    "baseAmount": 1.0,
+    "baseUnit": "serving"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:loaded-deviled-eggs",
+   "id": "loaded-deviled-eggs",
+   "title": "Loaded Deviled Eggs",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/loaded-deviled-eggs.jpg",
+   "description": "1 Spoon — If your eggs are already boiled, this meal comes together in just a few minutes. Budget Friendly — A filling, protein-rich meal for well under two dollars. Perfect Meal Prep — Make a batch ahead of time for quick lunches, snacks, or breakfast. Creamy, Smoky & Satisfying — Rich Butter Mayo, crispy bacon, and smoked paprika create big flavor with just a handful of ingredients. High Protein, High Fat — Great f",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Add a dash of cayenne or hot sauce for a little kick. Sprinkle with shredded cheddar or Parmesan. Top with chopped pickles or pickle relish if you're keto. Garnish with fresh chives or dill. Add a slice of avocado alongside for extra healthy fat."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~610 cal · P ~28g · F ~52g · C ~2g · ~$1.77",
+   "preset": {
+    "baseUid": "girl_come_eat:deviled-eggs",
+    "toppings": [
+     {
+      "label": "Butter Mayo",
+      "amount": 1.0,
+      "unit": "serving",
+      "recipeUid": "girl_come_eat:butter-mayo"
+     },
+     {
+      "label": "2 Strips crumbled bacon",
+      "amount": 2.0,
+      "unit": "strip",
+      "libraryName": "bacon"
+     },
+     {
+      "label": "Smoked paprika",
+      "amount": 1.0,
+      "unit": "serving"
+     }
+    ],
+    "book": "~610 cal · P ~28g · F ~52g · C ~2g · ~$1.77",
+    "baseAmount": 4.0,
+    "baseUnit": "piece"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:loaded-steak-plate",
+   "id": "loaded-steak-plate",
+   "title": "Loaded Steak Plate",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/loaded-steak-plate.jpg",
+   "description": "1 Spoon — If your deviled eggs and ghee bombs are already prepped, dinner comes together quickly. Rich & Satisfying — Steak, bacon, creamy deviled eggs, and flavorful ghee make every bite packed with flavor. Meal Prep Friendly — This plate is a perfect example of how prepping a few components ahead of time can make dinners faster all week. More Than One Way to Eat Eggs — Fried, scrambled, boiled, or deviled— changing",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Swap the ghee bombs for butter. Replace the deviled eggs with fried or scrambled eggs. Add shredded cheddar or blue cheese crumbles. Serve with Ranch Dressing or Blue Cheese Dressing. Keto Version: Add avocado, sliced tomatoes, or your favorite low-carb vegetables."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~1,050 cal · P ~65g · F ~82g · C ~2g · ~$6.45",
+   "preset": {
+    "baseUid": "girl_come_eat:deviled-eggs",
+    "toppings": [
+     {
+      "label": "6-7 ounce chuck steak",
+      "amount": 6.0,
+      "unit": "oz",
+      "libraryName": "chuck steak"
+     },
+     {
+      "label": "Smoked Paprika Ghee Bombs",
+      "amount": 1.0,
+      "unit": "serving",
+      "recipeUid": "girl_come_eat:smoked-paprika-ghee-bombs"
+     },
+     {
+      "label": "3 slices thick-cut bacon",
+      "amount": 3.0,
+      "unit": "slice",
+      "libraryName": "bacon"
+     }
+    ],
+    "book": "~1,050 cal · P ~65g · F ~82g · C ~2g · ~$6.45",
+    "baseAmount": 2.0,
+    "baseUnit": "piece"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:meatballs-and-eggs-with-blue-cheese",
+   "id": "meatballs-and-eggs-with-blue-cheese",
+   "title": "Meatballs and Eggs with Blue Cheese",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/meatballs-and-eggs-with-blue-cheese.jpg",
+   "description": "1 Spoon: Most of the work is already done. Built Around Meal Prep: Frozen meatballs and homemade dressing make this an incredibly fast meal. High Protein & Filling: A satisfying balance of protein and fat that keeps you full. Easy to Change Up: Simply changing the eggs or sauce makes it feel like an entirely different meal.",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Swap fried eggs for scrambled, hard-boiled, or deviled eggs. Drizzle with Queen’s White Sauce instead of blue cheese dressing. Chop everything together for a hearty meatball breakfast bowl. Serve with cottage cheese instead of blue cheese dressing. Add bacon for an even heartier meal."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~950 cal · P ~63g · F ~72g · C ~3g · ~$3.95",
+   "preset": {
+    "baseUid": "girl_come_eat:cheesy-meatballs",
+    "toppings": [
+     {
+      "label": "3 Fried Eggs",
+      "amount": 3.0,
+      "unit": "piece",
+      "libraryName": "eggs (large)"
+     },
+     {
+      "label": "2 Tablespoons Blue Cheese",
+      "amount": 2.0,
+      "unit": "tbsp",
+      "libraryName": "blue cheese"
+     }
+    ],
+    "book": "~950 cal · P ~63g · F ~72g · C ~3g · ~$3.95",
+    "baseAmount": 6.0,
+    "baseUnit": "piece"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:protein-bento-box",
+   "id": "protein-bento-box",
+   "title": "Protein Bento Box",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/protein-bento-box.jpg",
+   "description": "1 Spoon — No cooking required if your ingredients are already prepped. Neurodivergent Friendly — Individual compartments and finger foods can make meals feel less overwhelming. It's easy to swap ingredients based on what sounds good that day. Lunchbox Friendly — Pack it in a bento box, meal prep container, or lunch bag for an easy grab-and-go meal. Infinitely Flexible — Mix and match proteins, cheeses, dips, and side",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Add leftover steak, roast, chicken, or burger patties. Swap the hard-boiled eggs for Deviled Eggs. Use cheddar, Havarti, mozzarella, or your favorite cheese cubes instead of string cheese. Change up the dip with Blue Cheese Dressing or Butter Mayo. Keto Version: Add cucumber slices, berries, olives, or your favorite low-carb vegetables."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~930 cal · P ~73g · F ~63g · C ~8g · ~$4.15",
+   "preset": {
+    "baseUid": "girl_come_eat:hard-boiled-eggs",
+    "toppings": [
+     {
+      "label": "4 slices bacon",
+      "amount": 4.0,
+      "unit": "slice",
+      "libraryName": "bacon"
+     },
+     {
+      "label": "3 slices deli turkey",
+      "amount": 3.0,
+      "unit": "slice"
+     },
+     {
+      "label": "3 slices deli ham",
+      "amount": 3.0,
+      "unit": "slice"
+     },
+     {
+      "label": "2 string cheese",
+      "amount": 2.0,
+      "unit": "piece",
+      "libraryName": "string cheese"
+     },
+     {
+      "label": "Pickle spears",
+      "amount": 1.0,
+      "unit": "serving",
+      "libraryName": "pickles (dill chips)"
+     },
+     {
+      "label": "Homemade Ranch Dressing",
+      "amount": 1.0,
+      "unit": "serving",
+      "libraryName": "ranch dressing"
+     }
+    ],
+    "book": "~930 cal · P ~73g · F ~63g · C ~8g · ~$4.15",
+    "baseAmount": 3.0,
+    "baseUnit": "piece"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:protein-power-lunch",
+   "id": "protein-power-lunch",
+   "title": "Protein Power Lunch",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/protein-power-lunch.jpg",
+   "description": "1 Spoon: Open a can, chop an egg, cook some bacon, and you're done. This plate is packed with protein to help keep you full, making it a great choice on days when you're prioritizing protein or just need something that sticks with you. It's budget-friendly, easy to customize, and works for almost any way of eating. Add your favorite mix-ins, keep it simple, or turn it into a sandwich with a Carnivore Bun. Whether you",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Keto Mix in diced pickles, olives, onion, tomatoes, relish, extra mustard, or more mayo to make it your own. Carnivore Skip the pickles, olives, onion, tomatoes, and relish. Keep it simple, or serve the chicken salad on a Carnivore Bun for a hearty sandwich"
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~700 cal · P ~61 g · F ~49 g · C ~1 g · ~$3.20",
+   "preset": {
+    "baseUid": "girl_come_eat:easy-chicken-and-egg-salad",
+    "toppings": [
+     {
+      "label": "Crispy Bacon",
+      "amount": 1.0,
+      "unit": "serving",
+      "libraryName": "bacon"
+     }
+    ],
+    "book": "~700 cal · P ~61 g · F ~49 g · C ~1 g · ~$3.20",
+    "baseAmount": 1.0,
+    "baseUnit": "serving"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:roast-and-relax",
+   "id": "roast-and-relax",
+   "title": "Roast and Relax",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/roast-and-relax.jpg",
+   "description": "1 Spoon: Minimal effort, minimal decisions, and almost no prep. This plate is budget-friendly, fat-forward, and deeply satiating. It is also easy to adjust based on what your body tolerates. Keep the cottage cheese for extra creaminess and protein, or leave it out and add more butter for a simple dairy-free version. The roast makes it versatile, filling, and easy to build from leftovers.",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Keto Add sautéed vegetables or a small serving of sweet potato topped with butter. Dairy-Free Leave out the cottage cheese and add extra butter to keep the plate rich and filling."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~980 cal · P ~63 g · F ~80 g · C ~5 g · ~$4.75",
+   "preset": {
+    "baseUid": "girl_come_eat:savory-roast",
+    "toppings": [
+     {
+      "label": "3 tablespoons butter",
+      "amount": 3.0,
+      "unit": "tbsp",
+      "libraryName": "butter"
+     },
+     {
+      "label": "½ cup cottage cheese",
+      "amount": 0.5,
+      "unit": "cup",
+      "libraryName": "cottage cheese (Daisy 4%)"
+     }
+    ],
+    "book": "~980 cal · P ~63 g · F ~80 g · C ~5 g · ~$4.75",
+    "baseAmount": 8.0,
+    "baseUnit": "oz"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:runny-yolk-breakfast-sandwich",
+   "id": "runny-yolk-breakfast-sandwich",
+   "title": "Runny Yolk Breakfast Sandwich",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/runny-yolk-breakfast-sandwich.jpg",
+   "description": "1 Spoon — Toast, fry, stack, and eat. Portable — Perfect for mornings when you need breakfast in your hand. Classic Comfort Food — Crispy bacon, melty cheese, buttery bun, and runny eggs never disappoint. Meal Prep Friendly — Prep the buns ahead of time and breakfast comes together in minutes.",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Use a Carnivore Bun or two buttered, toasted slices of Carnivore Loaf. Add extra bacon when one layer simply isn’t enough. Cook the yolks runny for built-in sauce or firm for less mess. Swap the cheddar for mozzarella, Swiss, or blue cheese crumbles. Keto Version: Add avocado, tomato, or jalapeños. Skip the cheese and add extra butter for a dairy-light version."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~950 cal · P ~52g · F ~70g · C ~3g · ~$3.00",
+   "preset": {
+    "baseUid": "girl_come_eat:carnivore-buns",
+    "toppings": [
+     {
+      "label": "Bacon",
+      "amount": 1.0,
+      "unit": "serving",
+      "libraryName": "bacon"
+     },
+     {
+      "label": "Cheddar Cheese",
+      "amount": 1.0,
+      "unit": "serving",
+      "libraryName": "cheddar"
+     },
+     {
+      "label": "2 Fried Eggs",
+      "amount": 2.0,
+      "unit": "piece",
+      "libraryName": "eggs (large)"
+     },
+     {
+      "label": "Butter",
+      "amount": 1.0,
+      "unit": "serving",
+      "libraryName": "butter"
+     }
+    ],
+    "book": "~950 cal · P ~52g · F ~70g · C ~3g · ~$3.00",
+    "baseAmount": 1.0,
+    "baseUnit": "bun"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:the-coffeehouse-breakfast-plate",
+   "id": "the-coffeehouse-breakfast-plate",
+   "title": "The Coffeehouse Breakfast Plate",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/the-coffeehouse-breakfast-plate.jpg",
+   "description": "Coffeehouse Favorite: Soft, cheesy egg bites bring that familiar café breakfast experience home. Bacon Lover's Breakfast: Crispy bacon adds a savory crunch alongside the creamy egg bites. Quick & Convenient: Make the egg bites ahead and reheat for an easy morning meal. Skip the Drive-Thru: Enjoy a satisfying coffeehouse- style breakfast right from your own kitchen!",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Swap the bacon for sausage or ham, try a different cheese in your egg bites, or add a little hot sauce for a kick! Serve with Creamy Boursin Spread or your favorite dipping sauce for an extra creamy bites."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~650 cal · P ~43 · F ~50 · C ~4 · ~$3.76",
+   "preset": {
+    "baseUid": "girl_come_eat:bacon-and-smoked-gouda-egg-bites",
+    "toppings": [
+     {
+      "label": "3 slices crispy bacon",
+      "amount": 3.0,
+      "unit": "slice",
+      "libraryName": "bacon"
+     }
+    ],
+    "book": "~650 cal · P ~43 · F ~50 · C ~4 · ~$3.76",
+    "baseAmount": 3.0,
+    "baseUnit": "piece"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:the-crispy-chicken-comfort-plate",
+   "id": "the-crispy-chicken-comfort-plate",
+   "title": "The Crispy Chicken Comfort Plate",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/the-crispy-chicken-comfort-plate.jpg",
+   "description": "Crispy Comfort: Golden chicken fries bring that familiar chicken-finger experience without the traditional breading. The Perfect Pairing: Creamy, cheesy Mac & Cheese makes this a classic comfort-food combination. Dip It Your Way: Serve with your favorite dressing or sauce to keep things interesting. Family-Friendly Favorite: A fun, satisfying dinner that feels like a treat without requiring a complicated meal!",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Dip your chicken fries in Ranch, Blue Cheese Dressing, or your favorite sauce. Add extra cheddar or crispy bacon to the Mac & Cheese, toss the chicken fries in buffalo sauce, or sprinkle on Parmesan for a little extra flavor!"
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~1,200 cal · P ~115 · F ~75 · C ~9 · ~$5.15",
+   "preset": {
+    "baseUid": "girl_come_eat:chicken-fries",
+    "toppings": [
+     {
+      "label": "Mac & Cheese",
+      "amount": 1.0,
+      "unit": "serving",
+      "recipeUid": "girl_come_eat:mac-and-cheese"
+     }
+    ],
+    "book": "~1,200 cal · P ~115 · F ~75 · C ~9 · ~$5.15",
+    "baseAmount": 6.0,
+    "baseUnit": "piece"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:salmon-butter-bliss",
+   "id": "salmon-butter-bliss",
+   "title": "Salmon Butter Bliss",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/salmon-butter-bliss.jpg",
+   "description": "1 Spoon — Simple ingredients, minimal prep, and easy cleanup. Omega-3 Rich — Salmon is packed with healthy fats and high- quality protein. Fat Forward — Butter and bacon make this meal incredibly satisfying. Restaurant Quality — A few simple ingredients create a meal that feels much fancier than the effort it takes. Simple Can Be Special — Sometimes the best meals aren't complicated. A beautiful piece of salmon, cris",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Add sliced avocado for extra healthy fat. Finish with a squeeze of fresh lemon. Sprinkle with fresh dill or Everything But the Bagel seasoning. Serve with cottage cheese for even more protein. Pair with roasted asparagus, zucchini, or broccoli if you're eating keto."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~930 cal · P ~57g · F ~76g · C 0g · ~$6.05",
+   "preset": {
+    "baseUid": "",
+    "toppings": [
+     {
+      "label": "Wild-caught salmon fillet",
+      "amount": 7.0,
+      "unit": "oz",
+      "libraryName": "salmon"
+     },
+     {
+      "label": "Four slices thick-cut bacon",
+      "amount": 4.0,
+      "unit": "slice",
+      "libraryName": "bacon"
+     },
+     {
+      "label": "Three tablespoons butter",
+      "amount": 3.0,
+      "unit": "tbsp",
+      "libraryName": "butter"
+     }
+    ],
+    "book": "~930 cal · P ~57g · F ~76g · C 0g · ~$6.05"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:the-cozy-chicken-noodle-bowl",
+   "id": "the-cozy-chicken-noodle-bowl",
+   "title": "The Cozy Chicken Noodle Bowl",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/the-cozy-chicken-noodle-bowl.jpg",
+   "description": "Homemade Comfort: Warm chicken broth, tender chicken, and noodles bring back that classic chicken soup feeling. A Rich Little Upgrade: The jammy egg adds a creamy, savory finish to every bowl. Buttery Crunch: Golden carnivore croutons give this cozy soup a delicious contrast in texture. Comfort Made Simple: A familiar, satisfying meal that's perfect for using leftover chicken or turkey!",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Use leftover chicken or turkey to make it even easier! Add extra noodles, sprinkle on Parmesan, or swap the croutons for crispy pork rinds. A pinch of celery seed adds that familiar homemade chicken soup flavor."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~650 cal · P ~55 · F ~35 · C ~12 · ~$3.75",
+   "preset": {
+    "baseUid": "girl_come_eat:chicken-pasta",
+    "toppings": [
+     {
+      "label": "Jammy Eggs",
+      "amount": 1.0,
+      "unit": "piece",
+      "recipeUid": "girl_come_eat:jammy-eggs"
+     },
+     {
+      "label": "Carnivore Croutons",
+      "amount": 0.25,
+      "unit": "batch",
+      "recipeUid": "girl_come_eat:carnivore-croutons"
+     }
+    ],
+    "book": "~650 cal · P ~55 · F ~35 · C ~12 · ~$3.75",
+    "baseAmount": 1.0,
+    "baseUnit": "serving"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:savory-steak-bites",
+   "id": "savory-steak-bites",
+   "title": "Savory Steak Bites",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/savory-steak-bites.jpg",
+   "description": "½ Spoon — Just season, cook, and enjoy. Simple Done Right — A little butter and seasoning let the flavor of the steak shine. Perfect for Dipping — Ranch, blue cheese, butter mayo, or ghee all create a completely different experience without changing the recipe. Restaurant Flavor at Home — Steak bites feel a little special while still being quick enough for a weeknight dinner.",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Add fried, scrambled, or deviled eggs. Dip in Butter Mayo, Ranch Dressing, or Blue Cheese Dressing. Top with Paprika Ghee Bombs instead of butter. Sprinkle with freshly grated Parmesan or blue cheese crumbles. Keto Version: Add sautéed mushrooms, onions, or asparagus."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~710 cal · P ~56g · F ~48g · C ~1g · ~$5.60",
+   "preset": {
+    "baseUid": "",
+    "toppings": [
+     {
+      "label": "About 7 ounces steak bites",
+      "amount": 7.0,
+      "unit": "oz",
+      "libraryName": "chuck steak"
+     },
+     {
+      "label": "Butter",
+      "amount": 1.0,
+      "unit": "serving",
+      "libraryName": "butter"
+     },
+     {
+      "label": "Salt and garlic powder",
+      "amount": 1.0,
+      "unit": "serving",
+      "libraryName": "salt"
+     }
+    ],
+    "book": "~710 cal · P ~56g · F ~48g · C ~1g · ~$5.60"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:the-backyard-plate",
+   "id": "the-backyard-plate",
+   "title": "The Backyard Plate",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/the-backyard-plate.jpg",
+   "description": "1 Spoon — Heat the sausage and grab the rest from the refrigerator. Budget-Friendly — A full plate for less than two dollars. Protein + Fat — Enough of both to make this little plate satisfying. Smoky + Creamy + Tangy — Every bite brings something different. Prep-Friendly — Keep Deviled Eggs ready and this meal takes minutes.",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Add sliced cheddar or your favorite cheese. Add mustard for dipping the kielbasa. Swap the Deviled Eggs for Egg Salad. Keto: Add hot sauce or pickled jalapeños. Keto: Add avocado for a little something fresh."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": ", cal · P , · F , · C ~8g · ~$1.70",
+   "preset": {
+    "baseUid": "girl_come_eat:deviled-eggs",
+    "toppings": [
+     {
+      "label": "¼ H‑E‑B Polska Kielbasa",
+      "amount": 0.25,
+      "unit": "piece",
+      "libraryName": "kielbasa (plain ground pork)"
+     },
+     {
+      "label": "1 Grillo's dill pickle spear",
+      "amount": 1.0,
+      "unit": "piece",
+      "libraryName": "pickles (dill chips)"
+     }
+    ],
+    "book": ", cal · P , · F , · C ~8g · ~$1.70",
+    "baseAmount": 3.0,
+    "baseUnit": "piece"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:the-cheesy-comfort-trio",
+   "id": "the-cheesy-comfort-trio",
+   "title": "The Cheesy Comfort Trio",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/the-cheesy-comfort-trio.jpg",
+   "description": "Cheesy, Savory Goodness: Tender meatballs bring rich, satisfying flavor to every bite. Comfort Food Favorite: Creamy Mac & Cheese makes this feel like a hearty, home-cooked dinner. A Flavorful Side: Bacon Garlic Green Beans add buttery, garlicky flavor and a little crunch. No Food Rules Required: A generous plate of familiar favorites that you can portion and customize however you like!",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Swap the meatballs for your favorite protein, add marinara for an Italian- style twist, or sprinkle extra Parmesan over the top. Skip the Mac & Cheese for a lighter plate, or add extra bacon to your green beans!"
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~1,450 cal · P ~100 · F ~105 · C ~16 · ~$8.70",
+   "preset": {
+    "baseUid": "girl_come_eat:cheesy-meatballs",
+    "toppings": [
+     {
+      "label": "Mac & Cheese",
+      "amount": 1.0,
+      "unit": "serving",
+      "recipeUid": "girl_come_eat:mac-and-cheese"
+     },
+     {
+      "label": "Bacon Garlic Green Beans",
+      "amount": 1.0,
+      "unit": "serving",
+      "recipeUid": "girl_come_eat:bacon-garlic-green-beans"
+     }
+    ],
+    "book": "~1,450 cal · P ~100 · F ~105 · C ~16 · ~$8.70",
+    "baseAmount": 6.0,
+    "baseUnit": "piece"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:the-pizza-night-chaffle-plate",
+   "id": "the-pizza-night-chaffle-plate",
+   "title": "The Pizza Night Chaffle Plate",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/the-pizza-night-chaffle-plate.jpg",
+   "description": "Pizza Night Favorites: All those cheesy, savory pizza flavors in a fun, handheld chaffle. Buttery Pizza Goodness: Pizza Butter adds a rich burst of flavor to every bite. Make It Your Own: Switch up the cheese, toppings, and dipping sauces to keep things interesting. Pizza Without the Fuss: A satisfying way to enjoy familiar pizza flavors without making a traditional crust!",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Add extra mozzarella, pepperoni, or Italian seasoning to your chaffles. Dip them in warm marinara, swap the pizza butter for Ranch, or add jalapeños and your favorite pizza toppings. Make your own pizza-night combination!"
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~995 cal · P ~65g · F ~73g · C ~17g · ~$5.18",
+   "preset": {
+    "baseUid": "girl_come_eat:pizza-chaffles",
+    "toppings": [
+     {
+      "label": "Pizza Butter",
+      "amount": 1.0,
+      "unit": "tbsp",
+      "recipeUid": "girl_come_eat:pizza-butter"
+     }
+    ],
+    "book": "~995 cal · P ~65g · F ~73g · C ~17g · ~$5.18",
+    "baseAmount": 1.0,
+    "baseUnit": "chaffle"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:the-holiday-traditions-plate",
+   "id": "the-holiday-traditions-plate",
+   "title": "The Holiday Traditions Plate",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/the-holiday-traditions-plate.jpg",
+   "description": "Holiday Traditions: All those familiar flavors that make a holiday dinner feel like home. Comfort & Nostalgia: Savory stuffing, creamy Mac & Cheese, and rich gravy bring back the dishes you look forward to every year. Special-Occasion Freedom: Yes, this plate is higher in calories and carbs than many of our everyday meals. But holidays are special occasions, not everyday dinners. You can enjoy your traditions without",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Make this holiday plate your own! Skip the Mac & Cheese for a lower-carb option, add extra turkey or stuffing, or swap the green beans for your favorite side. Serve it for Thanksgiving, Christmas, Easter, or whenever you're craving a holiday-style dinner!"
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~1,100 cal · P ~85 · F ~65 · C ~25 · ~$7.35",
+   "preset": {
+    "baseUid": "girl_come_eat:holiday-turkey",
+    "toppings": [
+     {
+      "label": "Mac & Cheese",
+      "amount": 1.0,
+      "unit": "serving",
+      "recipeUid": "girl_come_eat:mac-and-cheese"
+     },
+     {
+      "label": "Carnivore Holiday Stuffing",
+      "amount": 1.0,
+      "unit": "serving",
+      "recipeUid": "girl_come_eat:carnivore-holiday-stuffing"
+     },
+     {
+      "label": "Bacon Garlic Green Beans",
+      "amount": 1.0,
+      "unit": "serving",
+      "recipeUid": "girl_come_eat:bacon-garlic-green-beans"
+     },
+     {
+      "label": "Turkey Gravy",
+      "amount": 1.0,
+      "unit": "tbsp",
+      "recipeUid": "girl_come_eat:turkey-gravy"
+     }
+    ],
+    "book": "~1,100 cal · P ~85 · F ~65 · C ~25 · ~$7.35",
+    "baseAmount": 5.0,
+    "baseUnit": "oz"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:the-holy-melt",
+   "id": "the-holy-melt",
+   "title": "The Holy Melt",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/the-holy-melt.jpg",
+   "description": "1 Spoon — Once the loaf is made, this is butter, cheese, skillet, done. Two-Cheese Magic — Mozzarella gives you the pull; sharp cheddar brings the flavor. Real Comfort Food — It scratches the actual grilled- cheese itch. An Intentional Treat — Rich, filling, and higher-carb, so you enjoy it on purpose",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Add bacon for a smoky, salty melt. Add a fried egg and make it breakfast. Add leftover roast and turn it into a Queen’s Gravy Roast Melt. Keto: Add jalapeños, buffalo sauce, or your favorite hot sauce. Keto: Add tomato, pesto, or a little low-sugar marinara."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~830 cal · P ~33g · F ~67g · C ~27g · ~$3.85",
+   "preset": {
+    "baseUid": "girl_come_eat:carnivore-loaf",
+    "toppings": [
+     {
+      "label": "1 oz mozzarella",
+      "amount": 1.0,
+      "unit": "oz",
+      "libraryName": "mozzarella"
+     },
+     {
+      "label": "1 oz extra-sharp cheddar",
+      "amount": 1.0,
+      "unit": "oz",
+      "libraryName": "cheddar"
+     },
+     {
+      "label": "1 tbsp butter",
+      "amount": 1.0,
+      "unit": "tbsp",
+      "libraryName": "butter"
+     }
+    ],
+    "book": "~830 cal · P ~33g · F ~67g · C ~27g · ~$3.85",
+    "baseAmount": 2.0,
+    "baseUnit": "slice"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:the-meatball-crown",
+   "id": "the-meatball-crown",
+   "title": "The Meatball Crown",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/the-meatball-crown.jpg",
+   "description": "1 Spoon — Reheat your prepped meatballs, add cottage cheese, and eat. Protein-Packed — About 70 grams of protein in one plate. Rich + Tangy — Mustard cuts through the richness of the cheesy beef. Hot + Cold — Warm meatballs and cool cottage cheese make every bite interesting. Meal-Prep Friendly — The meatballs are ready whenever you are.",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Drizzle with Queen’s White Sauce instead of mustard. Add warm Queen’s Gravy for full comfort-food mode. Add a fried egg for an even heartier plate. Keto: Add hot sauce or jalapeños. Keto: Serve with pickles for a cool, tangy crunch."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~1,030 cal · P ~70g · F ~79g · C ~9g · ~$5.75",
+   "preset": {
+    "baseUid": "girl_come_eat:cheesy-meatballs",
+    "toppings": [
+     {
+      "label": "½ cup Daisy cottage cheese",
+      "amount": 0.5,
+      "unit": "cup",
+      "libraryName": "cottage cheese (Daisy 4%)"
+     },
+     {
+      "label": "Mustard, drizzled over the top",
+      "amount": 1.0,
+      "unit": "serving",
+      "libraryName": "mustard"
+     }
+    ],
+    "book": "~1,030 cal · P ~70g · F ~79g · C ~9g · ~$5.75",
+    "baseAmount": 6.0,
+    "baseUnit": "piece"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:the-steakhouse-snack-plate",
+   "id": "the-steakhouse-snack-plate",
+   "title": "The Steakhouse Snack Plate",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/the-steakhouse-snack-plate.jpg",
+   "description": "2 Spoons — The Steak Fingers do the work; the rest is dip and go. Protein-Packed — About 66 grams of protein in one little snack plate. Crunch + Creamy — Crispy steak, salty Parmesan, cool blue cheese. Party-Ready — This is game-day finger food that actually fills you up.",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Swap the Blue Cheese Dressing with Queen’s White Sauce. Dip the Steak Fingers in warm Queen’s Gravy. Add more Toasty Parmesan Clouds for a full appetizer plate. Keto: Swap in buffalo sauce or sugar-free steak sauce. Add pickles or jalapeños for a little bite."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~553 cal · P ~66g · F ~31g · C ~4g · ~$3.73",
+   "preset": {
+    "baseUid": "girl_come_eat:crispy-steak-fingers",
+    "toppings": [
+     {
+      "label": "2 tbsp Blue Cheese",
+      "amount": 2.0,
+      "unit": "tbsp",
+      "libraryName": "blue cheese"
+     },
+     {
+      "label": "Toasty Parmesan Clouds",
+      "amount": 1.0,
+      "unit": "piece",
+      "recipeUid": "girl_come_eat:toasty-parmesan-clouds"
+     }
+    ],
+    "book": "~553 cal · P ~66g · F ~31g · C ~4g · ~$3.73",
+    "baseAmount": 3.0,
+    "baseUnit": "piece"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:the-bacon-and-egg-breakfast-wrap",
+   "id": "the-bacon-and-egg-breakfast-wrap",
+   "title": "The Bacon & Egg Breakfast Wrap",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/the-bacon-and-egg-breakfast-wrap.jpg",
+   "description": "Breakfast Favorites: Crispy bacon and fried eggs wrapped up in one delicious, handheld meal. Easy & Portable: Everything you love about breakfast without needing a fork and knife. Creamy & Satisfying: The Boursin spread adds a rich, savory finish. Make-Ahead Friendly: Prep your wraps and bacon ahead of time for a quick breakfast any day of the week!",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Swap the bacon for sausage or ham, add your favorite shredded cheese, or use scrambled eggs instead of fried. Try a ham- and-cheese wrap, or load it up with bacon, eggs, and extra Boursin for a creamy breakfast treat!"
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~610 cal · P ~48 · F ~43 · C ~3 · ~$2.40",
+   "preset": {
+    "baseUid": "girl_come_eat:egg-white-wrap",
+    "toppings": [
+     {
+      "label": "4 slices crispy bacon",
+      "amount": 4.0,
+      "unit": "slice",
+      "libraryName": "bacon"
+     },
+     {
+      "label": "3 fried eggs",
+      "amount": 3.0,
+      "unit": "piece",
+      "libraryName": "eggs (large)"
+     },
+     {
+      "label": "Creamy Boursin Spread",
+      "amount": 1.0,
+      "unit": "tbsp",
+      "recipeUid": "girl_come_eat:creamy-boursin-spread"
+     }
+    ],
+    "book": "~610 cal · P ~48 · F ~43 · C ~3 · ~$2.40",
+    "baseAmount": 1.0,
+    "baseUnit": "piece"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:the-loaded-cheeseburger-bowl",
+   "id": "the-loaded-cheeseburger-bowl",
+   "title": "The Loaded Cheeseburger Bowl",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/the-loaded-cheeseburger-bowl.jpg",
+   "description": "All the Cheeseburger Flavor: Bacon, beef, and melted cheese bring your favorite burger flavors into one cozy bowl. Buttery Crunch: Golden carnivore croutons add texture to every creamy spoonful. The Perfect Tang: Diced pickles give it that familiar cheeseburger bite. Comfort Without Complication: A hearty, satisfying bowl that brings all the flavors together without needing a bun!",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Add extra cheddar, crispy bacon, or a dollop of sour cream. Sprinkle the croutons on top for crunch, or serve them on the side for dipping. Try jalapeños, a little mustard, or your favorite cheeseburger toppings!"
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~710 cal · P ~35g · F ~60g · C ~16g · ~$3.88",
+   "preset": {
+    "baseUid": "girl_come_eat:bacon-cheeseburger-soup",
+    "toppings": [
+     {
+      "label": "Carnivore Croutons",
+      "amount": 0.25,
+      "unit": "batch",
+      "recipeUid": "girl_come_eat:carnivore-croutons"
+     },
+     {
+      "label": "1 diced dill pickle spear",
+      "amount": 1.0,
+      "unit": "piece",
+      "libraryName": "pickles (dill chips)"
+     }
+    ],
+    "book": "~710 cal · P ~35g · F ~60g · C ~16g · ~$3.88",
+    "baseAmount": 1.0,
+    "baseUnit": "serving"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:steakhouse-mac-plate",
+   "id": "steakhouse-mac-plate",
+   "title": "Steakhouse Mac Plate",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/steakhouse-mac-plate.jpg",
+   "description": "Steakhouse Satisfaction: Juicy New York strip brings that special-occasion dinner feeling home. Comfort Food Favorite: Creamy Mac & Cheese makes the perfect side for a beautifully seared steak. Simple but Special: Just two components create a complete, satisfying dinner. Your Plate, Your Rules: Enjoy a hearty steakhouse-style meal without giving up your favorite comfort foods!",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Swap the New York strip for ribeye, sirloin, or your favorite cut. Add crispy bacon to your Mac & Cheese, sprinkle on extra Parmesan, or top your steak with garlic butter. Make it as simple or indulgent as you like!"
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~1,050 cal · P ~90 · F ~70 · C ~6 · ~$7.00",
+   "preset": {
+    "baseUid": "girl_come_eat:mac-and-cheese",
+    "toppings": [
+     {
+      "label": "8 oz New York Strip Steak",
+      "amount": 8.0,
+      "unit": "oz",
+      "libraryName": "chuck steak"
+     }
+    ],
+    "book": "~1,050 cal · P ~90 · F ~70 · C ~6 · ~$7.00",
+    "baseAmount": 1.0,
+    "baseUnit": "serving"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:the-savory-golden-grid-breakfast",
+   "id": "the-savory-golden-grid-breakfast",
+   "title": "The Savory Golden Grid Breakfast",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/the-savory-golden-grid-breakfast.jpg",
+   "description": "Savory Waffle Goodness: Golden, buttery waffles make the perfect base for a hearty breakfast. Eggs on Top: Three fried eggs add richness and turn those waffles into a satisfying meal. A Little Extra Flavor: Everything Bagel Seasoning brings a savory finish without extra fuss. Simple & Affordable: A filling, protein-packed breakfast made from everyday ingredients for around $2.30!",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Add crispy bacon, sausage, or shredded cheddar for an even heartier breakfast. Swap the fried eggs for scrambled, top with a little garlic butter, or add a spoonful of Creamy Boursin Spread for a savory twist!"
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~785 cal · P ~87g · F ~48 · C ~3 · ~$2.30",
+   "preset": {
+    "baseUid": "girl_come_eat:golden-grid-waffles",
+    "toppings": [
+     {
+      "label": "3 fried eggs",
+      "amount": 3.0,
+      "unit": "piece",
+      "libraryName": "eggs (large)"
+     },
+     {
+      "label": "A sprinkle of Everything Bagel Seasoning",
+      "amount": 1.0,
+      "unit": "tsp"
+     }
+    ],
+    "book": "~785 cal · P ~87g · F ~48 · C ~3 · ~$2.30",
+    "baseAmount": 3.0,
+    "baseUnit": "waffle"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:the-steakhouse-classic",
+   "id": "the-steakhouse-classic",
+   "title": "The Steakhouse Classic",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/the-steakhouse-classic.jpg",
+   "description": "Steakhouse Flavor: A juicy, beautifully seared steak makes an everyday dinner feel special. Savory Side Dish: Bacon, garlic, and buttery green beans bring plenty of flavor without a complicated recipe. Simple & Satisfying: Just two components make a hearty, filling meal. Budget-Friendly Indulgence: Shopping steak sales lets you enjoy a steakhouse-style dinner without the steakhouse price tag!",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Swap the chuck steak for ribeye, sirloin, or whatever cut you find on sale! Add garlic butter, blue cheese, or your favorite steak seasoning. Keep the green beans keto- friendly, or skip them and serve your steak with another favorite side."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~800 cal · P ~65 · F ~55 · C ~7 · ~$7.00",
+   "preset": {
+    "baseUid": "girl_come_eat:bacon-garlic-green-beans",
+    "toppings": [
+     {
+      "label": "8 oz Chuck Steak",
+      "amount": 8.0,
+      "unit": "oz",
+      "libraryName": "chuck steak"
+     }
+    ],
+    "book": "~800 cal · P ~65 · F ~55 · C ~7 · ~$7.00",
+    "baseAmount": 1.0,
+    "baseUnit": "serving"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:the-chaffle-and-dip-plate",
+   "id": "the-chaffle-and-dip-plate",
+   "title": "The Chaffle & Dip Plate",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/the-chaffle-and-dip-plate.jpg",
+   "description": "Crispy & Cheesy: Golden chicken chaffles make a delicious alternative to traditional bread. Perfect for Dipping: Creamy blue cheese dressing adds a rich, tangy contrast. A Little Crunch: The pickle spear brings a fresh, tangy bite that balances the richness. Easy & Family-Friendly: Simple ingredients, endless variations, and perfect for meal prep!",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Swap the blue cheese for Ranch or Creamy Boursin Spread, add extra cheddar or Parmesan to your chaffles, or tuck some crispy bacon between them. Try different seasonings or serve them with your favorite dipping sauce!"
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~565 cal · P ~72 · F ~39 · C ~5 · ~$2.90",
+   "preset": {
+    "baseUid": "girl_come_eat:naomi-s-canned-chicken-chaffles",
+    "toppings": [
+     {
+      "label": "Blue Cheese Dressing",
+      "amount": 2.0,
+      "unit": "tbsp",
+      "recipeUid": "girl_come_eat:blue-cheese-dressing"
+     },
+     {
+      "label": "1 dill pickle spear",
+      "amount": 1.0,
+      "unit": "piece",
+      "libraryName": "pickles (dill chips)"
+     }
+    ],
+    "book": "~565 cal · P ~72 · F ~39 · C ~5 · ~$2.90",
+    "baseAmount": 3.0,
+    "baseUnit": "chaffle"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:the-sunday-stack",
+   "id": "the-sunday-stack",
+   "title": "The Sunday Stack",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/the-sunday-stack.jpg",
+   "description": "2 Spoons — A little mixing and waffle-iron time gets you an actual breakfast experience. Protein-Packed — Beef gelatin and eggs make this far more filling than regular waffles. Nostalgic Comfort — Waffles and syrup without the usual sugar crash. Nearly No Carbs — Big flavor, very little carb drama.",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Add freshly whipped heavy cream for a full brunch moment. Sprinkle with cinnamon. Keto: Add a few berries. Keto: Add sugar-free chocolate chips. Add more butter if that’s your love language."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~723 cal · P ~45g · F ~61g · C ~1g · ~$1.54",
+   "preset": {
+    "baseUid": "girl_come_eat:golden-grid-waffles",
+    "toppings": [
+     {
+      "label": "Butter Me Up Syrup",
+      "amount": 1.0,
+      "unit": "serving",
+      "recipeUid": "girl_come_eat:butter-me-up-syrup"
+     },
+     {
+      "label": "1½ tbsp butter",
+      "amount": 1.5,
+      "unit": "tbsp",
+      "libraryName": "butter"
+     }
+    ],
+    "book": "~723 cal · P ~45g · F ~61g · C ~1g · ~$1.54",
+    "baseAmount": 4.0,
+    "baseUnit": "waffle"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:the-sunday-morning-classic",
+   "id": "the-sunday-morning-classic",
+   "title": "The Sunday Morning Classic",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/the-sunday-morning-classic.jpg",
+   "description": "Breakfast Nostalgia: Golden French toast brings back those cozy weekend breakfast memories. Sweet Meets Savory: Buttery French toast, crispy bacon, and eggs give you a little bit of everything. Hearty & Satisfying: A complete breakfast that feels like a special treat without a complicated morning. Traditions Made Your Way: Enjoy the breakfast favorites you grew up loving while choosing ingredients that work for you!",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Swap the bacon for sausage or ham, scramble your eggs instead of frying them, or add an extra pat of butter to your French toast. Sprinkle on cinnamon or powdered sweetener for a sweeter breakfast treat!"
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~850 cal · P ~45 · F ~65 · C ~22 · ~$4.30",
+   "preset": {
+    "baseUid": "girl_come_eat:carnivore-french-toast",
+    "toppings": [
+     {
+      "label": "2 fried eggs",
+      "amount": 2.0,
+      "unit": "piece",
+      "libraryName": "eggs (large)"
+     },
+     {
+      "label": "4 slices crispy bacon",
+      "amount": 4.0,
+      "unit": "slice",
+      "libraryName": "bacon"
+     },
+     {
+      "label": "Butter Me Up Syrup",
+      "amount": 1.0,
+      "unit": "serving",
+      "recipeUid": "girl_come_eat:butter-me-up-syrup"
+     }
+    ],
+    "book": "~850 cal · P ~45 · F ~65 · C ~22 · ~$4.30",
+    "baseAmount": 1.0,
+    "baseUnit": "serving"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:olive-garden-dupe",
+   "id": "olive-garden-dupe",
+   "title": "Olive Garden Dupe",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/olive-garden-dupe.jpg",
+   "description": "Restaurant-Style Comfort: Creamy Alfredo, tender chicken, and buttery garlic breadsticks bring your favorite Italian restaurant meal home. Familiar Favorites: Enjoy the flavors and experience you love without giving up the way you eat. Make It Your Own: Add your favorite toppings, swap proteins, or keep it simple. A Little Nostalgia: Because eating differently doesn't mean saying goodbye to the meals that make you ha",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Keep it simple with just pasta and Alfredo, or add crispy bacon, jalapeños, sautéed onions, or peppers for extra flavor. Swap the chicken for another favorite protein or skip it altogether. Make it yours!"
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~1,050 cal · P ~85 · F ~55 · C ~25 · ~$4.40",
+   "preset": {
+    "baseUid": "girl_come_eat:chicken-pasta",
+    "toppings": [
+     {
+      "label": "Classic Alfredo Sauce",
+      "amount": 0.25,
+      "unit": "cup",
+      "recipeUid": "girl_come_eat:classic-alfredo-sauce"
+     },
+     {
+      "label": "Chicken Fries",
+      "amount": 1.0,
+      "unit": "piece",
+      "recipeUid": "girl_come_eat:chicken-fries"
+     },
+     {
+      "label": "Carnivore Buns",
+      "amount": 0.25,
+      "unit": "batch",
+      "recipeUid": "girl_come_eat:carnivore-buns"
+     }
+    ],
+    "book": "~1,050 cal · P ~85 · F ~55 · C ~25 · ~$4.40",
+    "baseAmount": 1.0,
+    "baseUnit": "serving"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:the-chicken-salad-caf-plate",
+   "id": "the-chicken-salad-caf-plate",
+   "title": "The Chicken Salad Café Plate",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/the-chicken-salad-caf-plate.jpg",
+   "description": "Café-Style Comfort: Creamy chicken salad on hearty bread brings that familiar deli sandwich experience home. Crunch & Creaminess: Crisp pickles balance the rich chicken salad and cheesy pasta. A Complete Comfort Meal: Mac & Cheese turns a simple sandwich into a satisfying lunch or dinner. No Missing Out: Enjoy your favorite comfort foods while making the ingredients work for you!",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Add melted cheddar or mozzarella for a cheesy chicken salad melt! Swap the pickles for bacon, add a little mustard, or toast your Carnivore Loaf for extra crunch. Serve the salad cold or turn it into a warm, cheesy sandwich."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~1,150 cal · P ~85 · F ~75 · C ~27 · ~$6.04",
+   "preset": {
+    "baseUid": "girl_come_eat:carnivore-loaf",
+    "toppings": [
+     {
+      "label": "1 serving Easy Chicken & Egg",
+      "amount": 1.0,
+      "unit": "serving",
+      "libraryName": "eggs (large)"
+     },
+     {
+      "label": "Salad",
+      "amount": 1.0,
+      "unit": "serving"
+     },
+     {
+      "label": "6 Grillo's pickle slices",
+      "amount": 6.0,
+      "unit": "slice",
+      "libraryName": "pickles (dill chips)"
+     },
+     {
+      "label": "Mac & Cheese",
+      "amount": 1.0,
+      "unit": "serving",
+      "recipeUid": "girl_come_eat:mac-and-cheese"
+     }
+    ],
+    "book": "~1,150 cal · P ~85 · F ~75 · C ~27 · ~$6.04",
+    "baseAmount": 2.0,
+    "baseUnit": "slice"
+   },
+   "bundleStamp": "2026-12-01-plates"
+  },
+  {
+   "uid": "girl_come_eat:ultimate-carnivore-plate",
+   "id": "ultimate-carnivore-plate",
+   "title": "Ultimate Carnivore Plate",
+   "collection": "girl_come_eat",
+   "collection_name": "Girl Come Eat",
+   "author": "Shelli Murray",
+   "image_url": "photos/girl-come-eat/ultimate-carnivore-plate.jpg",
+   "description": "1 Spoon — Most of the work can be done ahead of time, making this an incredibly easy meal to throw together. Protein Packed — Beef, eggs, and bacon provide complete protein to help support muscle and keep you satisfied. Fat Forward — Butter Mayo, bacon, and beef create a rich, satisfying meal loaded with healthy fats. Meal Prep Friendly — Cook the burgers, bacon, and deviled eggs ahead of time, then simply assemble w",
+   "ingredients": [],
+   "instructions": [],
+   "notes": [
+    "Build it your way: Add your favorite cheese to the burger. Add sliced avocado for even more healthy fat. Serve with dill pickles for extra crunch. Add jalapeños or hot sauce if you like a little heat. Pair with cottage cheese if you want an even bigger meal."
+   ],
+   "servings": null,
+   "yield": null,
+   "categories": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "tags": [
+    "Girl Come Eat",
+    "Plate"
+   ],
+   "date_published": "2026-12-01",
+   "filter_course": "Plate",
+   "bookNutrition": "~1,240 cal · P ~72g · F ~102g · C ~2g · ~$4.60",
+   "preset": {
+    "baseUid": "girl_come_eat:deviled-eggs",
+    "toppings": [
+     {
+      "label": "6-ounce beef burger",
+      "amount": 6.0,
+      "unit": "oz",
+      "libraryName": "ground beef 80/20"
+     },
+     {
+      "label": "Butter Mayo",
+      "amount": 1.0,
+      "unit": "serving",
+      "recipeUid": "girl_come_eat:butter-mayo"
+     },
+     {
+      "label": "Four slices thick-cut bacon",
+      "amount": 4.0,
+      "unit": "slice",
+      "libraryName": "bacon"
+     }
+    ],
+    "book": "~1,240 cal · P ~72g · F ~102g · C ~2g · ~$4.60",
+    "baseAmount": 2.0,
+    "baseUnit": "piece"
+   },
+   "bundleStamp": "2026-12-01-plates"
   }
  ]
 }

@@ -66,7 +66,10 @@ import { formatCount } from "@/lib/recipes/format";
 import { DEFAULT_FILTERS, activeFilterCount } from "@/lib/recipes/prefs";
 import { loadSupplements, saveSupplements, type SupplementItem } from "@/lib/plans/supplements";
 import { getIngredient, searchIngredients } from "@/lib/sourced";
-import { formatGoalLine, formatGoalPercents, formatMealLine, formatSide, isMeatName, libraryServingLabel, mealScale, planMealMath, plateServings, recipeFromLines, sumPlanMeals, usedIngredientLines, usedLibraryServings } from "@/lib/sourced/meal";
+import { libraryServings } from "@/lib/sourced/convert";
+import { formatAmount } from "@/lib/recipes/amount";
+import { convertAmount } from "@/lib/plans/portion";
+import { formatGoalLine, formatGoalPercents, formatMealLine, formatSide, isMeatName, libraryServingLabel, mealScale, planMealMath, plateServings, recipeFromLines, sumPlanMeals, toppingMath, usedIngredientLines, usedLibraryServings } from "@/lib/sourced/meal";
 import { isVersionRecipe, versionLabelOf } from "@/lib/recipes/lines";
 import type { Recipe, FilterState, SlimRecipe, SortKey } from "@/lib/recipes/types";
 
@@ -300,7 +303,7 @@ export function Planner({
     );
   }
   if (route.kind === "edit") {
-    return <RangePage plan={plan} plans={plans} recipes={recipes} recipeByUid={recipeByUid} targets={targets} menu={route.menu} onOpen={onOpen} onRange={onRange} onSave={onSave} onNotify={onNotify} onTailorDays={onTailorDays} onFitPrefs={onFitPrefs} onBeefChoice={onBeefChoice} onPeople={onPeople} onAddPeople={onAddPeople} onRemovePeople={onRemovePeople} onRemoveMeal={onRemoveMeal} onAssignBatch={onAssignBatch} onRemoveBatch={onRemoveBatch} onRemoveSeat={onRemoveSeat} onMacroDay={onMacroDay} onCopyPersonDays={onCopyPersonDays} onCopyMeal={onCopyMeal} onCopyDays={onCopyDays} onSwapDays={onSwapDays} onLogDays={onLogDays} />;
+    return <RangePage plan={plan} plans={plans} recipes={recipes} recipeByUid={recipeByUid} targets={targets} menu={route.menu} onOpen={onOpen} onRange={onRange} onSave={onSave} onNotify={onNotify} onTailorDays={onTailorDays} onFitPrefs={onFitPrefs} onBeefChoice={onBeefChoice} onPeople={onPeople} onAddPeople={onAddPeople} onRemovePeople={onRemovePeople} onRemoveMeal={onRemoveMeal} onAssignBatch={onAssignBatch} onSaveBatch={onSaveBatch} onUpdateBatch={onUpdateBatch} onRemoveBatch={onRemoveBatch} onRemoveSeat={onRemoveSeat} onMacroDay={onMacroDay} onCopyPersonDays={onCopyPersonDays} onCopyMeal={onCopyMeal} onCopyDays={onCopyDays} onSwapDays={onSwapDays} onLogDays={onLogDays} />;
   }
   if (route.kind === "day") {
     return <DayPage plan={plan} date={route.date} recipeByUid={recipeByUid} targets={targets} onOpen={onOpen} onRemoveMeal={onRemoveMeal} onNotify={onNotify} onMacroDay={onMacroDay} onLogDays={onLogDays} />;
@@ -1679,6 +1682,8 @@ function RangePage({
   onLogDays,
   onRemoveMeal,
   onAssignBatch,
+  onSaveBatch,
+  onUpdateBatch,
   onRemoveBatch,
   onRemoveSeat,
 }: {
@@ -1706,6 +1711,8 @@ function RangePage({
   onLogDays: (dates: string[], only?: Record<string, string[] | null>) => Promise<string>;
   onRemoveMeal: (planId: string, date: string, mealId: string) => void;
   onAssignBatch: (planId: string, batch: PlanBatch, date: string, slot: MealSlot, servings: number, personId?: string) => void;
+  onSaveBatch: (planId: string, batch: PlanBatch, draws: Array<{ date: string; slot: MealSlot; servings: number; personId?: string }>) => void;
+  onUpdateBatch: (planId: string, batch: PlanBatch) => void;
   onRemoveBatch: (planId: string, batchId: string) => void;
   onRemoveSeat: (planId: string, date: string, seat: { kind: "person" | "group"; id: string }) => void;
 }) {
@@ -1829,7 +1836,7 @@ function RangePage({
               +/− People
             </button>
           </div>
-          <BatchBar plan={plan} recipes={recipeByUid} onOpen={onOpen} onRemove={(batchId) => onRemoveBatch(plan.id, batchId)} />
+          <BatchBar plan={plan} recipes={recipeByUid} onOpen={onOpen} onRemove={(batchId) => onRemoveBatch(plan.id, batchId)} onUpdate={(batch) => onUpdateBatch(plan.id, batch)} onAdd={(batch) => onSaveBatch(plan.id, batch, [])} />
           {peopleOpen ? (
             <AddPeopleSheet
               dates={picked}
@@ -2174,7 +2181,7 @@ function resolveBatchRecipe(batch: PlanBatch, recipes: ReadonlyMap<string, Recip
   return titled.find((recipe) => !isVersionRecipe(recipe)) ?? titled[0];
 }
 
-function BatchBar({ plan, recipes, onOpen, onRemove }: { plan: MealPlan; recipes: ReadonlyMap<string, Recipe>; onOpen: (route: PlanRoute) => void; onRemove: (batchId: string) => void }) {
+function BatchBar({ plan, recipes, onOpen, onRemove, onUpdate, onAdd }: { plan: MealPlan; recipes: ReadonlyMap<string, Recipe>; onOpen: (route: PlanRoute) => void; onRemove: (batchId: string) => void; onUpdate: (batch: PlanBatch) => void; onAdd: (batch: PlanBatch) => void }) {
   const batches = plan.batches ?? [];
   return (
     <section className="flex flex-col gap-2 border-t border-line pt-3">
@@ -2185,26 +2192,87 @@ function BatchBar({ plan, recipes, onOpen, onRemove }: { plan: MealPlan; recipes
         </button>
       </div>
       {batches.length ? (
-        <div className="rounded-2xl bg-chip p-2">
-          <ul className="flex flex-wrap gap-2">
-            {batches.map((batch) => {
-              const name = batchChipName(batch, recipes);
-              return (
-              <li key={batch.id} className="inline-flex h-11 max-w-full items-center rounded-full bg-gold-bg pr-1 pl-3 text-sm font-semibold text-ink">
-                <button type="button" onClick={() => onOpen({ kind: "batch", planId: plan.id, batchId: batch.id })} className="min-w-0 truncate">
-                  {name}
-                </button>
-                <button type="button" aria-label={`Remove ${name}`} onClick={() => onRemove(batch.id)} className="inline-flex size-8 shrink-0 items-center justify-center rounded-full text-base leading-none">
-                  ×
-                </button>
+        <ul className="flex flex-col gap-2">
+          {batches.map((batch) => {
+            const name = batchChipName(batch, recipes);
+            const claim = batchClaim(plan, batch);
+            const over = claim.used != null && claim.made != null && claim.used - claim.made > 0.01;
+            return (
+              <li key={batch.id} className="rounded-2xl border border-line bg-surface px-3 py-2">
+                <div className="flex items-center gap-2">
+                  <button type="button" onClick={() => onOpen({ kind: "batch", planId: plan.id, batchId: batch.id })} className="min-w-0 flex-1 truncate text-left text-sm font-semibold">
+                    {name}
+                  </button>
+                  <button type="button" aria-label={`Remove ${name}`} onClick={() => onRemove(batch.id)} className="inline-flex size-8 shrink-0 items-center justify-center rounded-full text-base leading-none">
+                    ×
+                  </button>
+                </div>
+                <p className={`text-xs ${over ? "font-semibold text-tomato" : "text-muted"}`}>{claim.label}{over ? " · more was claimed than this batch makes" : ""}</p>
+                {over ? (
+                  <div className="mt-2 flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const made = claim.made ?? batch.yieldAmount ?? 1;
+                        const factor = claim.used && made > 0 ? claim.used / made : 1;
+                        onUpdate({ ...batch, yieldAmount: claim.used, scale: (batch.scale && batch.scale > 0 ? batch.scale : 1) * factor });
+                      }}
+                      className="h-10 rounded-full bg-tomato px-3 text-xs font-semibold text-tomato-ink"
+                    >
+                      Scale batch up
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const recipe = recipes.get(batch.recipeUid);
+                        onAdd({
+                          ...batch,
+                          id: crypto.randomUUID(),
+                          scale: 1,
+                          yieldAmount: recipe?.batchYield?.amount ?? batch.yieldAmount,
+                          yieldUnit: recipe?.batchYield?.unit ?? batch.yieldUnit,
+                        });
+                      }}
+                      className="h-10 rounded-full border border-line px-3 text-xs font-semibold"
+                    >
+                      Add another batch
+                    </button>
+                  </div>
+                ) : null}
               </li>
-              );
-            })}
-          </ul>
-        </div>
+            );
+          })}
+        </ul>
       ) : null}
     </section>
   );
+}
+
+function batchClaim(plan: MealPlan, batch: PlanBatch): { label: string; used: number | null; made: number | null } {
+  const unit = batch.yieldUnit;
+  const made = batch.yieldAmount && batch.yieldAmount > 0 ? batch.yieldAmount : null;
+  if (!unit || made == null) {
+    const used = usedBatchServings(plan, batch.id);
+    const servings = batch.servings > 0 ? batch.servings : 0;
+    return { label: servings ? `${trimAmount(used)} of ${trimAmount(servings)} servings used` : "Batch on this plan", used, made: servings || null };
+  }
+  let used = 0;
+  let partial = false;
+  for (const meals of Object.values(plan.days)) {
+    for (const meal of meals) {
+      for (const topping of meal.toppings ?? []) {
+        if (topping.batchId !== batch.id && !(topping.recipeUid === batch.recipeUid && !topping.batchId)) continue;
+        if (topping.batchId && topping.batchId !== batch.id) continue;
+        const same = topping.unit === unit ? topping.amount : convertAmount(topping.amount, topping.unit, unit);
+        if (topping.unit === "batch" || topping.unit === "recipe") used += topping.amount * made;
+        else if (same == null) partial = true;
+        else used += same;
+      }
+    }
+  }
+  const left = Math.round((made - used) * 100) / 100;
+  const usedText = formatAmount(Math.round(used * 100) / 100);
+  return { label: partial ? `${formatAmount(made)} ${unit} · some portions could not be measured` : `${formatAmount(made)} ${unit}: ${usedText} used, ${formatAmount(Math.max(0, left))} left`, used, made };
 }
 
 function usedBatchServings(plan: MealPlan, batchId: string): number {
@@ -2739,7 +2807,7 @@ function DayRow({ plan, date, recipeByUid, targets, goals, menu, onOpen, picked,
                 const mine = withBatchPortion(plan, mealsFor(plan, date, undefined, person.id), recipeByUid);
                 const marked = mine.some(mealWasTailored);
                 const personGoal = goalTargets(goalForPlanPerson(goals, person)?.goals);
-                const personMath = mine.length && recipeByUid.size ? sumPlanMeals(mine, recipeByUid, plan.beefChoice) : null;
+                const personMath = mine.length && recipeByUid.size ? sumPlanMeals(mine, recipeByUid, plan.beefChoice, plan.batches) : null;
                 const percent = marked && personMath && personGoal ? formatGoalPercents(personMath.macros, personGoal) : "";
                 return (
                 <SeatBubbles key={person.id} name={person.name} seat={person.id} percent={percent} startSlot={menu?.seat === person.id ? menu.slot : null} batches={plan.batches ?? []} catalog={recipeByUid} selected={seatOn(person.id)} marked={marked} onSelect={() => onSelectSeat(person.id)} breakfast={mealsFor(plan, date, "breakfast", person.id)} lunch={mealsFor(plan, date, "lunch", person.id)} supper={mealsFor(plan, date, "supper", person.id)} snacks={mealsFor(plan, date, "snack", person.id)} onAdd={(slot, menuSlot) => onOpen({ kind: "add", planId: plan.id, date, slot, personId: person.id, menuSlot })} onPlate={(slot) => onOpen({ kind: "plate", planId: plan.id, date, slot, personId: person.id, back: "plan" })} onDropMeal={(mealId) => onRemoveMeal(plan.id, date, mealId)} onAssignBatch={(batch, slot, servings) => onAssignBatch(plan.id, batch, date, slot, servings, person.id)} onRemove={() => onRemoveSeat({ kind: "person", id: person.id })} onOpenMeal={(meal, menuSlot) => openChip(meal, person.id, menuSlot)} onCopyMeal={onCopyMeal} />
@@ -2772,10 +2840,12 @@ function DayRow({ plan, date, recipeByUid, targets, goals, menu, onOpen, picked,
 
 function MealChip({ meal, onOpen, onRemove, onCopy }: { meal: PlannedMeal; onOpen: () => void; onRemove: () => void; onCopy?: () => void }) {
   const name = meal.versionLabel ? `${meal.title} ${meal.versionLabel}` : meal.title;
+  const extra = (meal.toppings ?? []).map((topping) => `${formatAmount(topping.amount)} ${topping.unit} ${shortTopping(topping.label)}`).join(", ");
   return (
     <li className="inline-flex max-w-full items-center gap-1 rounded-full bg-zinc-200 py-1 pr-1 pl-3 text-sm font-semibold text-zinc-900">
-      <button type="button" onClick={onOpen} className="min-w-0 truncate text-left">
-        {name}
+      <button type="button" onClick={onOpen} className="min-w-0 text-left">
+        <span className="block truncate">{name}</span>
+        {extra ? <span className="block truncate text-[11px] font-normal text-zinc-700">+ {extra}</span> : null}
       </button>
       {onCopy ? (
         <button type="button" onClick={onCopy} className="shrink-0 rounded-full bg-zinc-800 px-2 py-1 text-[11px] font-semibold text-zinc-100">
@@ -2991,7 +3061,7 @@ function PersonTrack({
   }, []);
   const meals = withBatchPortion(plan, mealsFor(plan, date, undefined, person.id), recipeByUid);
   const snacks = mealsFor(plan, date, "snack", person.id);
-  const math = meals.length && recipeByUid.size ? sumPlanMeals(meals, recipeByUid, plan.beefChoice) : null;
+  const math = meals.length && recipeByUid.size ? sumPlanMeals(meals, recipeByUid, plan.beefChoice, plan.batches) : null;
   const goal = goalTargets(goalForPlanPerson(goals, person)?.goals);
   const macro = macroDayOn(plan, person.id, date);
   const other = (plan.people ?? []).find((item) => item.id !== person.id);
@@ -3100,8 +3170,8 @@ function DayPage({
   const useRoster = Boolean(plan.dayPeople) || twoPeople(plan);
   const paired = roster.length > 1;
   const meals = withBatchPortion(plan, mealsFor(plan, date), recipeByUid);
-  const math = !useRoster && meals.length && recipeByUid.size ? sumPlanMeals(meals, recipeByUid, plan.beefChoice) : null;
-  const weights = useRoster ? "" : dayWeights(meals, recipeByUid, plan.beefChoice);
+  const math = !useRoster && meals.length && recipeByUid.size ? sumPlanMeals(meals, recipeByUid, plan.beefChoice, plan.batches) : null;
+  const weights = useRoster ? "" : dayWeights(meals, recipeByUid, plan.beefChoice, plan.batches);
   const [goals, setGoals] = useState<SavedMacroGoal[]>([]);
   useEffect(() => {
     if (!useRoster) return;
@@ -3175,9 +3245,9 @@ function DayPage({
         <>
           {roster.length ? roster.map((person) => {
             const mine = withBatchPortion(plan, mealsFor(plan, date, undefined, person.id), recipeByUid);
-            const mineMath = mine.length && recipeByUid.size ? sumPlanMeals(mine, recipeByUid, plan.beefChoice) : null;
+            const mineMath = mine.length && recipeByUid.size ? sumPlanMeals(mine, recipeByUid, plan.beefChoice, plan.batches) : null;
             const goal = goalTargets(goalForPlanPerson(goals, person)?.goals);
-            const mineWeights = dayWeights(mine, recipeByUid, plan.beefChoice);
+            const mineWeights = dayWeights(mine, recipeByUid, plan.beefChoice, plan.batches);
             const plateSlot = SLOT_ORDER.find((item) => item !== "snack" && !mine.some((meal) => meal.slot === item)) ?? "supper";
             const tailored = mine.some(mealWasTailored);
             const shut = !openSections[person.id];
@@ -3344,7 +3414,7 @@ function DayMeals({
     <ul className="flex flex-col gap-2">
       {[...meals].sort((a, b) => SLOT_ORDER.indexOf(a.slot) - SLOT_ORDER.indexOf(b.slot)).map((meal) => {
         const recipe = recipeByUid.get(meal.recipeUid) ?? null;
-        const shown = planMealMath(meal, recipeByUid, plan.beefChoice);
+        const shown = planMealMath(meal, recipeByUid, plan.beefChoice, plan.batches);
         const edited = recipe && meal.lines?.length ? recipeFromLines(recipe, meal.lines) : null;
         const plated = plateServings(meal);
         const ingredients = plated
@@ -3357,6 +3427,7 @@ function DayMeals({
             ? usedIngredientLines(edited ?? recipe, recipeByUid, mealScale(meal), meal.meatTrim ?? 1, meal.carbItem, meal.carbScale, meal.tweaks, plan.beefChoice)
             : [];
         if (meal.sideName && meal.sideServings) ingredients.push(formatSide(meal.sideName, meal.sideServings));
+        for (const topping of meal.toppings ?? []) ingredients.push(`${formatAmount(topping.amount)} ${topping.unit} ${topping.label}`);
         const who = personId ? { personId } : {};
         return (
           <li key={meal.id} className="relative rounded-card border border-line bg-surface px-3 py-3">
@@ -4106,6 +4177,7 @@ function dayShop(plan: MealPlan, date: string, catalog: ReadonlyMap<string, Reci
   const meals = withBatchPortion(plan, mealsFor(plan, date), catalog);
   if (!meals.length || !catalog.size) return null;
   const totals = new Map<string, number>();
+  const shares: Array<{ label: string; cost: number }> = [];
   const add = (name: string, servings: number) => {
     if (!name || servings <= 0) return;
     totals.set(name, (totals.get(name) ?? 0) + servings);
@@ -4123,24 +4195,38 @@ function dayShop(plan: MealPlan, date: string, catalog: ReadonlyMap<string, Reci
         }
     }
     if (meal.sideName && meal.sideServings) add(meal.sideName, meal.sideServings);
+    for (const topping of meal.toppings ?? []) {
+      if (topping.batchId || topping.recipeUid) {
+        const piece = toppingMath(topping, catalog, plan.batches);
+        if (piece) shares.push({ label: `${formatAmount(topping.amount)} ${topping.unit} ${topping.label}`, cost: piece.macros.cost });
+        continue;
+      }
+      if (!topping.libraryName) continue;
+      const item = getIngredient(topping.libraryName);
+      const servings = item ? libraryServings(topping.amount, topping.unit, item, topping.label) : null;
+      if (servings) add(topping.libraryName, servings);
+    }
   }
-  const math = sumPlanMeals(meals, catalog, plan.beefChoice);
-  const lines = [...totals.entries()]
-    .sort((a, b) => a[0].localeCompare(b[0]))
-    .map(([name, servings]) => {
-      const item = getIngredient(name);
-      const each = item && item.price != null && item.price > 0 && item.servingsPerPackage && item.servingsPerPackage > 0 ? item.price / item.servingsPerPackage : item?.costPerServing ?? item?.perServing.cost ?? 0;
-      return { label: item ? `${name} · ${libraryServingLabel(name, servings) ?? describeUse(item, servings)}` : name, cost: each * servings };
-    });
+  const math = sumPlanMeals(meals, catalog, plan.beefChoice, plan.batches);
+  const lines = [
+    ...shares,
+    ...[...totals.entries()]
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([name, servings]) => {
+        const item = getIngredient(name);
+        const each = item && item.price != null && item.price > 0 && item.servingsPerPackage && item.servingsPerPackage > 0 ? item.price / item.servingsPerPackage : item?.costPerServing ?? item?.perServing.cost ?? 0;
+        return { label: item ? `${name} · ${libraryServingLabel(name, servings) ?? describeUse(item, servings)}` : name, cost: each * servings };
+      }),
+  ];
   const cost = lines.reduce((sum, line) => sum + line.cost, 0);
   return { cost, partial: Boolean(math?.partial) || lines.some((line) => !getIngredient(line.label.split(" · ")[0] ?? "")), lines };
 }
 
-function dayWeights(meals: PlannedMeal[], catalog: ReadonlyMap<string, Recipe>, beef?: BeefChoice): string {
+function dayWeights(meals: PlannedMeal[], catalog: ReadonlyMap<string, Recipe>, beef?: BeefChoice, batches?: PlanBatch[]): string {
   if (meals.length < 2 || !meals.some((meal) => meal.portion != null && Math.abs((meal.portion ?? 1) - 1) > 0.001)) return "";
   const grouped = new Map<string, number>();
   for (const meal of meals) {
-    const math = planMealMath(meal, catalog, beef);
+    const math = planMealMath(meal, catalog, beef, batches);
     const calories = math ? math.macros.calories : 0;
     const label = SLOT_LABEL[meal.slot];
     grouped.set(label, (grouped.get(label) ?? 0) + calories);
@@ -4152,6 +4238,11 @@ function dayWeights(meals: PlannedMeal[], catalog: ReadonlyMap<string, Recipe>, 
   const drift = 100 - percents.reduce((sum, value) => sum + value, 0);
   if (percents.length) percents[percents.length - 1] = (percents[percents.length - 1] ?? 0) + drift;
   return rows.map(([label], index) => `${label} ${percents[index]}`).join(" · ");
+}
+
+function shortTopping(label: string): string {
+  const text = label.trim();
+  return text.length > 22 ? `${text.slice(0, 21)}…` : text;
 }
 
 function shortName(meal: PlannedMeal): string {

@@ -11,6 +11,7 @@ export const COURSE_ORDER = [
   "Breakfast",
   "Bread & Baking",
   "How-to & Other",
+  "Plate",
 ] as const;
 
 export type CourseName = (typeof COURSE_ORDER)[number];
@@ -56,6 +57,7 @@ export const COURSE_EMOJI: Record<string, string> = {
   Breakfast: "🍳",
   "Bread & Baking": "🍞",
   "How-to & Other": "📖",
+  Plate: "🍽️",
 };
 
 const CK_TYPE: Record<string, CourseName> = {

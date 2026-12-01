@@ -6,19 +6,22 @@ import { Planner, describeAdd } from "@/components/plans/planner";
 import { noteFavoritesReady, notePlateIngredientsReady, noteVersionsReady, publishFavorites, publishRecipeVersions, setLocalFavoriteSource, setLocalPlateIngredientSource, setLocalVersionSource, signOutHousehold, startHouseholdSync, watchFavorites, watchPlans, watchPlateIngredients, watchRecipeVersions } from "@/lib/cloud/sync";
 import { RecipeArt } from "@/components/recipes/art";
 import { RecipeDetail } from "@/components/recipes/detail";
+import { rememberReturn, takeReturn } from "@/components/recipes/toppings";
 import { FiltersBody } from "@/components/recipes/filters";
 import { CatalogFilterChips } from "@/components/recipes/filter-chips";
 import { IngredientLibrary, RecipeLibrary } from "@/components/recipes/library";
 import { applyAccountPlateIngredients, plateIngredientNames } from "@/components/plans/plate";
 import { Sheet } from "@/components/recipes/sheet";
-import { addGroupsOnDays, addMeal, addPeopleOnDays, applyPlanDefaults, copyDaysOnto, copyIntoPlan, copyMealToChips, copyPersonDays, dropDaySeat, formatDay, goalForPlanPerson, goalTargets, mealPerson, newPlanId, parsePlanHash, planFromCopy, planHash, removeMeal, setPlanDates, setPlanRange, swapPlanDays, twoPeople, type BeefChoice, type ChipTarget, type DayCopyTarget, type DaySplit, type GoalTargets, type MealPlan, type PlanBatch, type PlanPerson, type PlanRoute, type PlannedMeal, type SnackDraw } from "@/lib/plans/model";
+import { addGroupsOnDays, addMeal, addPeopleOnDays, applyPlanDefaults, copyDaysOnto, copyIntoPlan, copyMealToChips, copyPersonDays, dropDaySeat, formatDay, goalForPlanPerson, goalTargets, mealPerson, newPlanId, parsePlanHash, planFromCopy, planHash, removeMeal, setPlanDates, setPlanRange, swapPlanDays, twoPeople, type BeefChoice, type ChipTarget, type DayCopyTarget, type DaySplit, type GoalTargets, type MealPlan, type MealTopping, type PlanBatch, type PlanPerson, type PlanRoute, type PlannedMeal, type SnackDraw } from "@/lib/plans/model";
 import { definedBatchServings } from "@/lib/plans/batch-yield";
+import { shareOfYield } from "@/lib/plans/portion";
 import { chooseLanding } from "@/lib/plans/land-day";
 import { kitchenAmount, kitchenChoices, servingsForAmount } from "@/lib/plans/kitchen";
 import { buildDayLogs, logNote } from "@/lib/plans/logs";
 import { ingredientFromServings } from "@/lib/plans/toppings";
 import { loadSupplements } from "@/lib/plans/supplements";
 import { MEAT_ORDER, SOURCE_SHORT, meatLabel } from "@/lib/recipes/classify";
+import { mergeBundledRecipes } from "@/lib/recipes/bundle";
 import { createRecipeEngine, peekRecipeCount, publicAsset } from "@/lib/recipes/engine";
 import { countFacets, filterCatalog } from "@/lib/recipes/filter";
 import { formatBuildDate, formatCount } from "@/lib/recipes/format";
@@ -27,7 +30,7 @@ import { readMacroGoals, readMacroLogs, readPersonGroups, readPlanDefaults, read
 import { baseOf, buildVersionRecipe, isRetiredRecipe, isVersionRecipe, linesFromRecipe, migrateLegacyMods, nextVersionNumber, pruneRecipes, versionLabelOf, type EditableLine } from "@/lib/recipes/lines";
 import { DEFAULT_FILTERS, PREFS_KEY, activeFilterCount, applyTheme, loadPrefs, savePrefs } from "@/lib/recipes/prefs";
 import { makesLabel } from "@/lib/recipes/present";
-import type { FilterState, Recipe, RecipeFile, RecipeMeta, SlimRecipe, SortKey, ThemeChoice } from "@/lib/recipes/types";
+import type { FilterState, Recipe, RecipeFile, RecipeMeta, RecipeTopping, SlimRecipe, SortKey, ThemeChoice } from "@/lib/recipes/types";
 import { annotateRecipes } from "@/lib/sourced/pair";
 import { fitRecipe, fitScaleOf, portionForDay } from "@/lib/sourced/fit";
 import { fatSupplementName, coverFatGap, honeDay } from "@/lib/sourced/hone";
@@ -437,6 +440,28 @@ function writeBatch(plan: MealPlan, batch: PlanBatch, draws: Array<{ date: strin
   return { ...cleared, batches: [...(cleared.batches ?? []), batch], days, updatedAt: Date.now() };
 }
 
+function ensureToppingBatches(plan: MealPlan, toppings: MealTopping[], catalog: ReadonlyMap<string, Recipe>): { batches: PlanBatch[]; toppings: MealTopping[] } {
+  const batches = [...(plan.batches ?? [])];
+  const next = toppings.map((topping) => {
+    if (!topping.recipeUid) return topping;
+    const existing = (topping.batchId ? batches.find((batch) => batch.id === topping.batchId) : undefined) ?? batches.find((batch) => batch.recipeUid === topping.recipeUid);
+    if (existing) return { ...topping, batchId: existing.id };
+    const recipe = catalog.get(topping.recipeUid);
+    const batch: PlanBatch = {
+      id: crypto.randomUUID(),
+      recipeUid: topping.recipeUid,
+      title: recipe?.title || topping.label,
+      servings: definedBatchServings({ id: "new", recipeUid: topping.recipeUid, title: recipe?.title || topping.label, servings: 0 }, recipe, catalog),
+      yieldAmount: recipe?.batchYield?.amount ?? null,
+      yieldUnit: recipe?.batchYield?.unit ?? null,
+      scale: 1,
+    };
+    batches.push(batch);
+    return { ...topping, batchId: batch.id };
+  });
+  return { batches, toppings: next };
+}
+
 function seatOf(personId?: string): { personId?: string; groupId?: string } {
   if (personId?.startsWith("group:")) return { groupId: personId.slice("group:".length) };
   return personId ? { personId } : {};
@@ -733,16 +758,16 @@ export function RecipeApp() {
     (async () => {
       try {
         const stored = await readStoredFile();
-        if (cancelled) return;
-        if (stored?.json) {
-          await ingest(stored.json, false);
-          return;
-        }
         const response = await fetch(publicAsset("all_recipes.json"));
         if (!response.ok) throw new Error(`Couldn't fetch the bundled recipes (${response.status}).`);
-        const json = await response.text();
+        const bundled = await response.text();
         if (cancelled) return;
-        await ingest(json, false);
+        if (stored?.json) {
+          const merged = mergeBundledRecipes(stored.json, bundled);
+          await ingest(merged, merged !== stored.json);
+          return;
+        }
+        await ingest(bundled, false);
       } catch (err) {
         if (cancelled) return;
         setError(err instanceof Error ? err.message : "Couldn't load your recipes.");
@@ -1218,33 +1243,63 @@ export function RecipeApp() {
     return logNote(entries);
   };
 
-  const placeOnPlan = async (route: Extract<PlanRoute, { kind: "recipe" }>, meal: { recipeUid: string; title: string; versionLabel: string; lines?: Array<{ id?: string; quantity: string; unit: string; name: string }> }) => {
-    await savePlanList((current) => {
-      if (!route.mealId) {
-        return addMeal(current, route.planId, route.date, {
-          slot: route.slot,
+  const placeOnPlan = async (
+    route: Extract<PlanRoute, { kind: "recipe" }>,
+    meal: { recipeUid: string; title: string; versionLabel: string; lines?: Array<{ id?: string; quantity: string; unit: string; name: string }>; portion?: number; toppings?: MealTopping[] },
+  ) => {
+    await savePlanList((current) =>
+      current.map((plan) => {
+        if (plan.id !== route.planId) return plan;
+        const attached = meal.toppings ? ensureToppingBatches(plan, meal.toppings, recipeByUid) : null;
+        const toppings = attached?.toppings;
+        const stored = {
           recipeUid: meal.recipeUid,
           title: meal.title,
           versionLabel: meal.versionLabel,
           lines: meal.lines,
-          portion: 1,
-          personId: route.personId,
-        });
-      }
-      return current.map((plan) => {
-        if (plan.id !== route.planId) return plan;
-        const day = plan.days[route.date] ?? [];
+          portion: meal.portion ?? 1,
+          ...(meal.toppings ? { toppings } : {}),
+        };
+        if (!route.mealId) {
+          const row: PlannedMeal = { id: crypto.randomUUID(), slot: route.slot, personId: route.personId, ...stored };
+          return { ...plan, batches: attached?.batches ?? plan.batches, updatedAt: Date.now(), days: { ...plan.days, [route.date]: [...(plan.days[route.date] ?? []), row] } };
+        }
         return {
           ...plan,
+          batches: attached?.batches ?? plan.batches,
           updatedAt: Date.now(),
           days: {
             ...plan.days,
-            [route.date]: day.map((item) => (item.id === route.mealId ? { ...item, recipeUid: meal.recipeUid, title: meal.title, versionLabel: meal.versionLabel, lines: meal.lines } : item)),
+            [route.date]: (plan.days[route.date] ?? []).map((item) => (item.id === route.mealId ? { ...item, ...stored } : item)),
           },
         };
-      });
-    });
+      }),
+    );
     openPlan(route.mealId ? { kind: "day", planId: route.planId, date: route.date } : { kind: "edit", planId: route.planId });
+  };
+
+  const draftForRecipe = (recipe: Recipe, versionLabel: string, toppings?: Array<RecipeTopping & { batchId?: string }>) => {
+    const preset = recipe.preset;
+    const base = preset?.baseUid ? recipeByUid.get(preset.baseUid) : recipe;
+    const source: Array<RecipeTopping & { batchId?: string }> = toppings ?? (preset?.toppings ?? []).map((item) => ({ ...item, batchId: undefined }));
+    const chosen: MealTopping[] = source.map((item) => ({
+      label: item.label,
+      amount: item.amount,
+      unit: item.unit,
+      libraryName: item.libraryName || undefined,
+      recipeUid: item.recipeUid || undefined,
+      batchId: item.batchId,
+    }));
+    if (!preset) return { recipeUid: recipe.uid, title: recipe.title, versionLabel, portion: 1, toppings: chosen.length ? chosen : undefined };
+    let recipeUid = base?.uid || "";
+    let portion = 1;
+    const extra = [...chosen];
+    if (preset.baseAmount && preset.baseUnit && base) {
+      const share = shareOfYield(preset.baseAmount, preset.baseUnit, base.batchYield?.amount, base.batchYield?.unit);
+      if (share == null) portion = 0;
+      else portion = share;
+    }
+    return { recipeUid, title: recipe.title, versionLabel: "", portion, toppings: extra.length ? extra : undefined };
   };
 
   const downloadBlob = (json: string, name: string) => {
@@ -1671,10 +1726,15 @@ export function RecipeApp() {
                       title: selected.title,
                       versionLabel: slim.isVersion ? slim.versionLabel : "",
                       servings: definedBatchServings({ id: "new", recipeUid: selected.uid, title: selected.title, servings: 0 }, selected, recipeByUid),
+                      yieldAmount: selected.batchYield?.amount ?? null,
+                      yieldUnit: selected.batchYield?.unit ?? null,
+                      scale: 1,
                     };
                     void savePlanList((current) => current.map((plan) => (plan.id === planRoute.planId ? writeBatch(plan, batch, [], recipeByUid) : plan))).then(() => {
+                      const back = takeReturn(planRoute.planId);
                       setToast("Added to batches.");
-                      openPlan({ kind: "edit", planId: planRoute.planId });
+                      if (back) openPlan({ kind: "recipe", planId: back.planId, date: back.date, slot: back.slot as PlannedMeal["slot"], uid: back.uid, personId: back.personId, mealId: back.mealId });
+                      else openPlan({ kind: "edit", planId: planRoute.planId });
                     });
                   },
                 }
@@ -1685,11 +1745,12 @@ export function RecipeApp() {
                     planRoute.personId ? plansRef.current.find((plan) => plan.id === planRoute.planId)?.people?.find((person) => person.id === planRoute.personId)?.name : "",
                   ].filter(Boolean).join(" · "),
                   onClick: () => {
-                    void placeOnPlan(planRoute, {
+                    const draft = selected.preset ? draftForRecipe(selected, slim.isVersion ? slim.versionLabel : "") : {
                       recipeUid: selected.uid,
                       title: selected.title,
                       versionLabel: slim.isVersion ? slim.versionLabel : "",
-                    }).then(() => setToast(planRoute.mealId ? "Updated the meal." : slim.isVersion ? `Added ${slim.versionLabel} to the day.` : "Added to the day."));
+                    };
+                    void placeOnPlan(planRoute, draft).then(() => setToast(planRoute.mealId ? "Updated the meal." : slim.isVersion ? `Added ${slim.versionLabel} to the day.` : "Added to the day."));
                   },
                   onApply: (lines) => {
                     void placeOnPlan(planRoute, {
@@ -1723,6 +1784,23 @@ export function RecipeApp() {
           startEditing={planRoute?.kind === "recipe" && planRoute.edit === true}
           servingRows={planRoute?.kind === "recipe" && planRoute.mealId ? batchServingRows(plansRef.current.find((plan) => plan.id === planRoute.planId)?.days[planRoute.date]?.find((item) => item.id === planRoute.mealId), selected, recipeByUid) : null}
           mealServings={planRoute?.kind === "recipe" && planRoute.mealId ? batchServingCount(plansRef.current.find((plan) => plan.id === planRoute.planId)?.days[planRoute.date]?.find((item) => item.id === planRoute.mealId)) : null}
+          planBatches={planRoute && "planId" in planRoute ? plans.find((plan) => plan.id === planRoute.planId)?.batches : undefined}
+          planMeals={planRoute && "planId" in planRoute ? Object.values(plans.find((plan) => plan.id === planRoute.planId)?.days ?? {}).flat() : undefined}
+          onAddToppings={
+            planRoute?.kind === "recipe"
+              ? (toppings) => {
+                  void placeOnPlan(planRoute, draftForRecipe(selected, slim.isVersion ? slim.versionLabel : "", toppings)).then(() => setToast("Added to the day."));
+                }
+              : undefined
+          }
+          onCustomizeTopping={
+            planRoute?.kind === "recipe"
+              ? (recipeUid) => {
+                  rememberReturn({ planId: planRoute.planId, date: planRoute.date, slot: planRoute.slot, uid: selected.uid, personId: planRoute.personId, mealId: planRoute.mealId });
+                  openPlan({ kind: "batch", planId: planRoute.planId, uid: recipeUid });
+                }
+              : undefined
+          }
         />
       ) : selectedUid && detailError ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-bg p-6">

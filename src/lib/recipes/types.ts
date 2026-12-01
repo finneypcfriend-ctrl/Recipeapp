@@ -130,6 +130,28 @@ export interface Recipe {
   fit_of?: string | null;
   fit_goal?: string | null;
   fit_source?: string | null;
+  /** How much one cooked batch makes, in one measurable unit. A portion is a fraction of this. */
+  batchYield?: { amount: number; unit: string } | null;
+  /** Why the yield was chosen, including a guess. Shown on the recipe. Not used as a number. */
+  yieldNote?: string | null;
+  /** Printed book nutrition. Display only. Planner math uses the ingredient library. */
+  bookNutrition?: string | null;
+  /** Suggested toppings for this recipe. A recipeUid is made as a batch; a libraryName is a pantry item. */
+  toppings?: RecipeTopping[] | null;
+  /** Plate preset uids that use this recipe as the base. */
+  plates?: string[] | null;
+  /** Set on a plate. The meal is the base recipe plus these toppings, not a copy of their ingredients. */
+  preset?: { baseUid: string; baseAmount?: number | null; baseUnit?: string | null; toppings: RecipeTopping[]; book?: string | null } | null;
+  /** Bundle revision for Girl Come Eat rows. A local copy without notes takes the newer stamp. */
+  bundleStamp?: string | null;
+}
+
+export interface RecipeTopping {
+  label: string;
+  amount: number;
+  unit: string;
+  recipeUid?: string | null;
+  libraryName?: string | null;
 }
 
 export interface SlimRecipe {

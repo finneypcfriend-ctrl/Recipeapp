@@ -41,6 +41,17 @@ export interface PlannedMeal {
   batchYield?: number;
   /** Set after Tailor runs for this meal. The plan row uses it for the macro mark. */
   tailored?: boolean;
+  /** Extra portions on this meal. A recipe topping points at a plan batch. A pantry topping is a library row. */
+  toppings?: MealTopping[];
+}
+
+export interface MealTopping {
+  label: string;
+  amount: number;
+  unit: string;
+  libraryName?: string;
+  recipeUid?: string;
+  batchId?: string;
 }
 
 /** How two meals share a day, in meal order. 25/75 gives the earlier meal the smaller share. */
@@ -64,6 +75,11 @@ export interface PlanBatch {
   meatLbPerServing?: number | null;
   /** Manual serving count. This wins over meatLbPerServing while it has a number. */
   servingOverride?: number | null;
+  /** Measurable size of this batch, such as 16 tbsp. A meal topping claims a fraction of this. */
+  yieldAmount?: number | null;
+  yieldUnit?: string | null;
+  /** Grocery multiplier against the recipe as written. 2 means the pot is twice the recipe. */
+  scale?: number | null;
 }
 
 export interface BatchDraw {
