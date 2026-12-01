@@ -6,6 +6,12 @@ export interface IngredientObj {
   item?: string | null;
   section?: string | null;
   estimated?: boolean;
+  reason?: string;
+  /** Garnish. Counted only when the person taps it on. */
+  optional?: boolean;
+  /** Seasoning with no useful amount. Not a missing match. */
+  toTaste?: boolean;
+  pantry?: string | null;
   /**
    * Library link written by `src/lib/sourced/pair.ts`. `sourced_name` is an
    * ingredient-library `name` (null when unmatched, ignored, or zero).
@@ -27,10 +33,15 @@ export interface IngredientSection {
 }
 
 export interface EstimatedIngredient {
+  raw?: string | null;
   item?: string | null;
   quantity?: string | number | null;
+  quantity_value?: number | null;
   unit?: string | null;
   estimated?: boolean;
+  reason?: string;
+  optional?: boolean;
+  toTaste?: boolean;
   /**
    * Library link written by `src/lib/sourced/pair.ts`. `sourced_name` is an
    * ingredient-library `name` (null when unmatched, ignored, or zero).
@@ -131,11 +142,15 @@ export interface Recipe {
   fit_goal?: string | null;
   fit_source?: string | null;
   /** How much one cooked batch makes, in one measurable unit. A portion is a fraction of this. */
-  batchYield?: { amount: number; unit: string } | null;
+  batchYield?: { amount: number; unit: string; estimated?: boolean; reason?: string } | null;
   /** Why the yield was chosen, including a guess. Shown on the recipe. Not used as a number. */
   yieldNote?: string | null;
   /** Printed book nutrition. Display only. Planner math uses the ingredient library. */
   bookNutrition?: string | null;
+  /** Structured book numbers for the badge. Display and comparison only. */
+  book?: { calories?: number | null; proteinG?: number | null; fatG?: number | null; carbsG?: number | null; cost?: number | null; basis?: string | null; compareAs?: { amount: number; unit: string } | null } | null;
+  /** Her extras. use_in rows are not add-ons. */
+  asides?: Aside[] | null;
   /** Suggested toppings for this recipe. A recipeUid is made as a batch; a libraryName is a pantry item. */
   toppings?: RecipeTopping[] | null;
   /** Plate preset uids that use this recipe as the base. */
@@ -152,6 +167,27 @@ export interface RecipeTopping {
   unit: string;
   recipeUid?: string | null;
   libraryName?: string | null;
+  optional?: boolean;
+  estimated?: boolean;
+  reason?: string;
+}
+
+export interface Aside {
+  kind: "topping" | "side" | "swap" | "use_in";
+  item: string;
+  amount?: number;
+  unit?: string;
+  is_recipe?: string;
+  library?: string | null;
+  libraryMatch?: string;
+  replaces?: { item: string; library?: string | null; is_recipe?: string };
+  optional: true;
+  estimated?: boolean;
+  reason?: string;
+  source: string;
+  section?: "Keto" | "Carnivore" | null;
+  alreadyInRecipe?: boolean;
+  tapToAdd?: false;
 }
 
 export interface SlimRecipe {

@@ -39,6 +39,8 @@ export interface SourcedIngredient {
   macroSource: string;
   notes: string;
   shopUrl?: string;
+  /** Shelf price was not confirmed. Grocery rows show a dot. */
+  priceUnverified?: boolean;
 }
 
 export interface HomemadeLine {

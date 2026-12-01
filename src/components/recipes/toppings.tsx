@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import type { PlanBatch, PlannedMeal } from "@/lib/plans/model";
+import type { MealTopping, PlanBatch, PlannedMeal } from "@/lib/plans/model";
 import { convertAmount } from "@/lib/plans/portion";
 import { formatAmount } from "@/lib/recipes/amount";
-import type { Recipe, RecipeTopping } from "@/lib/recipes/types";
+import { toppingStartsOn, toggleSwap } from "@/lib/plans/gce";
+import type { Aside, Recipe, RecipeTopping } from "@/lib/recipes/types";
 import { addMacros, emptyMacros } from "@/lib/sourced";
 import { formatMealLine, mealMacros, toppingMath } from "@/lib/sourced/meal";
 
@@ -19,20 +20,27 @@ export function ToppingBoard({
   onOpen,
   onAdd,
   onCustomize,
+  onAskPlan,
+  onSwapped,
 }: {
   recipe: Recipe;
   catalog: ReadonlyMap<string, Recipe>;
   batches?: PlanBatch[];
   meals?: PlannedMeal[];
   onOpen: (uid: string) => void;
-  onAdd?: (toppings: Array<RecipeTopping & { batchId?: string }>) => void;
+  onAdd?: (toppings: Array<RecipeTopping & { batchId?: string }>, swappedOut?: string[]) => void;
   onCustomize?: (recipeUid: string) => void;
+  onAskPlan?: () => void;
+  onSwapped?: (names: string[]) => void;
 }) {
   const suggestions = recipe.preset?.toppings?.length ? recipe.preset.toppings : recipe.toppings ?? [];
   const base = recipe.preset?.baseUid ? catalog.get(recipe.preset.baseUid) : recipe;
   const [rows, setRows] = useState<Row[]>(() => restoreRows(recipe.uid, suggestions, Boolean(recipe.preset)));
   const [editing, setEditing] = useState<string | null>(() => restoreFocus(recipe.uid));
   const [sheet, setSheet] = useState<Row | null>(null);
+  const [asideNote, setAsideNote] = useState("");
+  const [asideToppings, setAsideToppings] = useState<MealTopping[]>([]);
+  const [swappedOut, setSwappedOut] = useState<string[]>([]);
   useEffect(() => {
     const draft = readDraft();
     if (draft?.uid === recipe.uid) sessionStorage.removeItem(TOPPING_DRAFT_KEY);
@@ -42,11 +50,22 @@ export function ToppingBoard({
     let macros = base ? mealMacros(base, catalog).macros : emptyMacros();
     const made = batches ?? [];
     for (const row of chosen) macros = addMacros(macros, toppingMath({ ...row, libraryName: row.libraryName || undefined, recipeUid: row.recipeUid || undefined }, catalog, made)?.macros ?? emptyMacros());
+    for (const topping of asideToppings) macros = addMacros(macros, toppingMath(topping, catalog, made)?.macros ?? emptyMacros());
     return macros;
-  }, [base, batches, catalog, chosen]);
-  if (!suggestions.length && !recipe.preset) return null;
+  }, [asideToppings, base, batches, catalog, chosen]);
+  if (!suggestions.length && !recipe.preset && !recipe.asides?.length) return null;
 
-  const commit = (picked: Row[]) => onAdd?.(picked.filter((row) => row.on));
+  const commit = (picked: Row[]) => {
+    const extras = asideToppings.map((topping) => ({
+      label: topping.label,
+      amount: topping.amount,
+      unit: topping.unit,
+      libraryName: topping.libraryName,
+      recipeUid: topping.recipeUid,
+    }));
+    onSwapped?.(swappedOut);
+    onAdd?.([...picked.filter((row) => row.on), ...extras], swappedOut.length ? swappedOut : undefined);
+  };
   const ask = (current: Row[]) => {
     const next = current.find((row) => row.on && row.recipeUid && !row.batchId && !row.settled);
     if (!next) commit(current);
@@ -73,10 +92,30 @@ export function ToppingBoard({
             onClick={() => setRows((current) => current.map((item) => (item.key === row.key ? { ...item, on: !item.on } : item)))}
             className={`h-11 rounded-full border px-3 text-sm font-semibold ${row.on ? "border-tomato bg-tomato text-tomato-ink" : "border-line bg-surface"}`}
           >
-            {row.label} · {formatAmount(row.amount)} {row.unit}
+            {row.label}{row.estimated ? " · est." : ""}
           </button>
         ))}
       </div>
+      <AsideChips
+        recipe={recipe}
+        toppings={asideToppings}
+        swappedOut={swappedOut}
+        onToggle={(aside) => {
+          if (aside.kind === "use_in") return;
+          if (aside.kind === "swap") {
+            const next = toggleSwap({ toppings: asideToppings, swappedOut }, aside, namesOf(recipe));
+            setAsideToppings(next.state.toppings);
+            setSwappedOut(next.state.swappedOut);
+            setAsideNote(next.toast ?? "");
+            return;
+          }
+          const on = asideToppings.some((topping) => !topping.swappedFrom && topping.label === aside.item);
+          setAsideToppings((current) => (on
+            ? current.filter((topping) => topping.swappedFrom || topping.label !== aside.item)
+            : [...current, { label: aside.item, amount: aside.amount ?? 1, unit: aside.unit || "serving", libraryName: aside.library || undefined, recipeUid: aside.is_recipe || undefined, estimated: aside.estimated, reason: aside.reason }]));
+        }}
+      />
+      {asideNote ? <p className="text-sm text-tomato">{asideNote}</p> : null}
       {chosen.map((row) => (
         <div key={row.key} className="flex flex-wrap items-center gap-2">
           <span className="text-sm font-semibold">{row.label}</span>
@@ -105,11 +144,11 @@ export function ToppingBoard({
           ) : null}
         </div>
       ))}
-      {chosen.length && onAdd ? (
+      {(chosen.length || asideToppings.length) && (onAdd || onAskPlan) ? (
         <div className="sticky bottom-0 z-10 -mx-4 flex items-center gap-2 border-t border-line bg-bg px-4 py-3">
           <p className="min-w-0 flex-1 text-xs text-muted">{formatMealLine(totals)}{base ? "" : ""}</p>
-          <button type="button" onClick={() => setRows((current) => current.map((item) => ({ ...item, on: false })))} className="h-11 rounded-full border border-line px-3 text-sm font-semibold">Cancel</button>
-          <button type="button" onClick={() => ask(rows)} className="h-11 rounded-full bg-tomato px-4 text-sm font-semibold text-tomato-ink">
+          <button type="button" onClick={() => { setRows((current) => current.map((item) => ({ ...item, on: false }))); setAsideToppings([]); setSwappedOut([]); setAsideNote(""); }} className="h-11 rounded-full border border-line px-3 text-sm font-semibold">Cancel</button>
+          <button type="button" onClick={() => (onAdd ? ask(rows) : onAskPlan?.())} className="h-11 rounded-full bg-tomato px-4 text-sm font-semibold text-tomato-ink">
             Add to plan
           </button>
         </div>
@@ -147,7 +186,7 @@ export function ToppingBoard({
 function restoreRows(uid: string, suggestions: RecipeTopping[], preset: boolean): Row[] {
   const draft = readDraft();
   if (draft?.uid === uid && Array.isArray(draft.rows) && draft.rows.length) return draft.rows;
-  return suggestions.map((item, index) => ({ ...item, on: preset, key: `${item.label}-${index}` }));
+  return suggestions.map((item, index) => ({ ...item, on: toppingStartsOn(preset, item.optional), key: `${item.label}-${index}` }));
 }
 
 function restoreFocus(uid: string): string | null {
@@ -180,6 +219,51 @@ export function takeReturn(planId: string): { planId: string; date: string; slot
 function saveDraft(uid: string, rows: Row[], focus: string) {
   const existing = readDraft() ?? {};
   sessionStorage.setItem(TOPPING_DRAFT_KEY, JSON.stringify({ ...existing, uid, rows, focus }));
+}
+
+function namesOf(recipe: Recipe): string[] {
+  const lines = [
+    ...(recipe.ingredients ?? []),
+    ...(recipe.estimated_ingredients ?? []),
+    ...(recipe.ingredient_sections ?? []).flatMap((section) => section.items ?? []),
+  ];
+  return lines.map((line) => (typeof line === "string" ? line : line.item || line.raw || "")).filter((name): name is string => Boolean(name?.trim()));
+}
+
+function AsideChips({
+  recipe,
+  toppings,
+  swappedOut,
+  onToggle,
+}: {
+  recipe: Recipe;
+  toppings: MealTopping[];
+  swappedOut: string[];
+  onToggle: (aside: Aside) => void;
+}) {
+  const asides = (recipe.asides ?? []).filter((aside) => aside.kind !== "use_in");
+  const uses = (recipe.asides ?? []).filter((aside) => aside.kind === "use_in");
+  if (!asides.length && !uses.length) return null;
+  return (
+    <div className="flex flex-col gap-2">
+      {asides.length ? <h4 className="text-sm font-semibold">Her extras</h4> : null}
+      <div className="flex flex-wrap gap-2">
+        {asides.map((aside) => {
+          const key = (aside.replaces?.library || aside.replaces?.item || "").toLowerCase();
+          const on = aside.kind === "swap"
+            ? toppings.some((topping) => topping.label === aside.item && topping.swappedFrom?.toLowerCase() === key)
+            : toppings.some((topping) => !topping.swappedFrom && topping.label === aside.item);
+          return (
+            <button key={`${aside.kind}-${aside.item}-${aside.source}`} type="button" aria-pressed={on} onClick={() => onToggle(aside)} className={`h-11 rounded-full border px-3 text-sm font-semibold ${on ? "border-tomato bg-tomato text-tomato-ink" : "border-line bg-surface"}`}>
+              {aside.kind === "swap" ? `Swap ${aside.replaces?.item || "in"} → ${aside.item}` : aside.item}
+            </button>
+          );
+        })}
+      </div>
+      {swappedOut.length ? <p className="text-xs text-muted">Leaves out {swappedOut.join(", ")}.</p> : null}
+      {uses.length ? <p className="text-sm text-muted">Use it on {uses.map((aside) => aside.item).join(", ")}.</p> : null}
+    </div>
+  );
 }
 
 function BatchChoice({

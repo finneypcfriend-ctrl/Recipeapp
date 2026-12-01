@@ -1,0 +1,447 @@
+{
+ "_about": "Set Recipe.batchYield + yieldNote for the 40 girl_come_eat recipes that have none, and replace marketing/emoji text that leaked into yield/servings. Units match how plates reference each base (e.g. Savory Roast in oz, Cheesy Meatballs in piece) so shareOfYield() resolves.",
+ "batchYields": [
+  {
+   "uid": "girl_come_eat:holly-s-apple-pie-fat-bombs",
+   "batchYield": {
+    "amount": 12,
+    "unit": "bomb"
+   },
+   "yieldNote": "about 12 bombs (1-tbsp molds)",
+   "estimated": true,
+   "reason": "Book: 'varies by mold'; 3/4 cup ghee = 12 tbsp -> 12 one-tbsp bombs"
+  },
+  {
+   "uid": "girl_come_eat:beef-raviolis",
+   "batchYield": {
+    "amount": 8,
+    "unit": "piece"
+   },
+   "yieldNote": "8 raviolis (2 servings of 4)",
+   "estimated": false,
+   "reason": "Book: 2 servings x 4 raviolis"
+  },
+  {
+   "uid": "girl_come_eat:carnivore-french-toast",
+   "batchYield": {
+    "amount": 4,
+    "unit": "slice"
+   },
+   "yieldNote": "4 slices (2 servings of 2)",
+   "estimated": false,
+   "reason": "Book: 2 servings, 2 slices each"
+  },
+  {
+   "uid": "girl_come_eat:carnivore-loaf",
+   "batchYield": {
+    "amount": 12,
+    "unit": "slice"
+   },
+   "yieldNote": "10-12 slices",
+   "estimated": true,
+   "reason": "Book says 10-12 slices; using 12"
+  },
+  {
+   "uid": "girl_come_eat:cheesy-chicken-balls",
+   "batchYield": {
+    "amount": 12,
+    "unit": "ball"
+   },
+   "yieldNote": "12 balls",
+   "estimated": false,
+   "reason": "Book: makes 12"
+  },
+  {
+   "uid": "girl_come_eat:cheesy-meatballs",
+   "batchYield": {
+    "amount": 18,
+    "unit": "piece"
+   },
+   "yieldNote": "about 18 meatballs",
+   "estimated": true,
+   "reason": "Book gives per-ball 153 cal and 'freeze in portions of 6'; 1 lb beef + cheese/egg -> ~18 golf-ball size"
+  },
+  {
+   "uid": "girl_come_eat:cheesy-taco-shells",
+   "batchYield": {
+    "amount": 2,
+    "unit": "shell"
+   },
+   "yieldNote": "2 shells",
+   "estimated": false,
+   "reason": "Book: 2-3 oz cheese makes 2 shells"
+  },
+  {
+   "uid": "girl_come_eat:cheese-chips",
+   "batchYield": {
+    "amount": 1,
+    "unit": "serving"
+   },
+   "yieldNote": "1 serving = 2 oz cheese",
+   "estimated": true,
+   "reason": "Book never quantifies cheese; 2 oz is one snack serving and matches the Loaded Cheese Chip Nachos book macros (~690 cal total)"
+  },
+  {
+   "uid": "girl_come_eat:chicken-club-chaffles",
+   "batchYield": {
+    "amount": 4,
+    "unit": "chaffle"
+   },
+   "yieldNote": "4 chaffles",
+   "estimated": false,
+   "reason": "Book: 4 chaffles"
+  },
+  {
+   "uid": "girl_come_eat:chicken-fries",
+   "batchYield": {
+    "amount": 6,
+    "unit": "piece"
+   },
+   "yieldNote": "6 fries (or 12 thin)",
+   "estimated": false,
+   "reason": "Book: 6 pieces"
+  },
+  {
+   "uid": "girl_come_eat:crispy-steak-fingers",
+   "batchYield": {
+    "amount": 8,
+    "unit": "piece"
+   },
+   "yieldNote": "about 8 fingers (2 servings of 4)",
+   "estimated": true,
+   "reason": "Book: 2 servings from 1/2 lb steak cut 1/2-1 in strips -> ~8 fingers"
+  },
+  {
+   "uid": "girl_come_eat:crustless-quiche",
+   "batchYield": {
+    "amount": 8,
+    "unit": "slice"
+   },
+   "yieldNote": "8 slices",
+   "estimated": true,
+   "reason": "12-egg quiche; 8 slices is a normal pie cut"
+  },
+  {
+   "uid": "girl_come_eat:easy-chicken-and-egg-salad",
+   "batchYield": {
+    "amount": 1,
+    "unit": "serving"
+   },
+   "yieldNote": "1 serving",
+   "estimated": false,
+   "reason": "Book: 1 serving"
+  },
+  {
+   "uid": "girl_come_eat:cinnamon-roll-ups",
+   "batchYield": {
+    "amount": 6,
+    "unit": "piece"
+   },
+   "yieldNote": "about 6 roll-ups",
+   "estimated": true,
+   "reason": "Book: 3 roll-ups per serving; ingredients make ~2 servings"
+  },
+  {
+   "uid": "girl_come_eat:egg-hug-ramen-soup",
+   "batchYield": {
+    "amount": 1,
+    "unit": "serving"
+   },
+   "yieldNote": "1 bowl",
+   "estimated": false,
+   "reason": "Book: 1 serving"
+  },
+  {
+   "uid": "girl_come_eat:golden-chicken-crisps",
+   "batchYield": {
+    "amount": 2,
+    "unit": "serving"
+   },
+   "yieldNote": "2 servings",
+   "estimated": false,
+   "reason": "Book: 2 servings (yield field held marketing text)"
+  },
+  {
+   "uid": "girl_come_eat:hard-boiled-eggs",
+   "batchYield": {
+    "amount": 6,
+    "unit": "piece"
+   },
+   "yieldNote": "6 eggs",
+   "estimated": true,
+   "reason": "Book method is per egg; define a 6-egg batch (ingredient set to 6 eggs)"
+  },
+  {
+   "uid": "girl_come_eat:meatball-sub",
+   "batchYield": {
+    "amount": 1,
+    "unit": "serving"
+   },
+   "yieldNote": "1 sub",
+   "estimated": false,
+   "reason": "Book: 1 sub"
+  },
+  {
+   "uid": "girl_come_eat:pizza-balls",
+   "batchYield": {
+    "amount": 4,
+    "unit": "piece"
+   },
+   "yieldNote": "4 pizza balls",
+   "estimated": false,
+   "reason": "Book: 4 balls"
+  },
+  {
+   "uid": "girl_come_eat:holiday-turkey",
+   "batchYield": {
+    "amount": 108,
+    "unit": "oz"
+   },
+   "yieldNote": "~108 oz cooked meat from a ~13.5 lb bird",
+   "estimated": true,
+   "reason": "Book: 'depends on turkey size'. Walmart Butterball 10-16 lb avg 13.5 lb; cooked edible meat ~50% of whole weight -> ~6.75 lb = 108 oz"
+  },
+  {
+   "uid": "girl_come_eat:queen-s-gravy-roast-melt",
+   "batchYield": {
+    "amount": 1,
+    "unit": "serving"
+   },
+   "yieldNote": "1 sandwich",
+   "estimated": false,
+   "reason": "Book: 1 sandwich"
+  },
+  {
+   "uid": "girl_come_eat:queen-s-white-sauce",
+   "batchYield": {
+    "amount": 2.5,
+    "unit": "cup"
+   },
+   "yieldNote": "about 2 1/2 cups",
+   "estimated": true,
+   "reason": "Sum of listed liquids/cheeses ~2.5 cups"
+  },
+  {
+   "uid": "girl_come_eat:savory-roast",
+   "batchYield": {
+    "amount": 34,
+    "unit": "oz"
+   },
+   "yieldNote": "~34 oz cooked (5 servings of ~6.8 oz)",
+   "estimated": true,
+   "reason": "Book: 3-3.5 lb chuck roast, 5 servings at 720 cal. 3.25 lb raw x ~65% cooked yield = ~34 oz; plates use 7-8 oz"
+  },
+  {
+   "uid": "girl_come_eat:pumpkin-fluff-pie",
+   "batchYield": {
+    "amount": 2,
+    "unit": "piece"
+   },
+   "yieldNote": "2 mini pies",
+   "estimated": false,
+   "reason": "Book: 2 mini pies"
+  },
+  {
+   "uid": "girl_come_eat:steakhouse-tacos",
+   "batchYield": {
+    "amount": 2,
+    "unit": "piece"
+   },
+   "yieldNote": "2 tacos",
+   "estimated": false,
+   "reason": "Book: 2 tacos"
+  },
+  {
+   "uid": "girl_come_eat:taco-egg-muffins",
+   "batchYield": {
+    "amount": 12,
+    "unit": "piece"
+   },
+   "yieldNote": "12 muffins",
+   "estimated": false,
+   "reason": "Book: 12"
+  },
+  {
+   "uid": "girl_come_eat:blue-cheese-dressing",
+   "batchYield": {
+    "amount": 16,
+    "unit": "tbsp"
+   },
+   "yieldNote": "about 1 cup (16 tbsp)",
+   "estimated": false,
+   "reason": "Book: about 1 cup (after removing 3 leaked Butter Burger Bowl lines)"
+  },
+  {
+   "uid": "girl_come_eat:butter-me-up-syrup",
+   "batchYield": {
+    "amount": 8,
+    "unit": "tbsp"
+   },
+   "yieldNote": "4 servings of 2 tbsp",
+   "estimated": true,
+   "reason": "Book: 4 servings; 8 tbsp butter base -> ~8-9 tbsp; 2 tbsp/serving"
+  },
+  {
+   "uid": "girl_come_eat:chocolate-fat-bombs",
+   "batchYield": {
+    "amount": 16,
+    "unit": "tbsp"
+   },
+   "yieldNote": "about 1 cup (16 tbsp)",
+   "estimated": false,
+   "reason": "2 sticks butter = 1 cup (after removing leaked lines)"
+  },
+  {
+   "uid": "girl_come_eat:dreamy-ranch-dressing",
+   "batchYield": {
+    "amount": 8,
+    "unit": "tbsp"
+   },
+   "yieldNote": "about 1/2 cup as written (book says 1 cup)",
+   "estimated": true,
+   "reason": "Book claims 1 cup/16 TBS at 30 cal each (=480 cal) but only 1/2 cup sour cream (~230 cal) is listed - an ingredient (likely 1/2 cup mayo/Butter Mayo) is missing from the book. Yield set to what the listed ingredients make so per-tbsp math is right"
+  },
+  {
+   "uid": "girl_come_eat:creamy-boursin-spread",
+   "batchYield": {
+    "amount": 3,
+    "unit": "tbsp"
+   },
+   "yieldNote": "about 3 tbsp",
+   "estimated": true,
+   "reason": "Volume of listed ingredients"
+  },
+  {
+   "uid": "girl_come_eat:carnivore-granola",
+   "batchYield": {
+    "amount": 8,
+    "unit": "tbsp"
+   },
+   "yieldNote": "about 1/2 cup",
+   "estimated": true,
+   "reason": "1/2 cup milk powder + 4 tbsp butter bakes down to ~1/2 cup clusters"
+  },
+  {
+   "uid": "girl_come_eat:pizza-butter",
+   "batchYield": {
+    "amount": 4,
+    "unit": "tbsp"
+   },
+   "yieldNote": "about 4 tbsp",
+   "estimated": true,
+   "reason": "1/4 cup butter base + seasonings"
+  },
+  {
+   "uid": "girl_come_eat:smoked-paprika-ghee-bombs",
+   "batchYield": {
+    "amount": 8,
+    "unit": "bomb"
+   },
+   "yieldNote": "8 bombs (1 tbsp each)",
+   "estimated": true,
+   "reason": "Book gives no amounts; defined as 1/2 cup ghee + 1 tsp smoked paprika -> 8 one-tbsp bombs"
+  },
+  {
+   "uid": "girl_come_eat:savory-butter-bombs",
+   "batchYield": {
+    "amount": 12,
+    "unit": "bomb"
+   },
+   "yieldNote": "12-18 bombs (using 12)",
+   "estimated": true,
+   "reason": "Book: 12-18 from 1 stick; using 12"
+  },
+  {
+   "uid": "girl_come_eat:brown-butter-bacon-bombs",
+   "batchYield": {
+    "amount": 12,
+    "unit": "bomb"
+   },
+   "yieldNote": "12-18 bombs (using 12)",
+   "estimated": true,
+   "reason": "Book: 12-18 from 1 stick; using 12"
+  },
+  {
+   "uid": "girl_come_eat:chicken-panko",
+   "batchYield": {
+    "amount": 2,
+    "unit": "cup"
+   },
+   "yieldNote": "about 2 cups crumbs",
+   "estimated": true,
+   "reason": "One batch of Golden Chicken Crisps crushed ~2 cups"
+  },
+  {
+   "uid": "girl_come_eat:pork-panko-parmesan-crumbles",
+   "batchYield": {
+    "amount": 0.67,
+    "unit": "cup"
+   },
+   "yieldNote": "about 2/3 cup",
+   "estimated": true,
+   "reason": "Pork rinds + Parmesan volume after crushing"
+  },
+  {
+   "uid": "girl_come_eat:magic-taco-dust",
+   "batchYield": {
+    "amount": 2,
+    "unit": "cup"
+   },
+   "yieldNote": "about 2 cups",
+   "estimated": false,
+   "reason": "Book: makes ~2 cups (ingredients sum to 2 cups)"
+  },
+  {
+   "uid": "girl_come_eat:burger-pinwheels",
+   "batchYield": {
+    "amount": 5,
+    "unit": "piece"
+   },
+   "yieldNote": "4-6 pinwheels",
+   "estimated": true,
+   "reason": "4 oz beef rolled and sliced -> 4-6; using 5"
+  }
+ ],
+ "cleanYieldStrings": [
+  {
+   "uid": "girl_come_eat:crispy-steak-fingers",
+   "yield": "2 servings",
+   "servings": "2 servings"
+  },
+  {
+   "uid": "girl_come_eat:golden-chicken-crisps",
+   "yield": "2 servings",
+   "servings": "2 servings"
+  },
+  {
+   "uid": "girl_come_eat:toasty-parmesan-clouds",
+   "yield": "12 clouds",
+   "servings": "12 clouds"
+  },
+  {
+   "uid": "girl_come_eat:butter-me-up-syrup",
+   "yield": "4 servings (about 8 tbsp)",
+   "servings": "4 servings (about 8 tbsp)"
+  },
+  {
+   "uid": "girl_come_eat:pizza-chaffles",
+   "yield": "4 chaffles",
+   "servings": "4 chaffles"
+  },
+  {
+   "uid": "girl_come_eat:chicken-pasta",
+   "yield": "4 servings",
+   "servings": "4 servings"
+  },
+  {
+   "uid": "girl_come_eat:bacon-and-smoked-gouda-egg-bites",
+   "yield": "12 egg bites",
+   "servings": "12 egg bites"
+  },
+  {
+   "uid": "girl_come_eat:turkey-gravy",
+   "yield": "about 1 1/2 cups",
+   "servings": "about 1 1/2 cups"
+  }
+ ]
+}

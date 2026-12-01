@@ -1,0 +1,1871 @@
+{
+ "_about": "Book-printed numbers parsed for all 121 girl_come_eat entries, for the 'book vs computed' badge. basis says what the numbers are per (plate / serving / tbsp / piece...). Null = book prints nothing usable.",
+ "entries": [
+  {
+   "uid": "girl_come_eat:holly-s-apple-pie-fat-bombs",
+   "title": "Holly's Apple Pie Fat Bombs",
+   "calories": 1530.0,
+   "proteinG": 0.0,
+   "fatG": 173.0,
+   "carbsG": 0.0,
+   "cost": null,
+   "basis": "per fat bomb depends on the number and size of your molds",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:naomi-s-canned-chicken-chaffles",
+   "title": "Naomi's Canned Chicken Chaffles",
+   "calories": 155.0,
+   "proteinG": 23.0,
+   "fatG": 6.0,
+   "carbsG": 1.0,
+   "cost": null,
+   "basis": "Approximate per chaffle (¼ recipe",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "chaffle"
+   }
+  },
+  {
+   "uid": "girl_come_eat:bacon-cheeseburger-soup",
+   "title": "Bacon Cheeseburger Soup",
+   "calories": 390.0,
+   "proteinG": 27.0,
+   "fatG": 28.0,
+   "carbsG": 5.0,
+   "cost": 4.15,
+   "basis": "Per Serving",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "serving",
+    "note": "divide batch by the book's serving count (recipe.servings / yieldNote)"
+   }
+  },
+  {
+   "uid": "girl_come_eat:beef-raviolis",
+   "title": "Beef Raviolis",
+   "calories": 165.0,
+   "proteinG": 14.0,
+   "fatG": 11.0,
+   "carbsG": 1.0,
+   "cost": 2.45,
+   "basis": "Per Serving",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "serving",
+    "note": "divide batch by the book's serving count (recipe.servings / yieldNote)"
+   }
+  },
+  {
+   "uid": "girl_come_eat:carnivore-french-toast",
+   "title": "Carnivore French Toast",
+   "calories": 425.0,
+   "proteinG": 16.0,
+   "fatG": 32.0,
+   "carbsG": 20.0,
+   "cost": null,
+   "basis": "Approximate per serving (2 slices",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 2,
+    "unit": "slice"
+   }
+  },
+  {
+   "uid": "girl_come_eat:carnivore-buns",
+   "title": "Carnivore Buns",
+   "calories": 290.0,
+   "proteinG": 18.0,
+   "fatG": 15.0,
+   "carbsG": 18.0,
+   "cost": 6.2,
+   "basis": "Per Bun",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "bun"
+   }
+  },
+  {
+   "uid": "girl_come_eat:carnivore-loaf",
+   "title": "Carnivore Loaf",
+   "calories": null,
+   "proteinG": null,
+   "fatG": null,
+   "carbsG": null,
+   "cost": 11.02,
+   "basis": "per 2-slice serving",
+   "source": "book page nutrition block",
+   "hasMacros": false,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:chicken-pasta",
+   "title": "Chicken Pasta",
+   "calories": 225.0,
+   "proteinG": 23.0,
+   "fatG": 14.0,
+   "carbsG": 0.0,
+   "cost": null,
+   "basis": "Approximate per serving (¼ of recipe, using 93% lean ground chicken",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "serving",
+    "note": "divide batch by the book's serving count (recipe.servings / yieldNote)"
+   }
+  },
+  {
+   "uid": "girl_come_eat:cheesy-cheese-fingers",
+   "title": "Cheesy Cheese Fingers",
+   "calories": 120.0,
+   "proteinG": 9.0,
+   "fatG": 8.5,
+   "carbsG": 1.5,
+   "cost": 2.15,
+   "basis": "Per Serving",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "serving",
+    "note": "divide batch by the book's serving count (recipe.servings / yieldNote)"
+   }
+  },
+  {
+   "uid": "girl_come_eat:cheesy-chicken-balls",
+   "title": "Cheesy Chicken Balls",
+   "calories": 1380.0,
+   "proteinG": 123.0,
+   "fatG": 95.0,
+   "carbsG": 9.0,
+   "cost": 4.5,
+   "basis": "Per Ball (Makes 12",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:cheesy-meatballs",
+   "title": "Cheesy Meatballs",
+   "calories": 153.0,
+   "proteinG": 9.5,
+   "fatG": 12.4,
+   "carbsG": 0.7,
+   "cost": 9.4,
+   "basis": "Per Ball",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:cheesy-taco-shells",
+   "title": "Cheesy Taco Shells",
+   "calories": 220.0,
+   "proteinG": 14.0,
+   "fatG": 18.0,
+   "carbsG": 1.0,
+   "cost": null,
+   "basis": null,
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:cheesecake-bites",
+   "title": "Cheesecake Bites",
+   "calories": 70.0,
+   "proteinG": 4.0,
+   "fatG": 5.0,
+   "carbsG": 1.5,
+   "cost": 2.6,
+   "basis": "Per Serving",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "serving",
+    "note": "divide batch by the book's serving count (recipe.servings / yieldNote)"
+   }
+  },
+  {
+   "uid": "girl_come_eat:cheese-chips",
+   "title": "Cheese Chips",
+   "calories": null,
+   "proteinG": null,
+   "fatG": null,
+   "carbsG": null,
+   "cost": null,
+   "basis": null,
+   "source": "none printed",
+   "hasMacros": false,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:chicken-bacon-alfredo-soup",
+   "title": "Chicken Bacon Alfredo Soup",
+   "calories": 545.0,
+   "proteinG": 42.0,
+   "fatG": 36.0,
+   "carbsG": 7.0,
+   "cost": 4.1,
+   "basis": "Per Serving",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "serving",
+    "note": "divide batch by the book's serving count (recipe.servings / yieldNote)"
+   }
+  },
+  {
+   "uid": "girl_come_eat:chicken-club-chaffles",
+   "title": "Chicken Club Chaffles",
+   "calories": 875.0,
+   "proteinG": 85.0,
+   "fatG": 57.0,
+   "carbsG": 5.0,
+   "cost": 4.5,
+   "basis": "Per Chaffle (based on 4 chaffles",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "chaffle"
+   }
+  },
+  {
+   "uid": "girl_come_eat:chicken-fries",
+   "title": "Chicken Fries",
+   "calories": 765.0,
+   "proteinG": 77.0,
+   "fatG": 47.0,
+   "carbsG": 3.0,
+   "cost": 3.15,
+   "basis": "per chicken finger when the batch makes six",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "batch"
+   }
+  },
+  {
+   "uid": "girl_come_eat:crispy-steak-fingers",
+   "title": "Crispy Steak Fingers",
+   "calories": null,
+   "proteinG": null,
+   "fatG": null,
+   "carbsG": null,
+   "cost": 5.2,
+   "basis": "Approximate per batch using 6 oz steak, ½ lb chicken breast, and one egg",
+   "source": "book page nutrition block",
+   "hasMacros": false,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:cheddar-cheese-sauce",
+   "title": "Cheddar Cheese Sauce",
+   "calories": 305.0,
+   "proteinG": 7.0,
+   "fatG": 29.0,
+   "carbsG": 2.0,
+   "cost": null,
+   "basis": "Approximate per serving (¼ of recipe",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "serving",
+    "note": "divide batch by the book's serving count (recipe.servings / yieldNote)"
+   }
+  },
+  {
+   "uid": "girl_come_eat:crustless-quiche",
+   "title": "Crustless Quiche",
+   "calories": 620.0,
+   "proteinG": 38.0,
+   "fatG": 49.0,
+   "carbsG": 3.0,
+   "cost": 10.0,
+   "basis": "Per Serving: ~$1",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "serving",
+    "note": "divide batch by the book's serving count (recipe.servings / yieldNote)"
+   }
+  },
+  {
+   "uid": "girl_come_eat:deviled-eggs",
+   "title": "Deviled Eggs",
+   "calories": null,
+   "proteinG": null,
+   "fatG": null,
+   "carbsG": null,
+   "cost": null,
+   "basis": null,
+   "source": "none printed",
+   "hasMacros": false,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:jammy-eggs",
+   "title": "Jammy Eggs",
+   "calories": 144.0,
+   "proteinG": 13.0,
+   "fatG": 10.0,
+   "carbsG": 1.0,
+   "cost": null,
+   "basis": "Approximate per serving (2 large eggs",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "serving",
+    "note": "divide batch by the book's serving count (recipe.servings / yieldNote)"
+   }
+  },
+  {
+   "uid": "girl_come_eat:easy-chicken-and-egg-salad",
+   "title": "Easy Chicken and Egg Salad",
+   "calories": 290.0,
+   "proteinG": 32.0,
+   "fatG": 17.0,
+   "carbsG": 1.0,
+   "cost": null,
+   "basis": "per serving while adding even more flavor",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "serving",
+    "note": "divide batch by the book's serving count (recipe.servings / yieldNote)"
+   }
+  },
+  {
+   "uid": "girl_come_eat:cinnamon-roll-ups",
+   "title": "Cinnamon Roll-Ups",
+   "calories": 490.0,
+   "proteinG": 26.0,
+   "fatG": 38.0,
+   "carbsG": 12.0,
+   "cost": null,
+   "basis": "Approximate per serving (3 roll-ups, including drizzle",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "serving",
+    "note": "divide batch by the book's serving count (recipe.servings / yieldNote)"
+   }
+  },
+  {
+   "uid": "girl_come_eat:egg-hug-ramen-soup",
+   "title": "Egg Hug Ramen Soup",
+   "calories": 760.0,
+   "proteinG": 43.0,
+   "fatG": 60.0,
+   "carbsG": 3.0,
+   "cost": 3.6,
+   "basis": "Approximate per serving",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "serving",
+    "note": "divide batch by the book's serving count (recipe.servings / yieldNote)"
+   }
+  },
+  {
+   "uid": "girl_come_eat:classic-alfredo-sauce",
+   "title": "Classic Alfredo Sauce",
+   "calories": 275.0,
+   "proteinG": 10.0,
+   "fatG": 25.0,
+   "carbsG": 2.0,
+   "cost": null,
+   "basis": "Approximate per serving (¼ of recipe",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "serving",
+    "note": "divide batch by the book's serving count (recipe.servings / yieldNote)"
+   }
+  },
+  {
+   "uid": "girl_come_eat:egg-white-crispy-chips",
+   "title": "Egg White Crispy Chips",
+   "calories": 120.0,
+   "proteinG": 9.0,
+   "fatG": 8.5,
+   "carbsG": 1.5,
+   "cost": 0.8,
+   "basis": "Per Serving",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "serving",
+    "note": "divide batch by the book's serving count (recipe.servings / yieldNote)"
+   }
+  },
+  {
+   "uid": "girl_come_eat:bacon-and-smoked-gouda-egg-bites",
+   "title": "Bacon & Smoked Gouda Egg Bites",
+   "calories": 625.0,
+   "proteinG": 41.0,
+   "fatG": 49.0,
+   "carbsG": 3.0,
+   "cost": null,
+   "basis": "Approximate per serving (¼ recipe",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "serving",
+    "note": "divide batch by the book's serving count (recipe.servings / yieldNote)"
+   }
+  },
+  {
+   "uid": "girl_come_eat:carnivore-croutons",
+   "title": "Carnivore Croutons",
+   "calories": 315.0,
+   "proteinG": 8.0,
+   "fatG": 27.5,
+   "carbsG": 22.0,
+   "cost": null,
+   "basis": "Approximate per serving (¼ of batch",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "batch"
+   }
+  },
+  {
+   "uid": "girl_come_eat:golden-chicken-crisps",
+   "title": "Golden Chicken Crisps",
+   "calories": null,
+   "proteinG": null,
+   "fatG": null,
+   "carbsG": null,
+   "cost": null,
+   "basis": "Approximate per serving",
+   "source": "book page nutrition block",
+   "hasMacros": false,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:golden-grid-waffles",
+   "title": "Golden Grid Waffles",
+   "calories": null,
+   "proteinG": null,
+   "fatG": null,
+   "carbsG": null,
+   "cost": 1.0,
+   "basis": "Approximate per batch",
+   "source": "book page nutrition block",
+   "hasMacros": false,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:hard-boiled-eggs",
+   "title": "Hard-Boiled Eggs",
+   "calories": 70.0,
+   "proteinG": 6.0,
+   "fatG": 5.0,
+   "carbsG": 1.0,
+   "cost": 2.0,
+   "basis": "Per Egg",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:mac-and-cheese",
+   "title": "Mac & Cheese",
+   "calories": 580.0,
+   "proteinG": 33.0,
+   "fatG": 47.0,
+   "carbsG": 3.0,
+   "cost": null,
+   "basis": "Approximate per serving (¼ of casserole",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "serving",
+    "note": "divide batch by the book's serving count (recipe.servings / yieldNote)"
+   }
+  },
+  {
+   "uid": "girl_come_eat:meatball-sub",
+   "title": "Meatball Sub",
+   "calories": 953.0,
+   "proteinG": 52.5,
+   "fatG": 76.5,
+   "carbsG": 16.8,
+   "cost": 5.05,
+   "basis": "Per Serving: ~$5",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "serving",
+    "note": "divide batch by the book's serving count (recipe.servings / yieldNote)"
+   }
+  },
+  {
+   "uid": "girl_come_eat:pizza-balls",
+   "title": "Pizza Balls",
+   "calories": 780.0,
+   "proteinG": 52.0,
+   "fatG": 58.0,
+   "carbsG": 5.0,
+   "cost": 4.25,
+   "basis": "per batch 🥣 Yield: 4 Pizza Balls 💡 Money Saver: This is a perfect recipe for using up leftover lunch meat, pepperoni, or bits of cooked sausage hiding in the refrigerator",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "batch"
+   }
+  },
+  {
+   "uid": "girl_come_eat:pizza-chaffles",
+   "title": "Pizza Chaffles",
+   "calories": 930.0,
+   "proteinG": 65.0,
+   "fatG": 66.0,
+   "carbsG": 7.0,
+   "cost": 5.0,
+   "basis": "Per Batch",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "batch"
+   }
+  },
+  {
+   "uid": "girl_come_eat:queen-s-gravy",
+   "title": "Queen's Gravy",
+   "calories": 125.0,
+   "proteinG": 5.0,
+   "fatG": 10.0,
+   "carbsG": 2.0,
+   "cost": 1.72,
+   "basis": "Per ¼ cup",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 0.25,
+    "unit": "cup"
+   }
+  },
+  {
+   "uid": "girl_come_eat:holiday-turkey",
+   "title": "Holiday Turkey",
+   "calories": 170.0,
+   "proteinG": 32.0,
+   "fatG": 4.0,
+   "carbsG": 0.0,
+   "cost": null,
+   "basis": "Approximate per 4 oz cooked turkey, without skin",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:turkey-gravy",
+   "title": "Turkey Gravy",
+   "calories": 125.0,
+   "proteinG": 5.0,
+   "fatG": 10.0,
+   "carbsG": 2.0,
+   "cost": 1.77,
+   "basis": "per ¼ cup (6 servings",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 0.25,
+    "unit": "cup"
+   }
+  },
+  {
+   "uid": "girl_come_eat:queen-s-gravy-roast-melt",
+   "title": "Queen's Gravy Roast Melt",
+   "calories": null,
+   "proteinG": null,
+   "fatG": null,
+   "carbsG": null,
+   "cost": null,
+   "basis": "Approximate per sandwich",
+   "source": "book page nutrition block",
+   "hasMacros": false,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:queen-s-ice-cream",
+   "title": "Queen's Ice Cream",
+   "calories": 125.0,
+   "proteinG": 5.0,
+   "fatG": 10.0,
+   "carbsG": 2.0,
+   "cost": 1.45,
+   "basis": "Per ¼ cup",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 0.25,
+    "unit": "cup"
+   }
+  },
+  {
+   "uid": "girl_come_eat:no-bake-mini-cheesecakes",
+   "title": "No-Bake Mini Cheesecakes",
+   "calories": 530.0,
+   "proteinG": 6.0,
+   "fatG": 54.0,
+   "carbsG": 5.0,
+   "cost": null,
+   "basis": "Approximate per mini cheesecake (2 servings, without crust",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "serving",
+    "note": "divide batch by the book's serving count (recipe.servings / yieldNote)"
+   }
+  },
+  {
+   "uid": "girl_come_eat:queen-s-white-sauce",
+   "title": "Queen's White Sauce",
+   "calories": 160.0,
+   "proteinG": 8.0,
+   "fatG": 13.0,
+   "carbsG": 3.0,
+   "cost": 0.85,
+   "basis": "Per Serving",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "serving",
+    "note": "divide batch by the book's serving count (recipe.servings / yieldNote)"
+   }
+  },
+  {
+   "uid": "girl_come_eat:savory-roast",
+   "title": "Savory Roast",
+   "calories": 720.0,
+   "proteinG": 56.0,
+   "fatG": 52.0,
+   "carbsG": 1.0,
+   "cost": 17.85,
+   "basis": "per serving (5 servings",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "serving",
+    "note": "divide batch by the book's serving count (recipe.servings / yieldNote)"
+   }
+  },
+  {
+   "uid": "girl_come_eat:pumpkin-fluff-pie",
+   "title": "Pumpkin Fluff Pie",
+   "calories": 210.0,
+   "proteinG": 2.0,
+   "fatG": 22.0,
+   "carbsG": 4.0,
+   "cost": null,
+   "basis": "Approximate per mini pie, without granola or whipped cream topping",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:steakhouse-tacos",
+   "title": "Steakhouse Tacos",
+   "calories": 680.0,
+   "proteinG": 51.0,
+   "fatG": 54.0,
+   "carbsG": 2.0,
+   "cost": null,
+   "basis": "Per Taco: ~$2",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:taco-egg-muffins",
+   "title": "Taco Egg Muffins",
+   "calories": 230.0,
+   "proteinG": 16.0,
+   "fatG": 17.0,
+   "carbsG": 1.0,
+   "cost": 7.85,
+   "basis": "Per Muffin (Makes 12",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:toasty-parmesan-clouds",
+   "title": "Toasty Parmesan Clouds",
+   "calories": null,
+   "proteinG": null,
+   "fatG": null,
+   "carbsG": null,
+   "cost": 10.55,
+   "basis": "Approximate per batch",
+   "source": "book page nutrition block",
+   "hasMacros": false,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:carnivore-holiday-stuffing",
+   "title": "Carnivore Holiday Stuffing",
+   "calories": null,
+   "proteinG": null,
+   "fatG": null,
+   "carbsG": null,
+   "cost": null,
+   "basis": "Per Serving (4): ~$0",
+   "source": "book page nutrition block",
+   "hasMacros": false,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:bacon-garlic-green-beans",
+   "title": "Bacon Garlic Green Beans",
+   "calories": 250.0,
+   "proteinG": 9.0,
+   "fatG": 17.0,
+   "carbsG": 18.0,
+   "cost": null,
+   "basis": "Approximate per serving (½ recipe, using fresh green beans",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "serving",
+    "note": "divide batch by the book's serving count (recipe.servings / yieldNote)"
+   }
+  },
+  {
+   "uid": "girl_come_eat:blue-cheese-dressing",
+   "title": "Blue Cheese Dressing",
+   "calories": 45.0,
+   "proteinG": 1.0,
+   "fatG": 4.0,
+   "carbsG": 1.0,
+   "cost": 3.2,
+   "basis": "Per TBS",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "tbsp"
+   }
+  },
+  {
+   "uid": "girl_come_eat:butter-mayo",
+   "title": "Butter Mayo",
+   "calories": 1840.0,
+   "proteinG": 18.0,
+   "fatG": 199.0,
+   "carbsG": 2.0,
+   "cost": 2.7,
+   "basis": "Per Tablespoon",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "tbsp"
+   }
+  },
+  {
+   "uid": "girl_come_eat:butter-me-up-syrup",
+   "title": "Butter Me Up Syrup",
+   "calories": 200.0,
+   "proteinG": 0.0,
+   "fatG": 22.0,
+   "carbsG": 0.0,
+   "cost": 1.35,
+   "basis": "per serving",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "serving",
+    "note": "divide batch by the book's serving count (recipe.servings / yieldNote)"
+   }
+  },
+  {
+   "uid": "girl_come_eat:chocolate-fat-bombs",
+   "title": "Chocolate Fat Bombs",
+   "calories": 105.0,
+   "proteinG": 0.0,
+   "fatG": 11.0,
+   "carbsG": 1.0,
+   "cost": 2.88,
+   "basis": "per TBS 🥣 Yield: 1 Cup About 16 TBS 💡 Money Saver: Make a full batch and keep it in the refrigerator so you always have a quick sweet treat ready without buying expensive packaged snacks",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "tbsp"
+   }
+  },
+  {
+   "uid": "girl_come_eat:dreamy-ranch-dressing",
+   "title": "Dreamy Ranch Dressing",
+   "calories": 30.0,
+   "proteinG": 1.0,
+   "fatG": 3.0,
+   "carbsG": 1.0,
+   "cost": 0.12,
+   "basis": "per TBS 🥣 Yield: About 1 cup (16 TBS) 💵 Estimated Batch Cost: ~$1",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "tbsp"
+   }
+  },
+  {
+   "uid": "girl_come_eat:creamy-boursin-spread",
+   "title": "Creamy Boursin Spread",
+   "calories": null,
+   "proteinG": null,
+   "fatG": null,
+   "carbsG": null,
+   "cost": null,
+   "basis": null,
+   "source": "none printed",
+   "hasMacros": false,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:carnivore-granola",
+   "title": "Carnivore Granola",
+   "calories": null,
+   "proteinG": null,
+   "fatG": null,
+   "carbsG": null,
+   "cost": null,
+   "basis": null,
+   "source": "none printed",
+   "hasMacros": false,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:garlic-butter-base",
+   "title": "Garlic Butter Base",
+   "calories": 690.0,
+   "proteinG": 43.0,
+   "fatG": 52.0,
+   "carbsG": 4.0,
+   "cost": 1.25,
+   "basis": null,
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:ghee",
+   "title": "Ghee",
+   "calories": 120.0,
+   "proteinG": 0.0,
+   "fatG": 14.0,
+   "carbsG": 0.0,
+   "cost": 0.25,
+   "basis": "Per Tablespoon",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "tbsp"
+   }
+  },
+  {
+   "uid": "girl_come_eat:egg-white-wrap",
+   "title": "Egg White Wrap",
+   "calories": 125.0,
+   "proteinG": 26.0,
+   "fatG": 0.0,
+   "carbsG": 2.0,
+   "cost": null,
+   "basis": "Approximate per wrap (1 cup egg whites",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:hollandaise",
+   "title": "Hollandaise",
+   "calories": 145.0,
+   "proteinG": 1.0,
+   "fatG": 16.0,
+   "carbsG": 1.0,
+   "cost": 1.07,
+   "basis": "Per Batch",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "batch"
+   }
+  },
+  {
+   "uid": "girl_come_eat:pizza-butter",
+   "title": "Pizza Butter",
+   "calories": 65.0,
+   "proteinG": 0.0,
+   "fatG": 7.0,
+   "carbsG": 1.0,
+   "cost": 0.18,
+   "basis": "per TBS 🥣 Yield: About 4 TBS 💵 Estimated Batch Cost: ~$0",
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "tbsp"
+   }
+  },
+  {
+   "uid": "girl_come_eat:smoked-paprika-ghee-bombs",
+   "title": "Smoked Paprika Ghee Bombs",
+   "calories": null,
+   "proteinG": null,
+   "fatG": null,
+   "carbsG": null,
+   "cost": null,
+   "basis": null,
+   "source": "none printed",
+   "hasMacros": false,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:savory-butter-bombs",
+   "title": "Savory Butter Bombs",
+   "calories": null,
+   "proteinG": null,
+   "fatG": null,
+   "carbsG": null,
+   "cost": null,
+   "basis": null,
+   "source": "none printed",
+   "hasMacros": false,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:brown-butter-bacon-bombs",
+   "title": "Brown Butter Bacon Bombs",
+   "calories": null,
+   "proteinG": null,
+   "fatG": null,
+   "carbsG": null,
+   "cost": null,
+   "basis": null,
+   "source": "none printed",
+   "hasMacros": false,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:chicken-panko",
+   "title": "Chicken Panko",
+   "calories": 900.0,
+   "proteinG": 140.0,
+   "fatG": 36.0,
+   "carbsG": null,
+   "cost": 5.62,
+   "basis": null,
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:pork-panko-parmesan-crumbles",
+   "title": "Pork Panko Parmesan Crumbles",
+   "calories": null,
+   "proteinG": null,
+   "fatG": null,
+   "carbsG": null,
+   "cost": null,
+   "basis": null,
+   "source": "none printed",
+   "hasMacros": false,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:magic-taco-dust",
+   "title": "Magic Taco Dust",
+   "calories": null,
+   "proteinG": null,
+   "fatG": null,
+   "carbsG": null,
+   "cost": 5.0,
+   "basis": null,
+   "source": "book page nutrition block",
+   "hasMacros": false,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:burger-pinwheels",
+   "title": "Burger Pinwheels",
+   "calories": 690.0,
+   "proteinG": 38.0,
+   "fatG": 57.0,
+   "carbsG": 0.0,
+   "cost": 2.95,
+   "basis": null,
+   "source": "book page nutrition block",
+   "hasMacros": true,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:cheesy-pizza-chips",
+   "title": "Cheesy Pizza Chips",
+   "calories": null,
+   "proteinG": null,
+   "fatG": null,
+   "carbsG": null,
+   "cost": 2.0,
+   "basis": "per plate",
+   "source": "book p.48 prints cost only",
+   "note": "No macros in book - app should show computed only",
+   "hasMacros": false,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:butter-broth",
+   "title": "Butter Broth",
+   "calories": null,
+   "proteinG": null,
+   "fatG": null,
+   "carbsG": null,
+   "cost": null,
+   "basis": null,
+   "source": "none printed",
+   "hasMacros": false,
+   "compareAs": null
+  },
+  {
+   "uid": "girl_come_eat:back-to-basics-breakfast",
+   "title": "Back to Basics Breakfast",
+   "calories": 950.0,
+   "proteinG": 45.0,
+   "fatG": 82.0,
+   "carbsG": 2.0,
+   "cost": 2.85,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:bacon-butter-burger",
+   "title": "Bacon Butter Burger",
+   "calories": 1150.0,
+   "proteinG": 60.0,
+   "fatG": 98.0,
+   "carbsG": 0.0,
+   "cost": 4.7,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:bacon-butter-sammies",
+   "title": "Bacon Butter Sammies",
+   "calories": 890.0,
+   "proteinG": 32.0,
+   "fatG": 82.0,
+   "carbsG": 1.0,
+   "cost": 2.25,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:beefy-egg-bowl",
+   "title": "Beefy Egg Bowl",
+   "calories": 1030.0,
+   "proteinG": 66.0,
+   "fatG": 80.0,
+   "carbsG": 2.0,
+   "cost": 3.15,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:butter-burger-bowl",
+   "title": "Butter Burger Bowl",
+   "calories": 760.0,
+   "proteinG": 43.0,
+   "fatG": 63.0,
+   "carbsG": 1.0,
+   "cost": 2.55,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:butter-roast-and-fried-eggs",
+   "title": "Butter Roast and Fried Eggs",
+   "calories": 1040.0,
+   "proteinG": 74.0,
+   "fatG": 76.0,
+   "carbsG": 2.0,
+   "cost": 6.15,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:butter-based-ribeye",
+   "title": "Butter-Based Ribeye",
+   "calories": 980.0,
+   "proteinG": 62.0,
+   "fatG": 81.0,
+   "carbsG": 0.0,
+   "cost": 6.4,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:buttery-cloud-eggs",
+   "title": "Buttery Cloud Eggs",
+   "calories": 720.0,
+   "proteinG": 27.0,
+   "fatG": 66.0,
+   "carbsG": 2.0,
+   "cost": 1.35,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:classic-cheeseburger",
+   "title": "Classic Cheeseburger",
+   "calories": 900.0,
+   "proteinG": 65.0,
+   "fatG": 68.0,
+   "carbsG": 5.0,
+   "cost": 3.85,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:classic-steak-and-eggs",
+   "title": "Classic Steak and Eggs",
+   "calories": 1150.0,
+   "proteinG": 76.0,
+   "fatG": 88.0,
+   "carbsG": 2.0,
+   "cost": 6.05,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:clean-out-the-fridge-bowl",
+   "title": "Clean Out the Fridge Bowl",
+   "calories": 960.0,
+   "proteinG": 58.0,
+   "fatG": 77.0,
+   "carbsG": 4.0,
+   "cost": 3.7,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:country-roast-breakfast",
+   "title": "Country Roast Breakfast",
+   "calories": 980.0,
+   "proteinG": 68.0,
+   "fatG": 70.0,
+   "carbsG": 3.0,
+   "cost": 6.2,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:dreamy-creamy-bacon",
+   "title": "Dreamy Creamy Bacon",
+   "calories": 670.0,
+   "proteinG": 34.0,
+   "fatG": 56.0,
+   "carbsG": 4.0,
+   "cost": 2.55,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:five-minute-fry-up",
+   "title": "Five Minute Fry-Up",
+   "calories": 1095.0,
+   "proteinG": 50.0,
+   "fatG": 96.0,
+   "carbsG": 7.0,
+   "cost": 2.95,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:girl-dinner-plate",
+   "title": "Girl Dinner Plate",
+   "calories": 980.0,
+   "proteinG": 48.0,
+   "fatG": 83.0,
+   "carbsG": 2.0,
+   "cost": 3.55,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:golden-cheese-omelet",
+   "title": "Golden Cheese Omelet",
+   "calories": 700.0,
+   "proteinG": 34.0,
+   "fatG": 58.0,
+   "carbsG": 3.0,
+   "cost": 2.65,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:golden-yolk-burger",
+   "title": "Golden Yolk Burger",
+   "calories": 760.0,
+   "proteinG": 46.0,
+   "fatG": 61.0,
+   "carbsG": 1.0,
+   "cost": 2.2,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:loaded-beef-omelet",
+   "title": "Loaded Beef Omelet",
+   "calories": 960.0,
+   "proteinG": 58.0,
+   "fatG": 77.0,
+   "carbsG": 4.0,
+   "cost": 3.7,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:loaded-chicken-club-chaffles",
+   "title": "Loaded Chicken Club Chaffles",
+   "calories": 1000.0,
+   "proteinG": 95.0,
+   "fatG": 65.0,
+   "carbsG": 8.0,
+   "cost": 3.55,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:loaded-cheese-chip-nachos",
+   "title": "Loaded Cheese Chip Nachos",
+   "calories": 690.0,
+   "proteinG": 43.0,
+   "fatG": 52.0,
+   "carbsG": 4.0,
+   "cost": 2.55,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:loaded-deviled-eggs",
+   "title": "Loaded Deviled Eggs",
+   "calories": 610.0,
+   "proteinG": 28.0,
+   "fatG": 52.0,
+   "carbsG": 2.0,
+   "cost": 1.77,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:loaded-steak-plate",
+   "title": "Loaded Steak Plate",
+   "calories": 1050.0,
+   "proteinG": 65.0,
+   "fatG": 82.0,
+   "carbsG": 2.0,
+   "cost": 6.45,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:meatballs-and-eggs-with-blue-cheese",
+   "title": "Meatballs and Eggs with Blue Cheese",
+   "calories": 950.0,
+   "proteinG": 63.0,
+   "fatG": 72.0,
+   "carbsG": 3.0,
+   "cost": 3.95,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:protein-bento-box",
+   "title": "Protein Bento Box",
+   "calories": 930.0,
+   "proteinG": 73.0,
+   "fatG": 63.0,
+   "carbsG": 8.0,
+   "cost": 4.15,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:protein-power-lunch",
+   "title": "Protein Power Lunch",
+   "calories": 700.0,
+   "proteinG": 61.0,
+   "fatG": 49.0,
+   "carbsG": 1.0,
+   "cost": 3.2,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:roast-and-relax",
+   "title": "Roast and Relax",
+   "calories": 980.0,
+   "proteinG": 63.0,
+   "fatG": 80.0,
+   "carbsG": 5.0,
+   "cost": 4.75,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:runny-yolk-breakfast-sandwich",
+   "title": "Runny Yolk Breakfast Sandwich",
+   "calories": 950.0,
+   "proteinG": 52.0,
+   "fatG": 70.0,
+   "carbsG": 3.0,
+   "cost": 3.0,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:the-coffeehouse-breakfast-plate",
+   "title": "The Coffeehouse Breakfast Plate",
+   "calories": 650.0,
+   "proteinG": 43.0,
+   "fatG": 50.0,
+   "carbsG": 4.0,
+   "cost": 3.76,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:the-crispy-chicken-comfort-plate",
+   "title": "The Crispy Chicken Comfort Plate",
+   "calories": 1200.0,
+   "proteinG": 115.0,
+   "fatG": 75.0,
+   "carbsG": 9.0,
+   "cost": 5.15,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:salmon-butter-bliss",
+   "title": "Salmon Butter Bliss",
+   "calories": 930.0,
+   "proteinG": 57.0,
+   "fatG": 76.0,
+   "carbsG": 0.0,
+   "cost": 6.05,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:the-cozy-chicken-noodle-bowl",
+   "title": "The Cozy Chicken Noodle Bowl",
+   "calories": 650.0,
+   "proteinG": 55.0,
+   "fatG": 35.0,
+   "carbsG": 12.0,
+   "cost": 3.75,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:savory-steak-bites",
+   "title": "Savory Steak Bites",
+   "calories": 710.0,
+   "proteinG": 56.0,
+   "fatG": 48.0,
+   "carbsG": 1.0,
+   "cost": 5.6,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:the-backyard-plate",
+   "title": "The Backyard Plate",
+   "calories": 463,
+   "proteinG": 22,
+   "fatG": 37,
+   "carbsG": 8,
+   "cost": 1.7,
+   "basis": "per plate",
+   "source": "book p.181 (author calc note leaked onto page; import mis-read ', cal')",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:the-cheesy-comfort-trio",
+   "title": "The Cheesy Comfort Trio",
+   "calories": 1450.0,
+   "proteinG": 100.0,
+   "fatG": 105.0,
+   "carbsG": 16.0,
+   "cost": 8.7,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:the-pizza-night-chaffle-plate",
+   "title": "The Pizza Night Chaffle Plate",
+   "calories": 995.0,
+   "proteinG": 65.0,
+   "fatG": 73.0,
+   "carbsG": 17.0,
+   "cost": 5.18,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:the-holiday-traditions-plate",
+   "title": "The Holiday Traditions Plate",
+   "calories": 1100.0,
+   "proteinG": 85.0,
+   "fatG": 65.0,
+   "carbsG": 25.0,
+   "cost": 7.35,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:the-holy-melt",
+   "title": "The Holy Melt",
+   "calories": 830.0,
+   "proteinG": 33.0,
+   "fatG": 67.0,
+   "carbsG": 27.0,
+   "cost": 3.85,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:the-meatball-crown",
+   "title": "The Meatball Crown",
+   "calories": 1030.0,
+   "proteinG": 70.0,
+   "fatG": 79.0,
+   "carbsG": 9.0,
+   "cost": 5.75,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:the-steakhouse-snack-plate",
+   "title": "The Steakhouse Snack Plate",
+   "calories": 553.0,
+   "proteinG": 66.0,
+   "fatG": 31.0,
+   "carbsG": 4.0,
+   "cost": 3.73,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:the-bacon-and-egg-breakfast-wrap",
+   "title": "The Bacon & Egg Breakfast Wrap",
+   "calories": 610.0,
+   "proteinG": 48.0,
+   "fatG": 43.0,
+   "carbsG": 3.0,
+   "cost": 2.4,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:the-loaded-cheeseburger-bowl",
+   "title": "The Loaded Cheeseburger Bowl",
+   "calories": 710.0,
+   "proteinG": 35.0,
+   "fatG": 60.0,
+   "carbsG": 16.0,
+   "cost": 3.88,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:steakhouse-mac-plate",
+   "title": "Steakhouse Mac Plate",
+   "calories": 1050.0,
+   "proteinG": 90.0,
+   "fatG": 70.0,
+   "carbsG": 6.0,
+   "cost": 7.0,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:the-savory-golden-grid-breakfast",
+   "title": "The Savory Golden Grid Breakfast",
+   "calories": 785.0,
+   "proteinG": 87.0,
+   "fatG": 48.0,
+   "carbsG": 3.0,
+   "cost": 2.3,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:the-steakhouse-classic",
+   "title": "The Steakhouse Classic",
+   "calories": 800.0,
+   "proteinG": 65.0,
+   "fatG": 55.0,
+   "carbsG": 7.0,
+   "cost": 7.0,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:the-chaffle-and-dip-plate",
+   "title": "The Chaffle & Dip Plate",
+   "calories": 565.0,
+   "proteinG": 72.0,
+   "fatG": 39.0,
+   "carbsG": 5.0,
+   "cost": 2.9,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:the-sunday-stack",
+   "title": "The Sunday Stack",
+   "calories": 723.0,
+   "proteinG": 45.0,
+   "fatG": 61.0,
+   "carbsG": 1.0,
+   "cost": 1.54,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:the-sunday-morning-classic",
+   "title": "The Sunday Morning Classic",
+   "calories": 850.0,
+   "proteinG": 45.0,
+   "fatG": 65.0,
+   "carbsG": 22.0,
+   "cost": 4.3,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:olive-garden-dupe",
+   "title": "Olive Garden Dupe",
+   "calories": 1050.0,
+   "proteinG": 85.0,
+   "fatG": 55.0,
+   "carbsG": 25.0,
+   "cost": 4.4,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:the-chicken-salad-caf-plate",
+   "title": "The Chicken Salad Café Plate",
+   "calories": 1150.0,
+   "proteinG": 85.0,
+   "fatG": 75.0,
+   "carbsG": 27.0,
+   "cost": 6.04,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  },
+  {
+   "uid": "girl_come_eat:ultimate-carnivore-plate",
+   "title": "Ultimate Carnivore Plate",
+   "calories": 1240.0,
+   "proteinG": 72.0,
+   "fatG": 102.0,
+   "carbsG": 2.0,
+   "cost": 4.6,
+   "basis": "per plate",
+   "source": "preset.book",
+   "hasMacros": true,
+   "compareAs": {
+    "amount": 1,
+    "unit": "plate"
+   }
+  }
+ ]
+}

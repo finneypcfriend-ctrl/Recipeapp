@@ -585,6 +585,10 @@ function cookGroups(plan: MealPlan, catalog: ReadonlyMap<string, Recipe>, mealId
         ? cookParts(basis, catalog, mealScale(meal), meal.meatTrim ?? 1, meal.carbItem, meal.carbScale, meal.tweaks, plan.beefChoice)
         : { title: meal.title, image: "", steps: [], ingredients: [], subs: [] };
       if (meal.sideName && meal.sideServings) part.ingredients.push(`*supplement* ${formatSide(meal.sideName, meal.sideServings)}`);
+      for (const topping of meal.toppings ?? []) {
+        part.ingredients.push(`${topping.amount} ${topping.unit} ${topping.label}${topping.swappedFrom ? ` instead of ${topping.swappedFrom}` : ""}`);
+      }
+      if (meal.portionUnknown) part.ingredients.unshift("Yield was unclear, so this counts as one batch.");
       const person = twoPeople(plan) ? plan.people?.find((item) => item.id === mealPerson(meal, plan))?.name || "Person" : "You";
       rows.push({ meal, date, person, part });
     }

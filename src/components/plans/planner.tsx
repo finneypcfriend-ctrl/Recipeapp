@@ -132,7 +132,7 @@ export function Planner({
   onCopyDays: (fromPlanId: string, pairs: Array<{ from: string; to: DayCopyTarget }>) => void;
   onNotify: (message: string) => void;
   onPick: (recipe: SlimRecipe) => void;
-  onTailorDays: (dates: string[], only?: Record<string, string[] | null>) => Promise<string>;
+  onTailorDays: (dates: string[], only?: Record<string, string[] | null>, scaleToppings?: boolean) => Promise<string>;
   onFitPrefs: (planId: string, split: DaySplit, snackFrom: SnackDraw) => void;
   onBeefChoice: (planId: string, choice: BeefChoice) => void;
   onSavePlate: (meal: { title: string; lines: Array<{ name: string; servings: number }>; draft: NonNullable<MealPlan["days"][string][number]["plate"]> }) => Promise<void>;
@@ -1697,7 +1697,7 @@ function RangePage({
   onRange: (planId: string, start: string, end: string, dates?: string[]) => void;
   onSave: (planId: string) => void;
   onNotify: (message: string) => void;
-  onTailorDays: (dates: string[], only?: Record<string, string[] | null>) => Promise<string>;
+  onTailorDays: (dates: string[], only?: Record<string, string[] | null>, scaleToppings?: boolean) => Promise<string>;
   onFitPrefs: (planId: string, split: DaySplit, snackFrom: SnackDraw) => void;
   onBeefChoice: (planId: string, choice: BeefChoice) => void;
   onPeople: (planId: string, people: PlanPerson[] | null) => void;
@@ -1726,6 +1726,7 @@ function RangePage({
   const [picked, setPicked] = useState<string[]>([]);
   const [seats, setSeats] = useState<Array<{ date: string; id: string }>>([]);
   const [tailoring, setTailoring] = useState(false);
+  const [scaleLibrary, setScaleLibrary] = useState(false);
   const [logging, setLogging] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [peopleOpen, setPeopleOpen] = useState(false);
@@ -1781,7 +1782,7 @@ function RangePage({
     if (!next.dates.length) return;
     setTailoring(true);
     try {
-      onNotify(await onTailorDays(next.dates, next.only));
+      onNotify(await onTailorDays(next.dates, next.only, scaleLibrary));
     } catch (error) {
       onNotify(error instanceof Error ? error.message : "Could not tailor those days.");
     } finally {
@@ -1859,6 +1860,9 @@ function RangePage({
               <div className="flex flex-wrap items-center gap-2">
                 <button type="button" onClick={() => void runTailor()} disabled={tailoring} className="inline-flex h-11 items-center rounded-full border border-line bg-surface px-4 text-sm font-semibold">
                   {tailoring ? "Tailoring…" : "Tailor to Macros"}
+                </button>
+                <button type="button" role="switch" aria-checked={scaleLibrary} onClick={() => setScaleLibrary((value) => !value)} className={`inline-flex h-11 items-center rounded-full border px-4 text-sm font-semibold ${scaleLibrary ? "border-tomato bg-tomato text-tomato-ink" : "border-line bg-surface"}`}>
+                  Scale toppings
                 </button>
                 <button type="button" onClick={() => void runLog()} disabled={logging} className="inline-flex h-11 items-center rounded-full border border-line bg-surface px-4 text-sm font-semibold">
                   {logging ? "Logging…" : "Log days"}
@@ -2846,6 +2850,7 @@ function MealChip({ meal, onOpen, onRemove, onCopy }: { meal: PlannedMeal; onOpe
       <button type="button" onClick={onOpen} className="min-w-0 text-left">
         <span className="block truncate">{name}</span>
         {extra ? <span className="block truncate text-[11px] font-normal text-zinc-700">+ {extra}</span> : null}
+        {meal.portionUnknown ? <span className="mt-0.5 inline-flex rounded-full bg-gold px-1.5 text-[10px] font-semibold text-ink">unclear</span> : null}
       </button>
       {onCopy ? (
         <button type="button" onClick={onCopy} className="shrink-0 rounded-full bg-zinc-800 px-2 py-1 text-[11px] font-semibold text-zinc-100">

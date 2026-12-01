@@ -8,6 +8,12 @@ export interface PlannedMeal {
   versionLabel: string;
   /** Share of the fitted recipe on this day. Missing means the whole recipe. A multi-meal day stores the split here. The recipe itself stays the full-day fit. */
   portion?: number;
+  /** The base had no yield, so this meal counts as one whole batch until the yield is set. */
+  portionUnknown?: boolean;
+  /** Library toppings multiply with Fit. Off by default. Recipe batches never rescale. */
+  scaleToppings?: boolean;
+  /** Library names or labels removed by a swap. The line stays visible as swapped out. */
+  swappedOut?: string[];
   /** Multiplier on meat lines only. Hone writes this. Missing means the meat stays as fitted. */
   meatTrim?: number;
   /** Library side added on top of the recipe, such as beef tallow or eggs. Servings match that row (1 tbsp, or 1 egg). */
@@ -52,6 +58,10 @@ export interface MealTopping {
   libraryName?: string;
   recipeUid?: string;
   batchId?: string;
+  /** Set when this topping replaced another line. */
+  swappedFrom?: string;
+  estimated?: boolean;
+  reason?: string;
 }
 
 /** How two meals share a day, in meal order. 25/75 gives the earlier meal the smaller share. */

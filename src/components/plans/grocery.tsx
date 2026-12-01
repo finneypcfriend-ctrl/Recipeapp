@@ -362,6 +362,8 @@ export function ShopCheckout({
                   <p className="text-sm font-semibold">{row.name}</p>
                   <p className="mt-0.5 text-sm tabular-nums text-muted">
                     {row.usedLabel} used · {money(row.consumedCost)}
+                    {row.batchNote ? <span className="mt-0.5 block">{row.batchNote}</span> : null}
+                    {getIngredient(row.name)?.priceUnverified ? <span className="ml-1 inline-block size-1.5 rounded-full bg-gold align-middle" title="Unverified price" /> : null}
                   </p>
                   <div className="mt-2 flex flex-wrap gap-4">
                     <label className="flex items-center gap-2 text-sm">

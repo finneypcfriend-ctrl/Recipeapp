@@ -1,4 +1,6 @@
 import { formatRange, planDates, type MealPlan } from "@/lib/plans/model";
+import { roundBatchNeed } from "@/lib/plans/portion";
+import { recipeWithoutSwaps } from "@/lib/plans/gce";
 import { formatAmount, formatTsp, parseAmount } from "@/lib/recipes/amount";
 import type { Recipe } from "@/lib/recipes/types";
 import { getIngredient, listIngredients, shopLink, type SourcedIngredient } from "@/lib/sourced";
@@ -35,6 +37,7 @@ export interface GroceryRow {
   packageSize: string;
   packagePrice: number;
   packages: number;
+  batchNote?: string;
 }
 
 const CATEGORY_ORDER = ["Meat", "Dairy", "Fats", "Produce", "Pantry", "Other"];
@@ -222,20 +225,31 @@ export function rowFor(name: string, servings: number, packages?: number): Groce
   };
 }
 
-export function collectUsage(plans: MealPlan[], planIds: string[], catalog: ReadonlyMap<string, Recipe>): Map<string, number> {
+export function collectUsage(plans: MealPlan[], planIds: string[], catalog: ReadonlyMap<string, Recipe>): Map<string, number> & { batchNotes?: Map<string, string> } {
   const wanted = new Set(planIds);
-  const totals = new Map<string, number>();
+  const totals = new Map<string, number>() as Map<string, number> & { batchNotes?: Map<string, string> };
+  const notes = new Map<string, string>();
+  totals.batchNotes = notes;
   const add = (name: string, servings: number) => {
     if (!name || servings <= 0) return;
     totals.set(name, (totals.get(name) ?? 0) + servings);
   };
+  const note = (name: string, text: string) => {
+    if (!notes.has(name)) notes.set(name, text);
+  };
   for (const plan of plans) {
     if (!wanted.has(plan.id)) continue;
+    const groups = new Map<string, { recipeUid: string; portions: number; title: string }>();
+    const batched = new Set((plan.batches ?? []).map((batch) => batch.recipeUid));
     for (const date of planDates(plan)) {
       for (const meal of plan.days[date] ?? []) {
         const recipe = meal.recipeUid ? catalog.get(meal.recipeUid) : undefined;
-        if (recipe && !meal.batchId && meal.portion !== 0) {
-          const basis = meal.lines?.length ? recipeFromLines(recipe, meal.lines) : recipe;
+        if (recipe && !meal.batchId && meal.portion !== 0 && !batched.has(meal.recipeUid) && !meal.lines?.length && !meal.swappedOut?.length && (meal.meatTrim ?? 1) === 1 && !meal.tweaks?.length) {
+          const group = groups.get(meal.recipeUid) ?? { recipeUid: meal.recipeUid, portions: 0, title: recipe.title };
+          group.portions += meal.portion && meal.portion > 0 ? meal.portion : 1;
+          groups.set(meal.recipeUid, group);
+        } else if (recipe && !meal.batchId && meal.portion !== 0 && !batched.has(meal.recipeUid)) {
+          const basis = recipeWithoutSwaps(meal.lines?.length ? recipeFromLines(recipe, meal.lines) : recipe, meal.swappedOut);
           for (const row of usedLibraryServings(basis, catalog, mealScale(meal), meal.meatTrim ?? 1, meal.carbItem, meal.carbScale, meal.tweaks, plan.beefChoice)) {
             add(row.name, row.servings);
           }
@@ -250,11 +264,20 @@ export function collectUsage(plans: MealPlan[], planIds: string[], catalog: Read
         }
       }
     }
+    for (const group of groups.values()) {
+      const recipe = catalog.get(group.recipeUid);
+      if (!recipe) continue;
+      const rounded = roundBatchNeed(group.portions, recipe.batchYield?.unit);
+      if (Math.abs(rounded - group.portions) > 0.01) {
+        const text = `${recipe.title} ×${trimCount(rounded)} batches (needs ${trimCount(group.portions)})`;
+        for (const row of usedLibraryServings(recipe, catalog, rounded, 1, undefined, undefined, undefined, plan.beefChoice)) note(row.name, text);
+      }
+      for (const row of usedLibraryServings(recipe, catalog, rounded, 1, undefined, undefined, undefined, plan.beefChoice)) add(row.name, row.servings);
+    }
     for (const batch of plan.batches ?? []) {
       const recipe = catalog.get(batch.recipeUid);
       if (!recipe) continue;
       const scale = batch.scale && batch.scale > 0 ? batch.scale : 1;
-      // The recipe amounts are one pot. A topping claims a share and does not add these ingredients again.
       for (const row of usedLibraryServings(recipe, catalog, scale, 1, undefined, undefined, undefined, plan.beefChoice)) {
         add(row.name, row.servings);
       }
@@ -263,12 +286,17 @@ export function collectUsage(plans: MealPlan[], planIds: string[], catalog: Read
   return totals;
 }
 
-export function rowsFromUsage(totals: Map<string, number>, saved?: GroceryLine[]): GroceryRow[] {
+function trimCount(value: number): string {
+  const rounded = Math.round(value * 100) / 100;
+  return Number.isInteger(rounded) ? String(rounded) : String(rounded);
+}
+
+export function rowsFromUsage(totals: Map<string, number> & { batchNotes?: Map<string, string> }, saved?: GroceryLine[]): GroceryRow[] {
   const packages = new Map((saved ?? []).map((line) => [line.name, line.packages]));
   const rows: GroceryRow[] = [];
   for (const [name, servings] of totals) {
     const row = rowFor(name, smoothedServings(name, servings), packages.get(name));
-    if (row) rows.push(row);
+    if (row) rows.push({ ...row, batchNote: totals.batchNotes?.get(name) });
   }
   return rows.sort((a, b) => compareRows(a, b));
 }

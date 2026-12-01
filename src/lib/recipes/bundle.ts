@@ -1,6 +1,6 @@
 import type { Recipe, RecipeFile } from "@/lib/recipes/types";
 
-const STAMP_KEYS = ["batchYield", "yieldNote", "bookNutrition", "toppings", "plates", "preset", "filter_course", "bundleStamp"] as const;
+const STAMP_KEYS = ["batchYield", "yieldNote", "bookNutrition", "book", "toppings", "plates", "preset", "filter_course", "bundleStamp", "asides", "ingredients", "instructions", "title"] as const;
 
 /** Pull new Girl Come Eat plates into a browser copy, and refresh her rows that have no personal notes. */
 export function mergeBundledRecipes(storedJson: string, bundledJson: string): string {

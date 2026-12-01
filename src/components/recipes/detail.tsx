@@ -9,6 +9,7 @@ import { RecipeEditor } from "@/components/recipes/editor";
 import { courseOf, meatLabel } from "@/lib/recipes/classify";
 import { libraryMeats } from "@/lib/plans/grocery";
 import { formatAmount, parseAmount, scaleRatio } from "@/lib/recipes/amount";
+import { shareOfYield } from "@/lib/plans/portion";
 import { formatPublished } from "@/lib/recipes/format";
 import { linesFromRecipe, scaleLines, type EditableLine, type VersionLink } from "@/lib/recipes/lines";
 import { formatMealLine, isMeatName, mealMacros, recipeFromLines } from "@/lib/sourced/meal";
@@ -45,6 +46,8 @@ export function RecipeDetail({
   planMeals,
   onAddToppings,
   onCustomizeTopping,
+  onAskPlan,
+  onYield,
 }: {
   recipe: Recipe;
   slim: SlimRecipe;
@@ -73,8 +76,10 @@ export function RecipeDetail({
   mealServings?: number | null;
   planBatches?: PlanBatch[];
   planMeals?: PlannedMeal[];
-  onAddToppings?: (toppings: Array<RecipeTopping & { batchId?: string }>) => void;
+  onAddToppings?: (toppings: Array<RecipeTopping & { batchId?: string }>, swappedOut?: string[]) => void;
   onCustomizeTopping?: (recipeUid: string) => void;
+  onAskPlan?: () => void;
+  onYield?: (amount: number, unit: string) => Promise<void>;
 }) {
   const videos = videoLinks(recipe);
   const groups = ingredientGroups(recipe);
@@ -318,6 +323,7 @@ export function RecipeDetail({
               {slim.custom ? <Chip gold>Custom recipe</Chip> : null}
             </div>
             {info.length ? <p className="mt-3 text-sm text-muted">{info.join(" · ")}</p> : null}
+            {onYield ? <YieldEditor recipe={recipe} onSave={onYield} /> : null}
           </div>
 
           <Nutrition recipe={recipe} />
@@ -457,6 +463,7 @@ export function RecipeDetail({
             onOpen={onOpen}
             onAdd={onAddToppings}
             onCustomize={onCustomizeTopping}
+            onAskPlan={onAskPlan}
           />
           <RelatedPlates recipe={recipe} catalog={catalog} onOpen={onOpen} />
 
@@ -691,6 +698,65 @@ function RelatedPlates({ recipe, catalog, onOpen }: { recipe: Recipe; catalog: R
   );
 }
 
+function BookBadge({ recipe, calories }: { recipe: Recipe; calories: number }) {
+  const book = recipe.book;
+  const bookCal = book?.calories;
+  if (!bookCal) return recipe.bookNutrition ? <p className="mt-1 text-xs text-muted">Book says {recipe.bookNutrition}</p> : null;
+  let library = calories;
+  if (book?.compareAs && recipe.batchYield) {
+    const share = shareOfYield(book.compareAs.amount, book.compareAs.unit, recipe.batchYield.amount, recipe.batchYield.unit);
+    if (share != null) library = calories * share;
+  }
+  const off = Math.abs(library - bookCal) / bookCal;
+  return (
+    <p className={`mt-1 text-xs ${off > 0.15 ? "font-semibold text-tomato" : "text-muted"}`}>
+      Book {Math.round(bookCal)} cal · library {Math.round(library)} cal{book?.basis ? ` · ${book.basis}` : ""}
+    </p>
+  );
+}
+
+const YIELD_UNITS = ["tbsp", "tsp", "cup", "g", "oz", "lb", "serving", "piece", "batch"];
+
+function YieldEditor({ recipe, onSave }: { recipe: Recipe; onSave: (amount: number, unit: string) => Promise<void> }) {
+  const [open, setOpen] = useState(false);
+  const [amount, setAmount] = useState(recipe.batchYield?.amount ? String(recipe.batchYield.amount) : "");
+  const [unit, setUnit] = useState(recipe.batchYield?.unit || "serving");
+  const [saving, setSaving] = useState(false);
+  useEffect(() => {
+    setAmount(recipe.batchYield?.amount ? String(recipe.batchYield.amount) : "");
+    setUnit(recipe.batchYield?.unit || "serving");
+    setOpen(false);
+  }, [recipe.uid, recipe.batchYield?.amount, recipe.batchYield?.unit]);
+  return (
+    <div className="mt-2">
+      <button type="button" onClick={() => setOpen((value) => !value)} className="h-9 rounded-full border border-line px-3 text-sm font-semibold">
+        {open ? "Close yield" : "Edit yield"}
+      </button>
+      {open ? (
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <input value={amount} inputMode="decimal" onChange={(event) => setAmount(event.target.value)} className="h-11 w-24 rounded-full border border-line bg-surface px-3 text-sm" aria-label="Yield amount" />
+          <select value={unit} onChange={(event) => setUnit(event.target.value)} className="h-11 rounded-full border border-line bg-surface px-3 text-sm">
+            {[unit, ...YIELD_UNITS.filter((item) => item !== unit)].map((item) => <option key={item} value={item}>{item}</option>)}
+          </select>
+          <button
+            type="button"
+            disabled={saving}
+            onClick={() => {
+              const next = Number(amount);
+              if (!(next > 0)) return;
+              setSaving(true);
+              void onSave(next, unit).finally(() => setSaving(false));
+            }}
+            className="h-11 rounded-full bg-tomato px-4 text-sm font-semibold text-tomato-ink disabled:opacity-50"
+          >
+            {saving ? "Saving…" : "Save yield"}
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 function meatFirst(lines: EditableLine[]): EditableLine[] {
   return [...lines.filter((line) => isMeatName(line.name)), ...lines.filter((line) => !isMeatName(line.name))];
 }
@@ -765,6 +831,7 @@ function LibraryMacros({ recipe, catalog, lines }: { recipe: Recipe; catalog: Re
     <div className="mb-3 rounded-card border border-line bg-surface px-3 py-3">
       <p className="text-xs font-semibold tracking-wide text-muted uppercase">Whole recipe</p>
       <p className="mt-1 text-sm font-semibold">{formatMealLine(math.macros)}</p>
+      <BookBadge recipe={recipe} calories={math.macros.calories} />
       {math.partial ? <p className="mt-1 text-xs text-muted">Some ingredients are not in the library, so this total skips them.</p> : null}
     </div>
   );

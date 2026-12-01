@@ -1,0 +1,487 @@
+{
+ "_about": "Full replacement preset.toppings arrays (and base/bookNutrition overrides) for base plates whose toppings were wrong, unlinked, or in a '1 serving' unit the converter misreads (bacon 1 serving = 1 slice, pepperoni 1 serving = one 2 g slice, ghee/ranch -> null). Plates not listed are fine after 01_yields.json. 'optional' is a NEW field (unchecked by default).",
+ "plates": [
+  {
+   "uid": "girl_come_eat:butter-roast-and-fried-eggs",
+   "toppings": [
+    {
+     "label": "Fried eggs",
+     "amount": 4,
+     "unit": "egg",
+     "libraryName": "eggs (large)"
+    },
+    {
+     "label": "Butter",
+     "amount": 1,
+     "unit": "tbsp",
+     "libraryName": "butter",
+     "estimated": true,
+     "reason": "was '1 serving'; roast+eggs already ~1,020 of book's 1,040 cal"
+    },
+    {
+     "label": "Salt",
+     "amount": 0.25,
+     "unit": "tsp",
+     "libraryName": "salt",
+     "reason": "to taste"
+    }
+   ]
+  },
+  {
+   "uid": "girl_come_eat:girl-dinner-plate",
+   "toppings": [
+    {
+     "label": "Butter Mayo",
+     "amount": 2,
+     "unit": "tbsp",
+     "recipeUid": "girl_come_eat:butter-mayo",
+     "estimated": true,
+     "reason": "was '1 serving' (no unit the batch can resolve)"
+    },
+    {
+     "label": "Thick-cut bacon",
+     "amount": 3.4,
+     "unit": "oz",
+     "libraryName": "bacon",
+     "estimated": true,
+     "reason": "3 thick slices ~32 g each"
+    },
+    {
+     "label": "Beef summer sausage",
+     "amount": 1.5,
+     "unit": "oz",
+     "libraryName": "summer sausage (Hillshire beef)",
+     "estimated": true,
+     "reason": "3 slices ~1/2 oz each; was unlinked"
+    }
+   ]
+  },
+  {
+   "uid": "girl_come_eat:loaded-chicken-club-chaffles",
+   "toppings": [
+    {
+     "label": "Cottage cheese",
+     "amount": 0.5,
+     "unit": "cup",
+     "libraryName": "cottage cheese (Daisy 4%)"
+    },
+    {
+     "label": "Mustard",
+     "amount": 1,
+     "unit": "tsp",
+     "libraryName": "mustard"
+    },
+    {
+     "label": "Dill pickle chips",
+     "amount": 28,
+     "unit": "g",
+     "libraryName": "pickles (dill chips)",
+     "estimated": true,
+     "reason": "~5 chips"
+    }
+   ]
+  },
+  {
+   "uid": "girl_come_eat:loaded-cheese-chip-nachos",
+   "toppings": [
+    {
+     "label": "Ground beef, taco-seasoned",
+     "amount": 4,
+     "unit": "oz",
+     "libraryName": "ground beef 80/20",
+     "reason": "Book p.168: '4 ounces seasoned (Magic Taco Dust) ground beef' - import read it as 4 oz of DUST"
+    },
+    {
+     "label": "Magic Taco Dust",
+     "amount": 2,
+     "unit": "tsp",
+     "recipeUid": "girl_come_eat:magic-taco-dust",
+     "estimated": true,
+     "reason": "book: 2-3 tbsp per lb -> ~2 tsp for 4 oz"
+    },
+    {
+     "label": "Shredded cheddar",
+     "amount": 1,
+     "unit": "oz",
+     "libraryName": "cheddar (shredded mild)"
+    },
+    {
+     "label": "Sour cream",
+     "amount": 1,
+     "unit": "tbsp",
+     "libraryName": "sour cream"
+    }
+   ]
+  },
+  {
+   "uid": "girl_come_eat:loaded-deviled-eggs",
+   "toppings": [
+    {
+     "label": "Butter Mayo",
+     "amount": 1,
+     "unit": "tbsp",
+     "recipeUid": "girl_come_eat:butter-mayo",
+     "estimated": true,
+     "reason": "was '1 serving'"
+    },
+    {
+     "label": "Crumbled bacon",
+     "amount": 2,
+     "unit": "slice",
+     "libraryName": "bacon"
+    },
+    {
+     "label": "Smoked paprika",
+     "amount": 0.25,
+     "unit": "tsp",
+     "libraryName": "smoked paprika",
+     "reason": "was unlinked"
+    }
+   ]
+  },
+  {
+   "uid": "girl_come_eat:loaded-steak-plate",
+   "toppings": [
+    {
+     "label": "Chuck steak",
+     "amount": 6.5,
+     "unit": "oz",
+     "libraryName": "chuck roast",
+     "estimated": true,
+     "reason": "6-7 oz; 'chuck steak' isn't a library row (macros were silently empty)"
+    },
+    {
+     "label": "Smoked Paprika Ghee Bomb",
+     "amount": 1,
+     "unit": "bomb",
+     "recipeUid": "girl_come_eat:smoked-paprika-ghee-bombs",
+     "reason": "unit now matches the recipe's yield"
+    },
+    {
+     "label": "Thick-cut bacon",
+     "amount": 3.4,
+     "unit": "oz",
+     "libraryName": "bacon",
+     "estimated": true,
+     "reason": "3 thick slices"
+    }
+   ]
+  },
+  {
+   "uid": "girl_come_eat:protein-bento-box",
+   "toppings": [
+    {
+     "label": "Bacon",
+     "amount": 4,
+     "unit": "slice",
+     "libraryName": "bacon"
+    },
+    {
+     "label": "Deli turkey",
+     "amount": 1.5,
+     "unit": "oz",
+     "libraryName": "deli turkey (GV oven roasted)",
+     "estimated": true,
+     "reason": "3 thin slices; 4 slices = 2 oz on label"
+    },
+    {
+     "label": "Deli ham",
+     "amount": 1.5,
+     "unit": "oz",
+     "libraryName": "deli ham (GV black forest)",
+     "estimated": true,
+     "reason": "3 thin slices"
+    },
+    {
+     "label": "String cheese",
+     "amount": 56,
+     "unit": "g",
+     "libraryName": "string cheese",
+     "reason": "2 sticks x 28 g; '2 piece' was converted as 7.1 servings (571 cal)"
+    },
+    {
+     "label": "Pickle spears",
+     "amount": 56,
+     "unit": "g",
+     "libraryName": "pickles (dill chips)",
+     "estimated": true,
+     "reason": "2 spears ~28 g each"
+    },
+    {
+     "label": "Dreamy Ranch Dressing",
+     "amount": 2,
+     "unit": "tbsp",
+     "recipeUid": "girl_come_eat:dreamy-ranch-dressing",
+     "reason": "book says Homemade Ranch = her recipe; library 'ranch dressing' row returned null"
+    }
+   ]
+  },
+  {
+   "uid": "girl_come_eat:protein-power-lunch",
+   "toppings": [
+    {
+     "label": "Crispy bacon",
+     "amount": 3,
+     "unit": "slice",
+     "libraryName": "bacon",
+     "estimated": true,
+     "reason": "was '1 serving' = 1 slice"
+    }
+   ]
+  },
+  {
+   "uid": "girl_come_eat:runny-yolk-breakfast-sandwich",
+   "toppings": [
+    {
+     "label": "Bacon",
+     "amount": 3,
+     "unit": "slice",
+     "libraryName": "bacon",
+     "estimated": true,
+     "reason": "was '1 serving' = 1 slice"
+    },
+    {
+     "label": "Cheddar",
+     "amount": 1,
+     "unit": "slice",
+     "libraryName": "cheddar"
+    },
+    {
+     "label": "Fried eggs",
+     "amount": 2,
+     "unit": "egg",
+     "libraryName": "eggs (large)"
+    },
+    {
+     "label": "Butter",
+     "amount": 1,
+     "unit": "tbsp",
+     "libraryName": "butter"
+    }
+   ]
+  },
+  {
+   "uid": "girl_come_eat:the-backyard-plate",
+   "toppings": [
+    {
+     "label": "Polska kielbasa",
+     "amount": 3,
+     "unit": "oz",
+     "libraryName": "kielbasa (Hillshire beef polska)",
+     "estimated": true,
+     "reason": "Book: 1/4 of a 14 oz H-E-B rope (3.5 oz); Walmart rope is 12 oz -> 3 oz"
+    },
+    {
+     "label": "Dill pickle spear",
+     "amount": 28,
+     "unit": "g",
+     "libraryName": "pickles (dill chips)",
+     "estimated": true,
+     "reason": "1 spear"
+    }
+   ],
+   "bookNutrition": "~463 cal · P ~22g · F ~37g · C ~8g · ~$1.70"
+  },
+  {
+   "uid": "girl_come_eat:the-meatball-crown",
+   "toppings": [
+    {
+     "label": "Daisy cottage cheese",
+     "amount": 0.5,
+     "unit": "cup",
+     "libraryName": "cottage cheese (Daisy 4%)"
+    },
+    {
+     "label": "Mustard",
+     "amount": 1,
+     "unit": "tsp",
+     "libraryName": "mustard",
+     "estimated": true,
+     "reason": "drizzle"
+    }
+   ]
+  },
+  {
+   "uid": "girl_come_eat:the-loaded-cheeseburger-bowl",
+   "toppings": [
+    {
+     "label": "Carnivore Croutons",
+     "amount": 1,
+     "unit": "serving",
+     "recipeUid": "girl_come_eat:carnivore-croutons"
+    },
+    {
+     "label": "Dill pickle spear, diced",
+     "amount": 28,
+     "unit": "g",
+     "libraryName": "pickles (dill chips)",
+     "estimated": true,
+     "reason": "1 spear"
+    }
+   ]
+  },
+  {
+   "uid": "girl_come_eat:steakhouse-mac-plate",
+   "toppings": [
+    {
+     "label": "New York strip steak",
+     "amount": 8,
+     "unit": "oz",
+     "libraryName": "strip steak",
+     "reason": "was linked to chuck steak (no such row)"
+    }
+   ]
+  },
+  {
+   "uid": "girl_come_eat:the-savory-golden-grid-breakfast",
+   "toppings": [
+    {
+     "label": "Fried eggs",
+     "amount": 3,
+     "unit": "egg",
+     "libraryName": "eggs (large)"
+    },
+    {
+     "label": "Everything Bagel seasoning",
+     "amount": 0.5,
+     "unit": "tsp",
+     "libraryName": "everything bagel seasoning",
+     "estimated": true,
+     "reason": "'a sprinkle'; was unlinked"
+    }
+   ]
+  },
+  {
+   "uid": "girl_come_eat:the-steakhouse-classic",
+   "toppings": [
+    {
+     "label": "Chuck steak",
+     "amount": 8,
+     "unit": "oz",
+     "libraryName": "chuck roast",
+     "reason": "'chuck steak' isn't a library row"
+    }
+   ]
+  },
+  {
+   "uid": "girl_come_eat:the-chaffle-and-dip-plate",
+   "toppings": [
+    {
+     "label": "Blue Cheese Dressing",
+     "amount": 2,
+     "unit": "tbsp",
+     "recipeUid": "girl_come_eat:blue-cheese-dressing"
+    },
+    {
+     "label": "Dill pickle spear",
+     "amount": 28,
+     "unit": "g",
+     "libraryName": "pickles (dill chips)",
+     "estimated": true,
+     "reason": "1 spear"
+    }
+   ]
+  },
+  {
+   "uid": "girl_come_eat:the-sunday-stack",
+   "toppings": [
+    {
+     "label": "Butter Me Up Syrup",
+     "amount": 2,
+     "unit": "tbsp",
+     "recipeUid": "girl_come_eat:butter-me-up-syrup",
+     "estimated": true,
+     "reason": "1 serving = 2 tbsp"
+    },
+    {
+     "label": "Butter",
+     "amount": 1.5,
+     "unit": "tbsp",
+     "libraryName": "butter"
+    }
+   ]
+  },
+  {
+   "uid": "girl_come_eat:the-sunday-morning-classic",
+   "base": {
+    "baseAmount": 2,
+    "baseUnit": "slice"
+   },
+   "toppings": [
+    {
+     "label": "Fried eggs",
+     "amount": 2,
+     "unit": "egg",
+     "libraryName": "eggs (large)"
+    },
+    {
+     "label": "Crispy bacon",
+     "amount": 4,
+     "unit": "slice",
+     "libraryName": "bacon"
+    },
+    {
+     "label": "Butter Me Up Syrup",
+     "amount": 2,
+     "unit": "tbsp",
+     "recipeUid": "girl_come_eat:butter-me-up-syrup",
+     "estimated": true,
+     "reason": "1 serving = 2 tbsp"
+    }
+   ]
+  },
+  {
+   "uid": "girl_come_eat:the-chicken-salad-caf-plate",
+   "toppings": [
+    {
+     "label": "Easy Chicken & Egg Salad",
+     "amount": 1,
+     "unit": "serving",
+     "recipeUid": "girl_come_eat:easy-chicken-and-egg-salad",
+     "reason": "was split into '1 serving Easy Chicken & Egg' (linked to eggs) + 'Salad'"
+    },
+    {
+     "label": "Grillo's pickle slices",
+     "amount": 34,
+     "unit": "g",
+     "libraryName": "pickles (dill chips)",
+     "estimated": true,
+     "reason": "6 chips"
+    },
+    {
+     "label": "Mac & Cheese",
+     "amount": 1,
+     "unit": "serving",
+     "recipeUid": "girl_come_eat:mac-and-cheese"
+    }
+   ]
+  },
+  {
+   "uid": "girl_come_eat:ultimate-carnivore-plate",
+   "toppings": [
+    {
+     "label": "Beef burger patty",
+     "amount": 6,
+     "unit": "oz",
+     "libraryName": "ground beef 80/20"
+    },
+    {
+     "label": "Butter Mayo",
+     "amount": 2,
+     "unit": "tbsp",
+     "recipeUid": "girl_come_eat:butter-mayo",
+     "estimated": true,
+     "reason": "was '1 serving'"
+    },
+    {
+     "label": "Thick-cut bacon",
+     "amount": 4.5,
+     "unit": "oz",
+     "libraryName": "bacon",
+     "estimated": true,
+     "reason": "4 thick slices"
+    }
+   ]
+  }
+ ]
+}

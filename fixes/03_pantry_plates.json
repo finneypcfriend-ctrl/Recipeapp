@@ -1,0 +1,1118 @@
+{
+ "_about": "Turns the 17 no-base plates (+ Cheesy Pizza Chips, whose base 'Cheese Chips 1 serving' isn't what the book plates) into cookable one-plate recipes. Apply: replace recipe.ingredients/instructions with these, set batchYield/yieldNote, set preset.baseUid to the plate's OWN uid (baseAmount 1, baseUnit 'plate'), and drop preset.toppings except optional garnish lines (they're already ingredients with optional:true; the code change renders optional ingredient lines as unchecked tap-to-add chips). Also fixes title 'Butter-Based Ribeye' -> 'Butter-Basted Ribeye' (book p.155). Lines with estimated:true carry a one-line reason.",
+ "plates": [
+  {
+   "uid": "girl_come_eat:butter-broth",
+   "title": "Butter Broth",
+   "ingredients": [
+    {
+     "raw": "1 cup beef or chicken bone broth",
+     "item": "bone broth",
+     "quantity": 1,
+     "quantity_value": 1,
+     "unit": "cup",
+     "sourced_name": "bone broth",
+     "sourced_match": "exact",
+     "estimated": true,
+     "reason": "Book unquantified; one big mug"
+    },
+    {
+     "raw": "1 tbsp butter",
+     "item": "butter",
+     "quantity": 1,
+     "quantity_value": 1,
+     "unit": "tbsp",
+     "sourced_name": "butter",
+     "sourced_match": "exact",
+     "estimated": true,
+     "reason": "'Butter and/or ghee' - 1 tbsp each"
+    },
+    {
+     "raw": "1 tbsp ghee (optional)",
+     "item": "ghee",
+     "quantity": 1,
+     "quantity_value": 1,
+     "unit": "tbsp",
+     "sourced_recipe": "girl_come_eat:ghee",
+     "optional": true,
+     "estimated": true,
+     "reason": "her Ghee recipe; optional second fat"
+    },
+    {
+     "raw": "Salt, to taste",
+     "item": "salt",
+     "quantity": 0.25,
+     "quantity_value": 0.25,
+     "unit": "tsp",
+     "sourced_name": "salt",
+     "sourced_match": "exact",
+     "toTaste": true
+    },
+    {
+     "raw": "1 stick magnesium/potassium electrolytes (optional)",
+     "item": "electrolytes",
+     "quantity": 1,
+     "quantity_value": 1,
+     "unit": "stick",
+     "sourced_name": "lmnt",
+     "sourced_match": "exact",
+     "optional": true,
+     "estimated": true,
+     "reason": "library LMNT stick"
+    }
+   ],
+   "instructions": [
+    "Heat the broth until steaming.",
+    "Add the butter (and ghee, if using) and whisk or blend until melted and frothy.",
+    "Salt until it tastes good; stir in electrolytes if using. Serve in a big mug."
+   ],
+   "instructionsSource": "written from the plate page ('What's on the Plate'); the book prints no steps for plates",
+   "batchYield": {
+    "amount": 1,
+    "unit": "plate"
+   },
+   "yieldNote": "1 plate",
+   "preset": {
+    "baseUid": "girl_come_eat:butter-broth",
+    "baseAmount": 1,
+    "baseUnit": "plate",
+    "toppings": "KEEP_ONLY_OPTIONAL (see note)"
+   },
+   "bookNutrition": null
+  },
+  {
+   "uid": "girl_come_eat:back-to-basics-breakfast",
+   "title": "Back to Basics Breakfast",
+   "ingredients": [
+    {
+     "raw": "4 strips thick-cut bacon",
+     "item": "bacon, thick-cut",
+     "quantity": 4.5,
+     "quantity_value": 4.5,
+     "unit": "oz",
+     "sourced_name": "bacon",
+     "sourced_match": "exact",
+     "estimated": true,
+     "reason": "thick-cut bacon slice ~32 g raw (regular slice is 24 g in convert.ts); 4 thick = 4.5 oz"
+    },
+    {
+     "raw": "2 eggs",
+     "item": "eggs",
+     "quantity": 2,
+     "quantity_value": 2,
+     "unit": "egg",
+     "sourced_name": "eggs (large)",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "2 extra egg yolks",
+     "item": "egg yolks",
+     "quantity": 34,
+     "quantity_value": 34,
+     "unit": "g",
+     "sourced_name": "egg yolk (large)",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "2 tbsp butter",
+     "item": "butter",
+     "quantity": 2,
+     "quantity_value": 2,
+     "unit": "tbsp",
+     "sourced_name": "butter",
+     "sourced_match": "exact"
+    }
+   ],
+   "instructions": [
+    "Cook the bacon until crispy.",
+    "Whisk 2 eggs with the 2 extra yolks.",
+    "Melt the butter in a skillet over low heat and softly scramble the eggs.",
+    "Plate the eggs with the bacon."
+   ],
+   "instructionsSource": "written from the plate page ('What's on the Plate'); the book prints no steps for plates",
+   "batchYield": {
+    "amount": 1,
+    "unit": "plate"
+   },
+   "yieldNote": "1 plate",
+   "preset": {
+    "baseUid": "girl_come_eat:back-to-basics-breakfast",
+    "baseAmount": 1,
+    "baseUnit": "plate",
+    "toppings": "KEEP_ONLY_OPTIONAL (see note)"
+   },
+   "bookNutrition": "950 cal · P 45g · F 82g · C 2g · $2.85"
+  },
+  {
+   "uid": "girl_come_eat:bacon-butter-burger",
+   "title": "Bacon Butter Burger",
+   "ingredients": [
+    {
+     "raw": "6 oz beef burger patty",
+     "item": "ground beef 80/20",
+     "quantity": 6,
+     "quantity_value": 6,
+     "unit": "oz",
+     "sourced_name": "ground beef 80/20",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "5 slices bacon",
+     "item": "bacon",
+     "quantity": 5,
+     "quantity_value": 5,
+     "unit": "slice",
+     "sourced_name": "bacon",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "Butter pats on the side",
+     "item": "butter",
+     "quantity": 2,
+     "quantity_value": 2,
+     "unit": "tbsp",
+     "sourced_name": "butter",
+     "sourced_match": "exact",
+     "estimated": true,
+     "reason": "'pats on the side' - 2 tbsp closes the gap to the book's ~1,150 cal"
+    }
+   ],
+   "instructions": [
+    "Season and cook the 6 oz patty to your liking.",
+    "Cook the bacon until crispy.",
+    "Plate the burger with the bacon and butter pats on the side."
+   ],
+   "instructionsSource": "written from the plate page ('What's on the Plate'); the book prints no steps for plates",
+   "batchYield": {
+    "amount": 1,
+    "unit": "plate"
+   },
+   "yieldNote": "1 plate",
+   "preset": {
+    "baseUid": "girl_come_eat:bacon-butter-burger",
+    "baseAmount": 1,
+    "baseUnit": "plate",
+    "toppings": "KEEP_ONLY_OPTIONAL (see note)"
+   },
+   "bookNutrition": "~1,150 cal · P ~60g · F ~98g · C 0g · ~$4.70"
+  },
+  {
+   "uid": "girl_come_eat:bacon-butter-sammies",
+   "title": "Bacon Butter Sammies",
+   "ingredients": [
+    {
+     "raw": "3 slices extra-thick bacon",
+     "item": "bacon, extra-thick",
+     "quantity": 3.5,
+     "quantity_value": 3.5,
+     "unit": "oz",
+     "sourced_name": "bacon",
+     "sourced_match": "exact",
+     "estimated": true,
+     "reason": "Book cost line: 3 slices extra-thick (~33 g each)"
+    },
+    {
+     "raw": "Butter",
+     "item": "butter",
+     "quantity": 3,
+     "quantity_value": 3,
+     "unit": "tbsp",
+     "sourced_name": "butter",
+     "sourced_match": "exact",
+     "estimated": true,
+     "reason": "Unquantified; 3 tbsp fits book ~890 cal with 3 thick slices + 2 eggs"
+    },
+    {
+     "raw": "2 runny eggs (optional)",
+     "item": "eggs",
+     "quantity": 2,
+     "quantity_value": 2,
+     "unit": "egg",
+     "sourced_name": "eggs (large)",
+     "sourced_match": "exact"
+    }
+   ],
+   "instructions": [
+    "Cook the bacon until crispy and cut each slice in half.",
+    "Sandwich cold butter between bacon halves.",
+    "Add a runny fried egg if you like."
+   ],
+   "instructionsSource": "written from the plate page ('What's on the Plate'); the book prints no steps for plates",
+   "batchYield": {
+    "amount": 1,
+    "unit": "plate"
+   },
+   "yieldNote": "1 plate",
+   "preset": {
+    "baseUid": "girl_come_eat:bacon-butter-sammies",
+    "baseAmount": 1,
+    "baseUnit": "plate",
+    "toppings": "KEEP_ONLY_OPTIONAL (see note)"
+   },
+   "bookNutrition": "~890 cal · P ~32g · F ~82g · C ~1g · ~$2.25"
+  },
+  {
+   "uid": "girl_come_eat:beefy-egg-bowl",
+   "title": "Beefy Egg Bowl",
+   "ingredients": [
+    {
+     "raw": "8 oz browned ground beef",
+     "item": "ground beef 80/20",
+     "quantity": 8,
+     "quantity_value": 8,
+     "unit": "oz",
+     "sourced_name": "ground beef 80/20",
+     "sourced_match": "exact",
+     "estimated": true,
+     "reason": "Book weight is browned; library row is raw 80/20 (within ~7%)"
+    },
+    {
+     "raw": "3 scrambled eggs",
+     "item": "eggs",
+     "quantity": 3,
+     "quantity_value": 3,
+     "unit": "egg",
+     "sourced_name": "eggs (large)",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "2 tbsp butter",
+     "item": "butter",
+     "quantity": 2,
+     "quantity_value": 2,
+     "unit": "tbsp",
+     "sourced_name": "butter",
+     "sourced_match": "exact"
+    }
+   ],
+   "instructions": [
+    "Brown the ground beef and season to taste.",
+    "Scramble the eggs in the butter.",
+    "Pile the beef and eggs into a bowl."
+   ],
+   "instructionsSource": "written from the plate page ('What's on the Plate'); the book prints no steps for plates",
+   "batchYield": {
+    "amount": 1,
+    "unit": "plate"
+   },
+   "yieldNote": "1 plate",
+   "preset": {
+    "baseUid": "girl_come_eat:beefy-egg-bowl",
+    "baseAmount": 1,
+    "baseUnit": "plate",
+    "toppings": "KEEP_ONLY_OPTIONAL (see note)"
+   },
+   "bookNutrition": "~1,030 cal · P ~66g · F ~80g · C ~2g · ~$3.15"
+  },
+  {
+   "uid": "girl_come_eat:butter-burger-bowl",
+   "title": "Butter Burger Bowl",
+   "ingredients": [
+    {
+     "raw": "6 oz browned ground beef",
+     "item": "ground beef 80/20",
+     "quantity": 6,
+     "quantity_value": 6,
+     "unit": "oz",
+     "sourced_name": "ground beef 80/20",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "Freshly grated Parmesan",
+     "item": "parmesan",
+     "quantity": 2,
+     "quantity_value": 2,
+     "unit": "tbsp",
+     "sourced_name": "parmesan",
+     "sourced_match": "exact",
+     "estimated": true,
+     "reason": "Unquantified; 2 tbsp grated"
+    },
+    {
+     "raw": "2 tbsp butter",
+     "item": "butter",
+     "quantity": 2,
+     "quantity_value": 2,
+     "unit": "tbsp",
+     "sourced_name": "butter",
+     "sourced_match": "exact"
+    }
+   ],
+   "instructions": [
+    "Brown the ground beef.",
+    "Stir in the butter until melted.",
+    "Top with freshly grated Parmesan."
+   ],
+   "instructionsSource": "written from the plate page ('What's on the Plate'); the book prints no steps for plates",
+   "batchYield": {
+    "amount": 1,
+    "unit": "plate"
+   },
+   "yieldNote": "1 plate",
+   "preset": {
+    "baseUid": "girl_come_eat:butter-burger-bowl",
+    "baseAmount": 1,
+    "baseUnit": "plate",
+    "toppings": "KEEP_ONLY_OPTIONAL (see note)"
+   },
+   "bookNutrition": "~760 cal · P ~43g · F ~63g · C ~1g · ~$2.55"
+  },
+  {
+   "uid": "girl_come_eat:butter-based-ribeye",
+   "title": "Butter-Basted Ribeye",
+   "ingredients": [
+    {
+     "raw": "10 oz ribeye steak",
+     "item": "ribeye",
+     "quantity": 10,
+     "quantity_value": 10,
+     "unit": "oz",
+     "sourced_name": "ribeye",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "Butter",
+     "item": "butter",
+     "quantity": 2,
+     "quantity_value": 2,
+     "unit": "tbsp",
+     "sourced_name": "butter",
+     "sourced_match": "exact",
+     "estimated": true,
+     "reason": "Book cost ~$0.30 butter ~ 2 tbsp; fits ~980 cal"
+    },
+    {
+     "raw": "Your favorite steak seasoning",
+     "item": "steak seasoning",
+     "quantity": 0.25,
+     "quantity_value": 0.25,
+     "unit": "tsp",
+     "sourced_name": "steak seasoning (Montreal)",
+     "sourced_match": "exact",
+     "estimated": true,
+     "reason": "Book cost ~$0.10 seasoning; was linked to chuck steak"
+    },
+    {
+     "raw": "Fresh dill or parsley (optional garnish)",
+     "item": "parsley",
+     "quantity": 1,
+     "quantity_value": 1,
+     "unit": "tbsp",
+     "sourced_name": "parsley fresh",
+     "sourced_match": "exact",
+     "optional": true,
+     "estimated": true,
+     "reason": "garnish, ~4 g"
+    }
+   ],
+   "instructions": [
+    "Season the ribeye.",
+    "Sear or grill to your liking, basting with the butter for the last minutes.",
+    "Rest 5 minutes, slice, and garnish with fresh herbs if using."
+   ],
+   "instructionsSource": "written from the plate page ('What's on the Plate'); the book prints no steps for plates",
+   "batchYield": {
+    "amount": 1,
+    "unit": "plate"
+   },
+   "yieldNote": "1 plate",
+   "preset": {
+    "baseUid": "girl_come_eat:butter-based-ribeye",
+    "baseAmount": 1,
+    "baseUnit": "plate",
+    "toppings": "KEEP_ONLY_OPTIONAL (see note)"
+   },
+   "bookNutrition": "~980 cal · P ~62g · F ~81g · C 0g · ~$6.40"
+  },
+  {
+   "uid": "girl_come_eat:buttery-cloud-eggs",
+   "title": "Buttery Cloud Eggs",
+   "ingredients": [
+    {
+     "raw": "3 whole eggs",
+     "item": "eggs",
+     "quantity": 3,
+     "quantity_value": 3,
+     "unit": "egg",
+     "sourced_name": "eggs (large)",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "3 egg yolks",
+     "item": "egg yolks",
+     "quantity": 51,
+     "quantity_value": 51,
+     "unit": "g",
+     "sourced_name": "egg yolk (large)",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "3 tbsp butter",
+     "item": "butter",
+     "quantity": 3,
+     "quantity_value": 3,
+     "unit": "tbsp",
+     "sourced_name": "butter",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "Salt, to taste",
+     "item": "salt",
+     "quantity": 0.25,
+     "quantity_value": 0.25,
+     "unit": "tsp",
+     "sourced_name": "salt",
+     "sourced_match": "exact",
+     "toTaste": true
+    }
+   ],
+   "instructions": [
+    "Whisk the whole eggs and yolks until smooth.",
+    "Melt the butter over low heat, add the eggs, and stir gently and constantly until soft, creamy curds form.",
+    "Salt to taste."
+   ],
+   "instructionsSource": "written from the plate page ('What's on the Plate'); the book prints no steps for plates",
+   "batchYield": {
+    "amount": 1,
+    "unit": "plate"
+   },
+   "yieldNote": "1 plate",
+   "preset": {
+    "baseUid": "girl_come_eat:buttery-cloud-eggs",
+    "baseAmount": 1,
+    "baseUnit": "plate",
+    "toppings": "KEEP_ONLY_OPTIONAL (see note)"
+   },
+   "bookNutrition": "~720 cal · P ~27g · F ~66g · C ~2g · ~$1.35"
+  },
+  {
+   "uid": "girl_come_eat:classic-steak-and-eggs",
+   "title": "Classic Steak and Eggs",
+   "ingredients": [
+    {
+     "raw": "6-7 oz chuck steak",
+     "item": "chuck steak",
+     "quantity": 6.5,
+     "quantity_value": 6.5,
+     "unit": "oz",
+     "sourced_name": "chuck roast",
+     "sourced_match": "exact",
+     "estimated": true,
+     "reason": "Book 6-7 oz; chuck steak has no library row - chuck roast is the same cut"
+    },
+    {
+     "raw": "4 slices bacon",
+     "item": "bacon",
+     "quantity": 4,
+     "quantity_value": 4,
+     "unit": "slice",
+     "sourced_name": "bacon",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "2 fried eggs",
+     "item": "eggs",
+     "quantity": 2,
+     "quantity_value": 2,
+     "unit": "egg",
+     "sourced_name": "eggs (large)",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "3 tbsp butter",
+     "item": "butter",
+     "quantity": 3,
+     "quantity_value": 3,
+     "unit": "tbsp",
+     "sourced_name": "butter",
+     "sourced_match": "exact"
+    }
+   ],
+   "instructions": [
+    "Cook the steak in 1 tbsp butter to your liking; rest.",
+    "Cook the bacon.",
+    "Fry the eggs in the remaining butter.",
+    "Plate together."
+   ],
+   "instructionsSource": "written from the plate page ('What's on the Plate'); the book prints no steps for plates",
+   "batchYield": {
+    "amount": 1,
+    "unit": "plate"
+   },
+   "yieldNote": "1 plate",
+   "preset": {
+    "baseUid": "girl_come_eat:classic-steak-and-eggs",
+    "baseAmount": 1,
+    "baseUnit": "plate",
+    "toppings": "KEEP_ONLY_OPTIONAL (see note)"
+   },
+   "bookNutrition": "~1,150 cal · P ~76g · F ~88g · C ~2g · ~$6.05"
+  },
+  {
+   "uid": "girl_come_eat:clean-out-the-fridge-bowl",
+   "title": "Clean Out the Fridge Bowl",
+   "ingredients": [
+    {
+     "raw": "3 fried eggs",
+     "item": "eggs",
+     "quantity": 3,
+     "quantity_value": 3,
+     "unit": "egg",
+     "sourced_name": "eggs (large)",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "About 5 oz cooked ground beef",
+     "item": "ground beef 80/20",
+     "quantity": 5,
+     "quantity_value": 5,
+     "unit": "oz",
+     "sourced_name": "ground beef 80/20",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "1 Nathan's hot dog",
+     "item": "Nathan's hot dog",
+     "quantity": 42,
+     "quantity_value": 42,
+     "unit": "g",
+     "sourced_name": "hot dogs (Nathan's skinless beef)",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "About 2 oz shredded cheese",
+     "item": "shredded cheese",
+     "quantity": 2,
+     "quantity_value": 2,
+     "unit": "oz",
+     "sourced_name": "mexican blend",
+     "sourced_match": "exact",
+     "estimated": true,
+     "reason": "Book says generic shredded cheese"
+    },
+    {
+     "raw": "1 tbsp sour cream",
+     "item": "sour cream",
+     "quantity": 1,
+     "quantity_value": 1,
+     "unit": "tbsp",
+     "sourced_name": "sour cream",
+     "sourced_match": "exact"
+    }
+   ],
+   "instructions": [
+    "Warm the leftover beef and sliced hot dog in a skillet.",
+    "Fry the eggs.",
+    "Bowl it up, top with the cheese and sour cream."
+   ],
+   "instructionsSource": "written from the plate page ('What's on the Plate'); the book prints no steps for plates",
+   "batchYield": {
+    "amount": 1,
+    "unit": "plate"
+   },
+   "yieldNote": "1 plate",
+   "preset": {
+    "baseUid": "girl_come_eat:clean-out-the-fridge-bowl",
+    "baseAmount": 1,
+    "baseUnit": "plate",
+    "toppings": "KEEP_ONLY_OPTIONAL (see note)"
+   },
+   "bookNutrition": "~960 cal · P ~58g · F ~77g · C ~4g · ~$3.70"
+  },
+  {
+   "uid": "girl_come_eat:dreamy-creamy-bacon",
+   "title": "Dreamy Creamy Bacon",
+   "ingredients": [
+    {
+     "raw": "4 strips thick-cut bacon",
+     "item": "bacon, thick-cut",
+     "quantity": 4.5,
+     "quantity_value": 4.5,
+     "unit": "oz",
+     "sourced_name": "bacon",
+     "sourced_match": "exact",
+     "estimated": true,
+     "reason": "thick-cut bacon slice ~32 g raw (regular slice is 24 g in convert.ts); 4 thick = 4.5 oz"
+    },
+    {
+     "raw": "¼ cup cottage cheese",
+     "item": "cottage cheese",
+     "quantity": 0.25,
+     "quantity_value": 0.25,
+     "unit": "cup",
+     "sourced_name": "cottage cheese (Daisy 4%)",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "Everything But the Bagel seasoning",
+     "item": "everything bagel seasoning",
+     "quantity": 0.5,
+     "quantity_value": 0.5,
+     "unit": "tsp",
+     "sourced_name": "everything bagel seasoning",
+     "sourced_match": "exact",
+     "estimated": true,
+     "reason": "a sprinkle"
+    }
+   ],
+   "instructions": [
+    "Cook the bacon until crispy.",
+    "Spoon the cottage cheese alongside and sprinkle with Everything Bagel seasoning.",
+    "Scoop cottage cheese with the bacon."
+   ],
+   "instructionsSource": "written from the plate page ('What's on the Plate'); the book prints no steps for plates",
+   "batchYield": {
+    "amount": 1,
+    "unit": "plate"
+   },
+   "yieldNote": "1 plate",
+   "preset": {
+    "baseUid": "girl_come_eat:dreamy-creamy-bacon",
+    "baseAmount": 1,
+    "baseUnit": "plate",
+    "toppings": "KEEP_ONLY_OPTIONAL (see note)"
+   },
+   "bookNutrition": "~670 cal · P ~34g · F ~56g · C ~4g · ~$2.55"
+  },
+  {
+   "uid": "girl_come_eat:five-minute-fry-up",
+   "title": "Five Minute Fry-Up",
+   "ingredients": [
+    {
+     "raw": "3 eggs",
+     "item": "eggs",
+     "quantity": 3,
+     "quantity_value": 3,
+     "unit": "egg",
+     "sourced_name": "eggs (large)",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "3 egg yolks",
+     "item": "egg yolks",
+     "quantity": 51,
+     "quantity_value": 51,
+     "unit": "g",
+     "sourced_name": "egg yolk (large)",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "3 tbsp butter",
+     "item": "butter",
+     "quantity": 3,
+     "quantity_value": 3,
+     "unit": "tbsp",
+     "sourced_name": "butter",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "4 oz kielbasa",
+     "item": "kielbasa",
+     "quantity": 4,
+     "quantity_value": 4,
+     "unit": "oz",
+     "sourced_name": "kielbasa (Hillshire beef polska)",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "¼ cup cottage cheese",
+     "item": "cottage cheese",
+     "quantity": 0.25,
+     "quantity_value": 0.25,
+     "unit": "cup",
+     "sourced_name": "cottage cheese (Daisy 4%)",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "Drizzle of mustard",
+     "item": "mustard",
+     "quantity": 1,
+     "quantity_value": 1,
+     "unit": "tsp",
+     "sourced_name": "mustard",
+     "sourced_match": "exact"
+    }
+   ],
+   "instructions": [
+    "Slice and brown the kielbasa in 1 tbsp butter.",
+    "Scramble the eggs + yolks in the remaining butter.",
+    "Plate with cottage cheese and a drizzle of mustard."
+   ],
+   "instructionsSource": "written from the plate page ('What's on the Plate'); the book prints no steps for plates",
+   "batchYield": {
+    "amount": 1,
+    "unit": "plate"
+   },
+   "yieldNote": "1 plate",
+   "preset": {
+    "baseUid": "girl_come_eat:five-minute-fry-up",
+    "baseAmount": 1,
+    "baseUnit": "plate",
+    "toppings": "KEEP_ONLY_OPTIONAL (see note)"
+   },
+   "bookNutrition": "~1,095 cal · P ~50 g · F ~96 g · C ~7 g · ~$2.95"
+  },
+  {
+   "uid": "girl_come_eat:golden-cheese-omelet",
+   "title": "Golden Cheese Omelet",
+   "ingredients": [
+    {
+     "raw": "3 eggs",
+     "item": "eggs",
+     "quantity": 3,
+     "quantity_value": 3,
+     "unit": "egg",
+     "sourced_name": "eggs (large)",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "Melted cheddar cheese",
+     "item": "cheddar",
+     "quantity": 2,
+     "quantity_value": 2,
+     "unit": "oz",
+     "sourced_name": "cheddar (shredded mild)",
+     "sourced_match": "exact",
+     "estimated": true,
+     "reason": "Book cost ~$0.80 cheddar ~ 2 oz"
+    },
+    {
+     "raw": "Butter for the pan",
+     "item": "butter",
+     "quantity": 1,
+     "quantity_value": 1,
+     "unit": "tbsp",
+     "sourced_name": "butter",
+     "sourced_match": "exact",
+     "estimated": true,
+     "reason": "Not listed but an omelet needs cooking fat; closes gap to book ~700 cal"
+    },
+    {
+     "raw": "Sour cream",
+     "item": "sour cream",
+     "quantity": 2,
+     "quantity_value": 2,
+     "unit": "tbsp",
+     "sourced_name": "sour cream",
+     "sourced_match": "exact",
+     "estimated": true,
+     "reason": "one dollop = 2 tbsp"
+    },
+    {
+     "raw": "Fresh raspberries (optional keto garnish)",
+     "item": "raspberries",
+     "quantity": 0.25,
+     "quantity_value": 0.25,
+     "unit": "cup",
+     "sourced_name": "raspberries",
+     "sourced_match": "exact",
+     "optional": true,
+     "estimated": true,
+     "reason": "'a handful' ~ 1/4 cup (31 g); book macros exclude them"
+    }
+   ],
+   "instructions": [
+    "Whisk the eggs.",
+    "Cook in the butter over medium-low; add the cheddar and fold.",
+    "Top with sour cream; add raspberries if eating keto."
+   ],
+   "instructionsSource": "written from the plate page ('What's on the Plate'); the book prints no steps for plates",
+   "batchYield": {
+    "amount": 1,
+    "unit": "plate"
+   },
+   "yieldNote": "1 plate",
+   "preset": {
+    "baseUid": "girl_come_eat:golden-cheese-omelet",
+    "baseAmount": 1,
+    "baseUnit": "plate",
+    "toppings": "KEEP_ONLY_OPTIONAL (see note)"
+   },
+   "bookNutrition": "~700 cal · P ~34g · F ~58g · C ~3g · ~$2.65"
+  },
+  {
+   "uid": "girl_come_eat:golden-yolk-burger",
+   "title": "Golden Yolk Burger",
+   "ingredients": [
+    {
+     "raw": "6 oz beef burger patty",
+     "item": "ground beef 80/20",
+     "quantity": 6,
+     "quantity_value": 6,
+     "unit": "oz",
+     "sourced_name": "ground beef 80/20",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "1 fried egg with a runny yolk",
+     "item": "eggs",
+     "quantity": 1,
+     "quantity_value": 1,
+     "unit": "egg",
+     "sourced_name": "eggs (large)",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "2 tbsp Butter Mayo",
+     "item": "Butter Mayo",
+     "quantity": 2,
+     "quantity_value": 2,
+     "unit": "tbsp",
+     "sourced_recipe": "girl_come_eat:butter-mayo"
+    }
+   ],
+   "instructions": [
+    "Cook the patty.",
+    "Fry the egg with a runny yolk.",
+    "Top the patty with the egg and Butter Mayo."
+   ],
+   "instructionsSource": "written from the plate page ('What's on the Plate'); the book prints no steps for plates",
+   "batchYield": {
+    "amount": 1,
+    "unit": "plate"
+   },
+   "yieldNote": "1 plate",
+   "preset": {
+    "baseUid": "girl_come_eat:golden-yolk-burger",
+    "baseAmount": 1,
+    "baseUnit": "plate",
+    "toppings": "KEEP_ONLY_OPTIONAL (see note)"
+   },
+   "bookNutrition": "~760 cal · P ~46g · F ~61g · C ~1g · ~$2.20"
+  },
+  {
+   "uid": "girl_come_eat:loaded-beef-omelet",
+   "title": "Loaded Beef Omelet",
+   "ingredients": [
+    {
+     "raw": "3 eggs",
+     "item": "eggs",
+     "quantity": 3,
+     "quantity_value": 3,
+     "unit": "egg",
+     "sourced_name": "eggs (large)",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "About 5 oz cooked ground beef",
+     "item": "ground beef 80/20",
+     "quantity": 5,
+     "quantity_value": 5,
+     "unit": "oz",
+     "sourced_name": "ground beef 80/20",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "1 Nathan's hot dog",
+     "item": "Nathan's hot dog",
+     "quantity": 42,
+     "quantity_value": 42,
+     "unit": "g",
+     "sourced_name": "hot dogs (Nathan's skinless beef)",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "About 2 oz shredded cheese",
+     "item": "shredded cheese",
+     "quantity": 2,
+     "quantity_value": 2,
+     "unit": "oz",
+     "sourced_name": "mexican blend",
+     "sourced_match": "exact",
+     "estimated": true,
+     "reason": "generic shredded cheese"
+    },
+    {
+     "raw": "1 tbsp sour cream",
+     "item": "sour cream",
+     "quantity": 1,
+     "quantity_value": 1,
+     "unit": "tbsp",
+     "sourced_name": "sour cream",
+     "sourced_match": "exact"
+    }
+   ],
+   "instructions": [
+    "Warm the beef and sliced hot dog.",
+    "Whisk the eggs and pour into a buttered skillet; when set, add the beef, hot dog and cheese and fold.",
+    "Top with sour cream."
+   ],
+   "instructionsSource": "written from the plate page ('What's on the Plate'); the book prints no steps for plates",
+   "batchYield": {
+    "amount": 1,
+    "unit": "plate"
+   },
+   "yieldNote": "1 plate",
+   "preset": {
+    "baseUid": "girl_come_eat:loaded-beef-omelet",
+    "baseAmount": 1,
+    "baseUnit": "plate",
+    "toppings": "KEEP_ONLY_OPTIONAL (see note)"
+   },
+   "bookNutrition": "~960 cal · P ~58g · F ~77g · C ~4g · ~$3.70"
+  },
+  {
+   "uid": "girl_come_eat:salmon-butter-bliss",
+   "title": "Salmon Butter Bliss",
+   "ingredients": [
+    {
+     "raw": "About 7 oz wild-caught salmon fillet",
+     "item": "salmon",
+     "quantity": 7,
+     "quantity_value": 7,
+     "unit": "oz",
+     "sourced_name": "salmon",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "4 slices thick-cut bacon",
+     "item": "bacon, thick-cut",
+     "quantity": 4.5,
+     "quantity_value": 4.5,
+     "unit": "oz",
+     "sourced_name": "bacon",
+     "sourced_match": "exact",
+     "estimated": true,
+     "reason": "thick-cut bacon slice ~32 g raw (regular slice is 24 g in convert.ts); 4 thick = 4.5 oz"
+    },
+    {
+     "raw": "3 tbsp butter",
+     "item": "butter",
+     "quantity": 3,
+     "quantity_value": 3,
+     "unit": "tbsp",
+     "sourced_name": "butter",
+     "sourced_match": "exact"
+    }
+   ],
+   "instructions": [
+    "Cook the bacon.",
+    "Pan-sear the salmon in 1 tbsp butter (or bacon fat) until it flakes.",
+    "Finish with the remaining butter melted over the top."
+   ],
+   "instructionsSource": "written from the plate page ('What's on the Plate'); the book prints no steps for plates",
+   "batchYield": {
+    "amount": 1,
+    "unit": "plate"
+   },
+   "yieldNote": "1 plate",
+   "preset": {
+    "baseUid": "girl_come_eat:salmon-butter-bliss",
+    "baseAmount": 1,
+    "baseUnit": "plate",
+    "toppings": "KEEP_ONLY_OPTIONAL (see note)"
+   },
+   "bookNutrition": "~930 cal · P ~57g · F ~76g · C 0g · ~$6.05"
+  },
+  {
+   "uid": "girl_come_eat:savory-steak-bites",
+   "title": "Savory Steak Bites",
+   "ingredients": [
+    {
+     "raw": "About 7 oz steak bites",
+     "item": "chuck steak",
+     "quantity": 7,
+     "quantity_value": 7,
+     "unit": "oz",
+     "sourced_name": "chuck roast",
+     "sourced_match": "exact",
+     "estimated": true,
+     "reason": "Book says steak bites; chuck (no 'chuck steak' row)"
+    },
+    {
+     "raw": "Butter",
+     "item": "butter",
+     "quantity": 3,
+     "quantity_value": 3,
+     "unit": "tbsp",
+     "sourced_name": "butter",
+     "sourced_match": "exact",
+     "estimated": true,
+     "reason": "Unquantified; 3 tbsp brings chuck bites to the book ~710 cal"
+    },
+    {
+     "raw": "Salt",
+     "item": "salt",
+     "quantity": 0.25,
+     "quantity_value": 0.25,
+     "unit": "tsp",
+     "sourced_name": "salt",
+     "sourced_match": "exact",
+     "toTaste": true
+    },
+    {
+     "raw": "Garlic powder",
+     "item": "garlic powder",
+     "quantity": 0.25,
+     "quantity_value": 0.25,
+     "unit": "tsp",
+     "sourced_name": "garlic powder",
+     "sourced_match": "exact",
+     "estimated": true,
+     "reason": "seasoning sprinkle"
+    }
+   ],
+   "instructions": [
+    "Cut the steak into bite-size cubes and pat dry.",
+    "Sear in a hot skillet in batches, then toss with the butter, salt and garlic powder."
+   ],
+   "instructionsSource": "written from the plate page ('What's on the Plate'); the book prints no steps for plates",
+   "batchYield": {
+    "amount": 1,
+    "unit": "plate"
+   },
+   "yieldNote": "1 plate",
+   "preset": {
+    "baseUid": "girl_come_eat:savory-steak-bites",
+    "baseAmount": 1,
+    "baseUnit": "plate",
+    "toppings": "KEEP_ONLY_OPTIONAL (see note)"
+   },
+   "bookNutrition": "~710 cal · P ~56g · F ~48g · C ~1g · ~$5.60"
+  },
+  {
+   "uid": "girl_come_eat:cheesy-pizza-chips",
+   "title": "Cheesy Pizza Chips",
+   "ingredients": [
+    {
+     "raw": "4 slices Havarti",
+     "item": "havarti",
+     "quantity": 4,
+     "quantity_value": 4,
+     "unit": "slice",
+     "sourced_name": "havarti",
+     "sourced_match": "exact"
+    },
+    {
+     "raw": "Pepperoni slices",
+     "item": "pepperoni",
+     "quantity": 1,
+     "quantity_value": 1,
+     "unit": "oz",
+     "sourced_name": "pepperoni",
+     "sourced_match": "exact",
+     "estimated": true,
+     "reason": "~14 slices; was '1 serving' which the converter reads as ONE 2 g slice (10 cal)"
+    }
+   ],
+   "instructions": [
+    "Heat oven to 400°F and line a sheet pan with parchment.",
+    "Cut each Havarti slice into quarters, top each with a pepperoni slice.",
+    "Bake 6-8 minutes until golden and crisp; cool 2 minutes to firm up."
+   ],
+   "instructionsSource": "written from the plate page ('What's on the Plate'); the book prints no steps for plates",
+   "batchYield": {
+    "amount": 1,
+    "unit": "plate"
+   },
+   "yieldNote": "1 plate",
+   "preset": {
+    "baseUid": "girl_come_eat:cheesy-pizza-chips",
+    "baseAmount": 1,
+    "baseUnit": "plate",
+    "toppings": "KEEP_ONLY_OPTIONAL (see note)"
+   },
+   "bookNutrition": "cost only in book: ~$2.00 (no macros printed)"
+  }
+ ]
+}

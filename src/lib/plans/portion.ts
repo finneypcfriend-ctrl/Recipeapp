@@ -66,3 +66,19 @@ export function shareOfYield(amount: number, unit: string, yieldAmount: number |
   if (converted == null) return null;
   return converted / yieldAmount;
 }
+
+/** A missing yield is one whole batch, never a silent zero. */
+export function fallbackPortion(share: number | null): { portion: number; portionUnknown: boolean } {
+  if (share == null || !Number.isFinite(share)) return { portion: 1, portionUnknown: true };
+  return { portion: share, portionUnknown: false };
+}
+
+const COUNTABLE = new Set(["piece", "slice", "bun", "chaffle", "waffle", "bomb", "egg", "shell", "serving", "plate"]);
+
+/** Round a summed batch share up to the next 1/2, or 1/4 when the amount is under one measured pot. */
+export function roundBatchNeed(sum: number, unit: string | null | undefined): number {
+  if (!(sum > 0)) return 0;
+  const kind = canonUnit(unit).replace(/s$/, "");
+  const step = COUNTABLE.has(kind) || sum > 1 ? 2 : 4;
+  return Math.ceil(sum * step - 1e-9) / step;
+}

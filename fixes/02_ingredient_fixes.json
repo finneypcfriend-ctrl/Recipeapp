@@ -1,0 +1,788 @@
+{
+ "_about": "Ingredient-line edits for girl_come_eat component recipes in public/all_recipes.json. Match on ingredient.raw (exact, or prefix when the raw ends with '...'). op=update merges 'set' into the line; remove deletes it; insert adds 'line' after 'afterRaw'. 'toTaste' is a NEW optional flag (code change in prompt).",
+ "ops": [
+  {
+   "uid": "girl_come_eat:blue-cheese-dressing",
+   "op": "remove",
+   "matchRaw": "6 ounces browned ground beef",
+   "reason": "Leaked from Butter Burger Bowl during import (adds ~570 cal of beef/parm/butter to a dressing)"
+  },
+  {
+   "uid": "girl_come_eat:blue-cheese-dressing",
+   "op": "remove",
+   "matchRaw": "Freshly grated Parmesan cheese",
+   "reason": "Leaked from Butter Burger Bowl during import (adds ~570 cal of beef/parm/butter to a dressing)"
+  },
+  {
+   "uid": "girl_come_eat:blue-cheese-dressing",
+   "op": "remove",
+   "matchRaw": "2 tablespoons butter",
+   "reason": "Leaked from Butter Burger Bowl during import (adds ~570 cal of beef/parm/butter to a dressing)"
+  },
+  {
+   "uid": "girl_come_eat:chocolate-fat-bombs",
+   "op": "remove",
+   "matchRaw": "6 ounces browned ground beef",
+   "reason": "Leaked from Butter Burger Bowl during import (adds ~570 cal of beef/parm/butter to a dressing)"
+  },
+  {
+   "uid": "girl_come_eat:chocolate-fat-bombs",
+   "op": "remove",
+   "matchRaw": "Freshly grated Parmesan cheese",
+   "reason": "Leaked from Butter Burger Bowl during import (adds ~570 cal of beef/parm/butter to a dressing)"
+  },
+  {
+   "uid": "girl_come_eat:chocolate-fat-bombs",
+   "op": "remove",
+   "matchRaw": "2 tablespoons butter",
+   "reason": "Leaked from Butter Burger Bowl during import (adds ~570 cal of beef/parm/butter to a dressing)"
+  },
+  {
+   "uid": "girl_come_eat:cheese-chips",
+   "op": "update",
+   "matchRaw": "Sliced or shredded cheese of your choice",
+   "set": {
+    "quantity": 2,
+    "quantity_value": 2,
+    "unit": "oz",
+    "sourced_name": "cheddar",
+    "sourced_match": "closest"
+   },
+   "estimated": true,
+   "reason": "Book unquantified; 2 oz = 1 serving (see yields)"
+  },
+  {
+   "uid": "girl_come_eat:hard-boiled-eggs",
+   "op": "update",
+   "matchRaw": "Eggs",
+   "set": {
+    "quantity": 6,
+    "quantity_value": 6,
+    "unit": "egg"
+   },
+   "estimated": true,
+   "reason": "Defines the 6-egg batch"
+  },
+  {
+   "uid": "girl_come_eat:hard-boiled-eggs",
+   "op": "update",
+   "matchRaw": "Ice",
+   "set": {
+    "sourced_name": null,
+    "sourced_match": null,
+    "pantry": "equipment"
+   },
+   "estimated": false,
+   "reason": "Ice bath is not food"
+  },
+  {
+   "uid": "girl_come_eat:smoked-paprika-ghee-bombs",
+   "op": "update",
+   "matchRaw": "Prepared Ghee",
+   "set": {
+    "quantity": 0.5,
+    "quantity_value": 0.5,
+    "unit": "cup",
+    "sourced_name": null,
+    "sourced_recipe": "girl_come_eat:ghee"
+   },
+   "estimated": true,
+   "reason": "Book: no amount; 1/2 cup -> 8 bombs. It's her Ghee recipe"
+  },
+  {
+   "uid": "girl_come_eat:smoked-paprika-ghee-bombs",
+   "op": "update",
+   "matchRaw": "Your favorite seasonings or sweeteners",
+   "set": {
+    "raw": "1 tsp smoked paprika",
+    "item": "smoked paprika",
+    "quantity": 1,
+    "quantity_value": 1,
+    "unit": "tsp",
+    "sourced_name": "smoked paprika",
+    "sourced_match": "exact"
+   },
+   "estimated": true,
+   "reason": "Recipe is SMOKED PAPRIKA bombs; was linked to allulose"
+  },
+  {
+   "uid": "girl_come_eat:golden-grid-waffles",
+   "op": "update",
+   "matchRaw": "Monk fruit sweetener,",
+   "set": {
+    "quantity": 1,
+    "quantity_value": 1,
+    "unit": "tsp",
+    "optional": true
+   },
+   "estimated": true,
+   "reason": "Optional sweet version; 1 tsp"
+  },
+  {
+   "uid": "girl_come_eat:steakhouse-tacos",
+   "op": "update",
+   "matchRaw": "2 Cheesy Taco Shells",
+   "set": {
+    "unit": "shell"
+   },
+   "estimated": false,
+   "reason": "Unit needed for batch share"
+  },
+  {
+   "uid": "girl_come_eat:steakhouse-tacos",
+   "op": "update",
+   "matchRaw": "About 1 teaspoon Taco Seasoning",
+   "set": {
+    "quantity": 1,
+    "quantity_value": 1,
+    "unit": "tsp",
+    "sourced_recipe": "girl_come_eat:magic-taco-dust"
+   },
+   "estimated": false,
+   "reason": "Her taco seasoning is Magic Taco Dust (page links it)"
+  },
+  {
+   "uid": "girl_come_eat:steakhouse-tacos",
+   "op": "update",
+   "matchRaw": "Blue Cheese Dressing",
+   "set": {
+    "quantity": 2,
+    "quantity_value": 2,
+    "unit": "tbsp",
+    "sourced_name": null,
+    "sourced_recipe": "girl_come_eat:blue-cheese-dressing"
+   },
+   "estimated": true,
+   "reason": "Her recipe, not the library dressing; 2 tbsp drizzle for 2 tacos"
+  },
+  {
+   "uid": "girl_come_eat:steakhouse-tacos",
+   "op": "insert",
+   "afterRaw": "2 Cheesy Taco Shells",
+   "line": {
+    "raw": "Approximately ½ cup cooked meat of your choice",
+    "item": "cooked meat",
+    "quantity": 3,
+    "quantity_value": 3,
+    "unit": "oz",
+    "sourced_recipe": "girl_come_eat:savory-roast"
+   },
+   "estimated": true,
+   "reason": "Line dropped on import (book p.114). 1/2 cup chopped cooked meat ~3 oz; Savory Roast page says 'Make Steakhouse Tacos'"
+  },
+  {
+   "uid": "girl_come_eat:holiday-turkey",
+   "op": "update",
+   "matchRaw": "1 whole turkey, fully thawed",
+   "set": {
+    "quantity": 9.2,
+    "quantity_value": 9.2,
+    "unit": "lb",
+    "sourced_name": "whole turkey (Butterball, edible portion)",
+    "sourced_match": "closest"
+   },
+   "estimated": true,
+   "reason": "~13.5 lb bird x 68% edible = 9.2 lb (new library row)"
+  },
+  {
+   "uid": "girl_come_eat:turkey-gravy",
+   "op": "update",
+   "matchRaw": "1 cup turkey drippings (including broth)",
+   "set": {
+    "sourced_name": "chicken broth",
+    "sourced_match": "closest"
+   },
+   "estimated": true,
+   "reason": "Drippings are mostly broth; no library row for drippings"
+  },
+  {
+   "uid": "girl_come_eat:queen-s-gravy",
+   "op": "update",
+   "matchRaw": "1 cup roast drippings (including broth)",
+   "set": {
+    "sourced_recipe": null,
+    "sourced_name": "bone broth",
+    "sourced_match": "closest"
+   },
+   "estimated": true,
+   "reason": "Was linked to the Savory Roast RECIPE, so 1 cup of gravy pulled in a share of the roast's meat macros/groceries. Drippings ~ broth"
+  },
+  {
+   "uid": "girl_come_eat:savory-roast",
+   "op": "update",
+   "matchRaw": "1 roast (this one is about 3-3½ pounds)",
+   "set": {
+    "quantity": 3.25,
+    "quantity_value": 3.25,
+    "unit": "lb",
+    "sourced_name": "chuck roast",
+    "sourced_match": "exact"
+   },
+   "estimated": true,
+   "reason": "Book: chuck roast 3-3.5 lb (cost line says Chuck Roast)"
+  },
+  {
+   "uid": "girl_come_eat:savory-roast",
+   "op": "update",
+   "matchRaw": "Chicken broth (enough to come to the top of the roast)",
+   "set": {
+    "quantity": 1.5,
+    "quantity_value": 1.5,
+    "unit": "cup"
+   },
+   "estimated": true,
+   "reason": "Book cost ~$0.50 of broth at GV $1.50/4 cups -> ~1.5 cups"
+  },
+  {
+   "uid": "girl_come_eat:savory-roast",
+   "op": "update",
+   "matchRaw": "1 tablespoon Better Than Bouillon (optional but highly recommended)",
+   "set": {
+    "sourced_name": "beef base",
+    "sourced_match": "closest",
+    "optional": true
+   },
+   "estimated": false,
+   "reason": "Library has 'beef base'"
+  },
+  {
+   "uid": "girl_come_eat:egg-hug-ramen-soup",
+   "op": "update",
+   "matchRaw": "1 teaspoon Better Than Bouillon (optional but highly recommended)",
+   "set": {
+    "sourced_name": "beef base",
+    "sourced_match": "closest",
+    "optional": true
+   },
+   "estimated": false,
+   "reason": "Ramen uses ground beef; library 'beef base'"
+  },
+  {
+   "uid": "girl_come_eat:egg-hug-ramen-soup",
+   "op": "update",
+   "matchRaw": "Crushed pork rinds,",
+   "set": {
+    "quantity": 0.5,
+    "quantity_value": 0.5,
+    "unit": "oz",
+    "optional": true
+   },
+   "estimated": true,
+   "reason": "Garnish handful = 1/2 oz (one library serving)"
+  },
+  {
+   "uid": "girl_come_eat:golden-chicken-crisps",
+   "op": "update",
+   "matchRaw": "Everything bagel seasoning,",
+   "set": {
+    "quantity": 0.5,
+    "quantity_value": 0.5,
+    "unit": "tsp",
+    "sourced_name": "everything bagel seasoning",
+    "sourced_match": "exact",
+    "optional": true
+   },
+   "estimated": true,
+   "reason": "New library row"
+  },
+  {
+   "uid": "girl_come_eat:egg-white-crispy-chips",
+   "op": "update",
+   "matchRaw": "Everything But the Bagel seasoning or your favorite seasoning (optiona",
+   "set": {
+    "quantity": 0.5,
+    "quantity_value": 0.5,
+    "unit": "tsp",
+    "sourced_name": "everything bagel seasoning",
+    "sourced_match": "exact",
+    "optional": true
+   },
+   "estimated": true,
+   "reason": "Was linked to sesame seed; matchRaw is a prefix"
+  },
+  {
+   "uid": "girl_come_eat:no-bake-mini-cheesecakes",
+   "op": "update",
+   "matchRaw": "Carnivore Granola, for the crust",
+   "set": {
+    "quantity": 2,
+    "quantity_value": 2,
+    "unit": "tbsp",
+    "sourced_recipe": "girl_come_eat:carnivore-granola"
+   },
+   "estimated": true,
+   "reason": "Her recipe; 1 tbsp crust per mini cheesecake x 2"
+  },
+  {
+   "uid": "girl_come_eat:queen-s-gravy-roast-melt",
+   "op": "update",
+   "matchRaw": "Butter for toasting",
+   "set": {
+    "quantity": 1,
+    "quantity_value": 1,
+    "unit": "tbsp"
+   },
+   "estimated": true,
+   "reason": "Toasting a split bun"
+  },
+  {
+   "uid": "girl_come_eat:pumpkin-fluff-pie",
+   "op": "update",
+   "matchRaw": "Whipped cream, for topping",
+   "set": {
+    "quantity": 2,
+    "quantity_value": 2,
+    "unit": "tbsp",
+    "optional": true
+   },
+   "estimated": true,
+   "reason": "2 tbsp heavy cream whipped (~1/4 cup) per 2 pies"
+  },
+  {
+   "uid": "girl_come_eat:pizza-balls",
+   "op": "update",
+   "matchRaw": "About 80g (¾-1 cup) shredded mozzarella",
+   "set": {
+    "quantity": 80,
+    "quantity_value": 80,
+    "unit": "g"
+   },
+   "estimated": false,
+   "reason": "Book gives 80 g"
+  },
+  {
+   "uid": "girl_come_eat:beef-raviolis",
+   "op": "update",
+   "matchRaw": "Up to ¼ cup cooked ground beef",
+   "set": {
+    "quantity": 1.5,
+    "quantity_value": 1.5,
+    "unit": "oz"
+   },
+   "estimated": true,
+   "reason": "1/4 cup cooked crumbles ~1.5 oz"
+  },
+  {
+   "uid": "girl_come_eat:cinnamon-roll-ups",
+   "op": "update",
+   "matchRaw": "Cinnamon, to taste (start with 1 tsp)",
+   "set": {
+    "quantity": 1,
+    "quantity_value": 1,
+    "unit": "tsp"
+   },
+   "estimated": false,
+   "reason": "Book: start with 1 tsp"
+  },
+  {
+   "uid": "girl_come_eat:bacon-garlic-green-beans",
+   "op": "update",
+   "matchRaw": "🫛 1 lb fresh green beans OR 1 can (14.5-15 oz) green beans, drained",
+   "set": {
+    "quantity": 1,
+    "quantity_value": 1,
+    "unit": "lb"
+   },
+   "estimated": false,
+   "reason": "Book: 1 lb fresh"
+  },
+  {
+   "uid": "girl_come_eat:chocolate-fat-bombs",
+   "op": "update",
+   "matchRaw": "Optional: A few drops of vanilla extract",
+   "set": {
+    "quantity": 0.25,
+    "quantity_value": 0.25,
+    "unit": "tsp",
+    "optional": true
+   },
+   "estimated": true,
+   "reason": "'a few drops' ~1/4 tsp"
+  },
+  {
+   "uid": "girl_come_eat:holly-s-apple-pie-fat-bombs",
+   "op": "update",
+   "matchRaw": "A sprinkle of crystallized lemon",
+   "set": {
+    "quantity": 0.5,
+    "quantity_value": 0.5,
+    "unit": "tsp",
+    "sourced_name": "lemon juice",
+    "sourced_match": "closest",
+    "optional": true
+   },
+   "estimated": true,
+   "reason": "True Lemon-style crystals ~0 cal; no library row"
+  },
+  {
+   "uid": "girl_come_eat:bacon-cheeseburger-soup",
+   "op": "update",
+   "matchRaw": "Salt",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:bacon-cheeseburger-soup",
+   "op": "update",
+   "matchRaw": "Onion powder (optional)",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:bacon-cheeseburger-soup",
+   "op": "update",
+   "matchRaw": "Black pepper (optional)",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:chicken-bacon-alfredo-soup",
+   "op": "update",
+   "matchRaw": "Salt, to taste",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:chicken-bacon-alfredo-soup",
+   "op": "update",
+   "matchRaw": "Garlic powder (optional)",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:chicken-bacon-alfredo-soup",
+   "op": "update",
+   "matchRaw": "Black pepper (optional)",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:crustless-quiche",
+   "op": "update",
+   "matchRaw": "Salt and pepper to taste",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:deviled-eggs",
+   "op": "update",
+   "matchRaw": "Mustard, to taste",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:deviled-eggs",
+   "op": "update",
+   "matchRaw": "Salt, to taste",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:easy-chicken-and-egg-salad",
+   "op": "update",
+   "matchRaw": "Salt and pepper",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:egg-hug-ramen-soup",
+   "op": "update",
+   "matchRaw": "Salt, to taste (if needed)",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:egg-white-crispy-chips",
+   "op": "update",
+   "matchRaw": "Salt",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:queen-s-gravy",
+   "op": "update",
+   "matchRaw": "Salt, if needed",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:holiday-turkey",
+   "op": "update",
+   "matchRaw": "Salt, if desired",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:turkey-gravy",
+   "op": "update",
+   "matchRaw": "Salt, if needed",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:queen-s-white-sauce",
+   "op": "update",
+   "matchRaw": "Salt, to taste",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:queen-s-white-sauce",
+   "op": "update",
+   "matchRaw": "Black pepper, to taste (optional)",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:savory-roast",
+   "op": "update",
+   "matchRaw": "Salt and pepper (if desired)",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:toasty-parmesan-clouds",
+   "op": "update",
+   "matchRaw": "Garlic powder, optional",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:toasty-parmesan-clouds",
+   "op": "update",
+   "matchRaw": "Onion powder, optional",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:toasty-parmesan-clouds",
+   "op": "update",
+   "matchRaw": "Smoked paprika, optional",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:toasty-parmesan-clouds",
+   "op": "update",
+   "matchRaw": "Italian seasoning, optional",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:carnivore-holiday-stuffing",
+   "op": "update",
+   "matchRaw": "Poultry seasoning, to taste",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:carnivore-holiday-stuffing",
+   "op": "update",
+   "matchRaw": "Garlic powder, to taste",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:carnivore-holiday-stuffing",
+   "op": "update",
+   "matchRaw": "Onion powder, to taste",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:carnivore-holiday-stuffing",
+   "op": "update",
+   "matchRaw": "Tiny pinch of crushed celery seed (or celery salt)",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:blue-cheese-dressing",
+   "op": "update",
+   "matchRaw": "Salt to taste",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:dreamy-ranch-dressing",
+   "op": "update",
+   "matchRaw": "Salt to taste",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:garlic-butter-base",
+   "op": "update",
+   "matchRaw": "Salt, to taste (optional)",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:garlic-butter-base",
+   "op": "update",
+   "matchRaw": "Dried parsley (optional)",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:naomi-s-canned-chicken-chaffles",
+   "op": "update",
+   "matchRaw": "Butter or cooking spray for greasing",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:carnivore-loaf",
+   "op": "update",
+   "matchRaw": "Butter or other fat for greasing",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:bacon-and-smoked-gouda-egg-bites",
+   "op": "update",
+   "matchRaw": "Butter or cooking spray for greasing",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:chicken-pasta",
+   "op": "update",
+   "matchRaw": "Water for boiling",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:jammy-eggs",
+   "op": "update",
+   "matchRaw": "Water for boiling",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:jammy-eggs",
+   "op": "update",
+   "matchRaw": "Plenty of ice and cold water",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  },
+  {
+   "uid": "girl_come_eat:crispy-steak-fingers",
+   "op": "update",
+   "matchRaw": "🫙 Tallow or ghee, optional for deep-frying",
+   "set": {
+    "toTaste": true
+   },
+   "estimated": false,
+   "reason": "Seasoning/greasing/frying medium - negligible or not eaten; flag so macro math doesn't call the recipe 'partial'"
+  }
+ ]
+}

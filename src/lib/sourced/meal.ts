@@ -4,6 +4,7 @@ import { recipeMediaSrc } from "@/lib/recipes/engine";
 import { formatAmount, formatTsp, parseAmount } from "@/lib/recipes/amount";
 import { stepGroups } from "@/lib/recipes/present";
 import type { EstimatedIngredient, IngredientObj, Recipe } from "@/lib/recipes/types";
+import { recipeWithoutSwaps } from "@/lib/plans/gce";
 import { shareOfYield } from "@/lib/plans/portion";
 import { amountFromText, libraryServings, snapSpiceTsp, spoonGrams, spoonLabel } from "./convert";
 import { addMacros, emptyMacros, getIngredient, macrosForServings, scaleMacros, type Macros } from "./index";
@@ -135,7 +136,7 @@ export function mealScale(meal: { portion?: number; fitScale?: number; lines?: r
 }
 
 export function planMealMath(
-  meal: { recipeUid: string; title?: string; portion?: number; fitScale?: number; meatTrim?: number; sideName?: string; sideServings?: number; carbItem?: string; carbScale?: number; tweaks?: IngredientScale[]; lines?: Array<{ quantity: string; unit: string; name: string }>; toppings?: Array<{ label: string; amount: number; unit: string; libraryName?: string; recipeUid?: string; batchId?: string }>; plate?: { beefName: string; beef: number; extras: Array<{ name: string; servings: number }>; rows: Array<{ lines: Array<{ name: string; servings: number }> }> } },
+  meal: { recipeUid: string; title?: string; portion?: number; fitScale?: number; meatTrim?: number; sideName?: string; sideServings?: number; carbItem?: string; carbScale?: number; tweaks?: IngredientScale[]; lines?: Array<{ quantity: string; unit: string; name: string }>; swappedOut?: string[]; toppings?: Array<{ label: string; amount: number; unit: string; libraryName?: string; recipeUid?: string; batchId?: string }>; plate?: { beefName: string; beef: number; extras: Array<{ name: string; servings: number }>; rows: Array<{ lines: Array<{ name: string; servings: number }> }> } },
   catalog: ReadonlyMap<string, Recipe>,
   beef?: BeefChoice,
   batches?: readonly PlanBatch[],
@@ -154,7 +155,7 @@ export function planMealMath(
     if (stored && meal.portion === 0) {
       partial = true;
     } else if (stored) {
-      const basis = meal.lines?.length ? recipeFromLines(stored, meal.lines) : stored;
+      const basis = recipeWithoutSwaps(meal.lines?.length ? recipeFromLines(stored, meal.lines) : stored, meal.swappedOut);
       const math = scaledMealMacros(basis, catalog, mealScale(meal), meal.meatTrim ?? 1, meal.carbItem, meal.carbScale, meal.tweaks);
       macros = addMacros(macros, math.macros);
       partial = math.partial;
@@ -746,7 +747,16 @@ function trimGoal(value: number): string {
   return Number.isInteger(value) ? String(value) : String(Math.round(value * 10) / 10);
 }
 
+function skippedLine(line: Line): boolean {
+  return typeof line !== "string" && (line.optional === true || line.toTaste === true);
+}
+
 function linesOf(recipe: Recipe): Line[] {
+  const lines = listedLines(recipe).filter((line) => !skippedLine(line));
+  return lines;
+}
+
+function listedLines(recipe: Recipe): Line[] {
   if (Array.isArray(recipe.ingredient_sections) && recipe.ingredient_sections.some((section) => section.items?.length)) {
     return recipe.ingredient_sections.flatMap((section) => section.items ?? []);
   }
