@@ -3,7 +3,7 @@ import { UserProfiles } from "@/components/plans/profiles";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useHouseholdEmail } from "@/components/plans/account";
 import { Planner, describeAdd } from "@/components/plans/planner";
-import { noteFavoritesReady, notePlateIngredientsReady, noteVersionsReady, publishFavorites, publishRecipeVersions, setLocalFavoriteSource, setLocalPlateIngredientSource, setLocalVersionSource, signOutHousehold, startHouseholdSync, watchFavorites, watchPlans, watchPlateIngredients, watchRecipeVersions } from "@/lib/cloud/sync";
+import { noteFavoritesReady, noteFoodTagsReady, notePlateIngredientsReady, noteRestockReady, noteSupplementIngredientsReady, noteVersionsReady, publishFavorites, publishRecipeVersions, setLocalFavoriteSource, setLocalFoodSource, setLocalPlateIngredientSource, setLocalRestockSource, setLocalSupplementSource, setLocalVersionSource, signOutHousehold, startHouseholdSync, watchFavorites, watchFoodTags, watchPlans, watchPlateIngredients, watchRecipeVersions, watchRestockIngredients, watchSupplementIngredients } from "@/lib/cloud/sync";
 import { RecipeArt } from "@/components/recipes/art";
 import { RecipeDetail } from "@/components/recipes/detail";
 import { rememberReturn, takeReturn } from "@/components/recipes/toppings";
@@ -11,6 +11,8 @@ import { FiltersBody } from "@/components/recipes/filters";
 import { CatalogFilterChips } from "@/components/recipes/filter-chips";
 import { IngredientLibrary, RecipeLibrary } from "@/components/recipes/library";
 import { applyAccountPlateIngredients, plateIngredientNames } from "@/components/plans/plate";
+import { applyAccountFoodTags, applyAccountRestock, loadFoodTags, restockNames, supplementNames } from "@/lib/sourced/tags";
+import { applyAccountSupplements, ensureSupplementTags } from "@/lib/plans/supplements";
 import { Sheet } from "@/components/recipes/sheet";
 import { addGroupsOnDays, addMeal, addPeopleOnDays, applyPlanDefaults, copyDaysOnto, copyIntoPlan, copyMealToChips, copyPersonDays, dropDaySeat, formatDay, goalForPlanPerson, goalTargets, mealPerson, newPlanId, parsePlanHash, planFromCopy, planHash, removeMeal, setPlanDates, setPlanRange, swapPlanDays, twoPeople, type BeefChoice, type ChipTarget, type DayCopyTarget, type DaySplit, type GoalTargets, type MealPlan, type MealTopping, type PlanBatch, type PlanPerson, type PlanRoute, type PlannedMeal, type SnackDraw } from "@/lib/plans/model";
 import { definedBatchServings } from "@/lib/plans/batch-yield";
@@ -760,6 +762,9 @@ export function RecipeApp() {
       }
       noteVersionsReady();
       notePlateIngredientsReady();
+      noteRestockReady();
+      noteFoodTagsReady();
+      noteSupplementIngredientsReady();
     } catch (err) {
       const message = err instanceof Error ? err.message : "Could not read that file.";
       if (indexRef.current.length) {
@@ -901,6 +906,12 @@ export function RecipeApp() {
       return recipes.filter((recipe) => isVersionRecipe(recipe));
     });
     setLocalPlateIngredientSource(() => plateIngredientNames());
+    setLocalRestockSource(() => [...new Set([...restockNames(), ...plateIngredientNames()])]);
+    setLocalFoodSource(() => loadFoodTags());
+    setLocalSupplementSource(() => {
+      ensureSupplementTags();
+      return supplementNames();
+    });
     startHouseholdSync();
     const stopPlans = watchPlans((loaded) => {
       plansRef.current = loaded;
@@ -918,11 +929,23 @@ export function RecipeApp() {
     const stopPlateIngredients = watchPlateIngredients((names) => {
       applyAccountPlateIngredients(names);
     });
+    const stopRestock = watchRestockIngredients((names) => {
+      applyAccountRestock(names);
+    });
+    const stopFoodTags = watchFoodTags((tags) => {
+      applyAccountFoodTags(tags);
+    });
+    const stopSupplements = watchSupplementIngredients((names) => {
+      applyAccountSupplements(names);
+    });
     return () => {
       stopPlans();
       stopFavorites();
       stopVersions();
       stopPlateIngredients();
+      stopRestock();
+      stopFoodTags();
+      stopSupplements();
     };
   }, []);
 

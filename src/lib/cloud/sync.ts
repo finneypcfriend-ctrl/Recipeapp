@@ -8,6 +8,7 @@ import { loadLeftovers, saveLeftovers } from "@/lib/plans/leftovers";
 import { loadMeatStars, loadPlateTemplates, loadToppingStars, loadToppings, saveMeatStars, savePlateTemplates, saveToppingStars, saveToppings, type ToppingStars } from "@/lib/plans/toppings";
 import type { Recipe } from "@/lib/recipes/types";
 import { stampGrocerySources } from "@/lib/plans/grocery";
+import { applyAccountRestock, loadFoodTags, loadInPersonStores, restockNames, saveInPersonStores, setFoodPublisher, setRestockPublisher, setSupplementPublisher, supplementNames } from "@/lib/sourced/tags";
 import { readGroceryLists, readMacroLogs, readPersonGroups, readPlanDefaults, readPlans, readSavedMacroGoals, readSavedPeople, writeGroceryLists, writeMacroLogs, writePersonGroups, writePlanDefaults, writePlans, writeSavedMacroGoal, writeSavedMacroGoals, writeSavedPeople } from "@/lib/recipes/idb";
 
 const CONFIG = FIREBASE_WEB;
@@ -41,6 +42,19 @@ const plateIngredientListeners = new Set<(names: string[]) => void>();
 let plateIngredientWriteAt = 0;
 let plateIngredientUploadPending = false;
 let localPlateIngredientSource: () => string[] | null = () => null;
+let restockWriteAt = 0;
+let restockUploadPending = false;
+const restockListeners = new Set<(names: string[]) => void>();
+let localRestockSource: () => string[] = () => restockNames();
+const RESTOCK_REVISION = 2;
+let foodWriteAt = 0;
+let foodUploadPending = false;
+const foodListeners = new Set<(tags: Record<string, string>) => void>();
+let localFoodSource: () => Record<string, string> = () => loadFoodTags();
+let supplementWriteAt = 0;
+let supplementUploadPending = false;
+const supplementListeners = new Set<(names: string[]) => void>();
+let localSupplementSource: () => string[] = () => supplementNames();
 let cloudFavorites: string[] | null = null;
 let favoriteWriteAt = 0;
 let favoriteUploadPending = false;
@@ -133,6 +147,7 @@ async function localMemory() {
     meatStars: loadMeatStars(),
     toppingStars: loadToppingStars(),
     leftovers: loadLeftovers(),
+    inPersonStores: loadInPersonStores(),
   };
 }
 
@@ -173,6 +188,13 @@ async function applyRemote(data: RemoteRecord) {
     if (Array.isArray(data.meatStars)) saveMeatStars(data.meatStars.filter((name): name is string => typeof name === "string"));
     if (Array.isArray(data.toppingStars)) saveToppingStars(data.toppingStars.filter(isToppingStars));
     if (Array.isArray(data.leftovers)) saveLeftovers(data.leftovers as PlanBatch[]);
+    if (data.inPersonStores && typeof data.inPersonStores === "object" && !Array.isArray(data.inPersonStores)) {
+      const stores: Record<string, string> = {};
+      for (const [name, value] of Object.entries(data.inPersonStores as Record<string, unknown>)) {
+        if (typeof value === "string" && value.trim()) stores[name] = value.trim();
+      }
+      saveInPersonStores(stores);
+    }
     if (Array.isArray(data.people)) await writeSavedPeople(data.people.filter((person): person is SavedPerson => !!person && typeof person === "object" && typeof (person as SavedPerson).id === "string" && typeof (person as SavedPerson).name === "string").map((person) => person.name.trim().toLowerCase() === "bethany" ? { ...person, name: "Beth" } : person));
     if (Array.isArray(data.peopleGroups)) await writePersonGroups(data.peopleGroups.filter((group): group is PersonGroup => !!group && typeof group === "object" && typeof (group as PersonGroup).id === "string" && typeof (group as PersonGroup).name === "string" && Array.isArray((group as PersonGroup).personIds)));
     if (data.planDefaults && typeof data.planDefaults === "object" && typeof (data.planDefaults as PlanDefaults).peopleOn === "boolean") await writePlanDefaults(data.planDefaults as PlanDefaults);
@@ -184,6 +206,15 @@ async function applyRemote(data: RemoteRecord) {
 export function startHouseholdSync() {
   if (started || typeof window === "undefined") return;
   started = true;
+  setRestockPublisher((names) => {
+    void publishRestockIngredients(names);
+  });
+  setFoodPublisher((tags) => {
+    void publishFoodTags(tags);
+  });
+  setSupplementPublisher((names) => {
+    void publishSupplementIngredients(names);
+  });
   setCloudSink((patch) => {
     if (Array.isArray(patch.plans) && patch.plans.length === 0) {
       const rest = { ...patch };
@@ -276,6 +307,24 @@ export function startHouseholdSync() {
             else plateIngredientUploadPending = true;
           }
           if (token !== generation) return;
+          const profileData = savedFavorites.data();
+          const savedPlate = Array.isArray(profileData?.plateIngredients) ? profileData.plateIngredients.filter((name): name is string => typeof name === "string") : [];
+          const savedRestock = Array.isArray(profileData?.restockIngredients) ? profileData.restockIngredients.filter((name): name is string => typeof name === "string") : null;
+          const localRestock = restockNames();
+          const account = savedRestock ?? [];
+          const pullPlate = profileData?.restockFromPlate !== 1;
+          const merged = [...new Set([...(pullPlate ? [...account, ...savedPlate] : account), ...localRestock])];
+          applyAccountRestock(merged, false);
+          if (!savedRestock || pullPlate || merged.length !== account.length || merged.some((name) => !account.includes(name))) {
+            await publishRestockIngredients(restockNames(), true);
+          }
+          if (!profileData?.foodTags || typeof profileData.foodTags !== "object" || Array.isArray(profileData.foodTags)) {
+            void publishFoodTags(localFoodSource());
+          }
+          if (!Array.isArray(profileData?.supplementIngredients)) {
+            void publishSupplementIngredients(localSupplementSource());
+          }
+          if (token !== generation) return;
           stopFavorites = onSnapshot(favoritesDoc, (snap) => {
             const data = snap.data();
             const versionsAt = typeof data?.versionsUpdatedAt === "number" ? data.versionsUpdatedAt : 0;
@@ -288,6 +337,27 @@ export function startHouseholdSync() {
               plateIngredientWriteAt = plateAt;
               const names = data.plateIngredients.filter((name): name is string => typeof name === "string");
               for (const listener of plateIngredientListeners) listener(names);
+            }
+            const restockAt = typeof data?.restockIngredientsUpdatedAt === "number" ? data.restockIngredientsUpdatedAt : 0;
+            if (Array.isArray(data?.restockIngredients) && restockAt !== restockWriteAt) {
+              restockWriteAt = restockAt;
+              const names = data.restockIngredients.filter((name): name is string => typeof name === "string");
+              for (const listener of restockListeners) listener(names);
+            }
+            const foodAt = typeof data?.foodTagsUpdatedAt === "number" ? data.foodTagsUpdatedAt : 0;
+            if (data?.foodTags && typeof data.foodTags === "object" && !Array.isArray(data.foodTags) && foodAt !== foodWriteAt) {
+              foodWriteAt = foodAt;
+              const tags: Record<string, string> = {};
+              for (const [name, value] of Object.entries(data.foodTags as Record<string, unknown>)) {
+                if (typeof value === "string" && value.trim()) tags[name] = value.trim();
+              }
+              for (const listener of foodListeners) listener(tags);
+            }
+            const supplementAt = typeof data?.supplementIngredientsUpdatedAt === "number" ? data.supplementIngredientsUpdatedAt : 0;
+            if (Array.isArray(data?.supplementIngredients) && supplementAt !== supplementWriteAt) {
+              supplementWriteAt = supplementAt;
+              const names = data.supplementIngredients.filter((name): name is string => typeof name === "string");
+              for (const listener of supplementListeners) listener(names);
             }
             const updatedAt = typeof data?.updatedAt === "number" ? data.updatedAt : 0;
             if (updatedAt && updatedAt === favoriteWriteAt) return;
@@ -436,6 +506,103 @@ export function notePlateIngredientsReady() {
   if (!local) return;
   plateIngredientUploadPending = false;
   void publishPlateIngredients(local);
+}
+
+export function watchRestockIngredients(listener: (names: string[]) => void) {
+  restockListeners.add(listener);
+  return () => {
+    restockListeners.delete(listener);
+  };
+}
+
+/** Used once, when this account has no Restock list yet. Pass the list that should be saved. */
+export function setLocalRestockSource(source: () => string[]) {
+  localRestockSource = source;
+}
+
+export async function publishRestockIngredients(names: string[], fromPlate = false) {
+  const ready = await client();
+  const user = ready?.auth.currentUser;
+  if (!ready || !user) {
+    restockUploadPending = true;
+    return;
+  }
+  const restockIngredientsUpdatedAt = Date.now();
+  const payload = { restockIngredients: names, restockIngredientsUpdatedAt, restockRevision: RESTOCK_REVISION, ...(fromPlate ? { restockFromPlate: 1 } : {}) };
+  const [{ setDoc }, ref] = await Promise.all([import("firebase/firestore"), profileRef(ready.db, user.uid)]);
+  await setDoc(ref, payload, { merge: true });
+  restockWriteAt = restockIngredientsUpdatedAt;
+  restockUploadPending = false;
+}
+
+export function noteRestockReady() {
+  if (!restockUploadPending) return;
+  restockUploadPending = false;
+  void publishRestockIngredients(restockNames());
+}
+
+export function setLocalFoodSource(source: () => Record<string, string>) {
+  localFoodSource = source;
+}
+
+export function watchFoodTags(listener: (tags: Record<string, string>) => void) {
+  foodListeners.add(listener);
+  return () => {
+    foodListeners.delete(listener);
+  };
+}
+
+export async function publishFoodTags(tags: Record<string, string>) {
+  const ready = await client();
+  const user = ready?.auth.currentUser;
+  if (!ready || !user) {
+    foodUploadPending = true;
+    return;
+  }
+  const foodTagsUpdatedAt = Date.now();
+  const payload = { foodTags: tags, foodTagsUpdatedAt };
+  const [{ setDoc }, ref] = await Promise.all([import("firebase/firestore"), profileRef(ready.db, user.uid)]);
+  await setDoc(ref, payload, { merge: true });
+  foodWriteAt = foodTagsUpdatedAt;
+  foodUploadPending = false;
+}
+
+export function noteFoodTagsReady() {
+  if (!foodUploadPending) return;
+  foodUploadPending = false;
+  void publishFoodTags(loadFoodTags());
+}
+
+export function setLocalSupplementSource(source: () => string[]) {
+  localSupplementSource = source;
+}
+
+export function watchSupplementIngredients(listener: (names: string[]) => void) {
+  supplementListeners.add(listener);
+  return () => {
+    supplementListeners.delete(listener);
+  };
+}
+
+export async function publishSupplementIngredients(names: string[]) {
+  const ready = await client();
+  const user = ready?.auth.currentUser;
+  if (!ready || !user) {
+    supplementUploadPending = true;
+    return;
+  }
+  const supplementIngredientsUpdatedAt = Date.now();
+  const payload = { supplementIngredients: names, supplementIngredientsUpdatedAt };
+  const [{ setDoc }, ref] = await Promise.all([import("firebase/firestore"), profileRef(ready.db, user.uid)]);
+  await setDoc(ref, payload, { merge: true });
+  supplementWriteAt = supplementIngredientsUpdatedAt;
+  supplementUploadPending = false;
+}
+
+export function noteSupplementIngredientsReady() {
+  if (!supplementUploadPending) return;
+  supplementUploadPending = false;
+  void publishSupplementIngredients(supplementNames());
 }
 
 export function noteFavoritesReady() {

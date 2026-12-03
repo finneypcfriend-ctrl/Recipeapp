@@ -28,8 +28,12 @@ const PANTRY_VERSION = "2026-11-16";
 const PANTRY_VERSION_KEY = "recipes.plate-pantry-version";
 const PLATE_KEEP_KEY = "recipes.plate-keep-2026-11-30";
 const PLATE_KEEP = ["pork rinds", "banana peppers (pickled)", "banana pepper rings (Vlasic)"];
+const PLATE_ADDED_KEY = "recipes.plate-added-2026-12-03";
+const PLATE_ADDED = ["broccoli (frozen)", "cauliflower (frozen)", "green beans (frozen)", "pork sausage (breakfast)", "Boursin garlic & herb"];
 const TACO_SAUCE_KEY = "recipes.plate-taco-sauce-2026-12-01";
 const TACO_SAUCES = ["taco sauce (Smash Kitchen mild)", "taco sauce (Smash Kitchen medium)"];
+const TACO_SEASONING_KEY = "recipes.plate-taco-seasoning-2026-12-03";
+const TACO_SEASONINGS = ["taco seasoning", "taco seasoning medium"];
 const GV_AMERICAN_KEY = "recipes.plate-gv-american";
 const GV_AMERICAN_NAME = "American cheese (Great Value)";
 const PLATE_STARTERS = ["BBQ sauce (G Hughes sugar free)", "American cheese (Kraft Singles)", "lettuce"];
@@ -1997,6 +2001,20 @@ function plateTitles(names: string[]): Map<string, string> {
   return titles;
 }
 
+function meatRank(name: string): number {
+  const text = name.toLowerCase();
+  if (/chicken|turkey|duck|cornish|\bwing\b|drumstick/.test(text)) return 2;
+  if (/pork|bacon|\bham\b|sausage|kielbasa|andouille|pepperoni|salami|prosciutto|hot dog|chorizo|\brind\b/.test(text)) return 1;
+  if (/beef|brisket|chuck|ribeye|steak|oxtail|picanha|short rib|hamburger|sirloin|tenderloin/.test(text)) return 0;
+  return 3;
+}
+
+function compareMeat(a: string, b: string): number {
+  const rank = meatRank(a) - meatRank(b);
+  if (rank !== 0) return rank;
+  return baseTitle(a).localeCompare(baseTitle(b));
+}
+
 function baseTitle(name: string): string {
   if (name === "American cheese (Kraft Singles)") return "Kraft cheese";
   return ingredientTitle(name);
@@ -2020,7 +2038,7 @@ export function groupPlateNames(names: string[]): Array<{ category: string; name
   return ordered.flatMap((category) => {
     const list = bags.get(category);
     if (!list?.length) return [];
-    return [{ category, names: list.slice().sort((a, b) => baseTitle(a).localeCompare(baseTitle(b))) }];
+    return [{ category, names: list.slice().sort(category === "Meat" ? compareMeat : (a, b) => baseTitle(a).localeCompare(baseTitle(b))) }];
   });
 }
 
@@ -2085,6 +2103,14 @@ function withPlateDefaults(names: string[]): string[] {
   if (localStorage.getItem(TACO_SAUCE_KEY) !== "1") {
     for (const name of TACO_SAUCES) next = addNamed(next, name);
     localStorage.setItem(TACO_SAUCE_KEY, "1");
+  }
+  if (localStorage.getItem(TACO_SEASONING_KEY) !== "1") {
+    for (const name of TACO_SEASONINGS) next = addNamed(next, name);
+    localStorage.setItem(TACO_SEASONING_KEY, "1");
+  }
+  if (localStorage.getItem(PLATE_ADDED_KEY) !== "1") {
+    for (const name of PLATE_ADDED) next = addNamed(next, name);
+    localStorage.setItem(PLATE_ADDED_KEY, "1");
   }
   return next;
 }

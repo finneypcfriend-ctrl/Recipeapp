@@ -2,9 +2,10 @@ import { ChevronDown } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AccountBar, useHouseholdEmail } from "@/components/plans/account";
 import { foodTag, groupPlateNames, plateIngredientNames, replacePlateIngredients, togglePlateIngredient, watchStoredPlateIngredients } from "@/components/plans/plate";
-import { USE_TAGS, foodChoices, isRestock, isSupplement, restockNames, seedRestock, setFoodTag, setRestock } from "@/lib/sourced/tags";
+import { USE_TAGS, foodChoices, inPersonStore, isRestock, isSupplement, restockNames, seedRestock, setFoodTag, setRestock } from "@/lib/sourced/tags";
 import { householdSupplementNames, tagSupplement } from "@/lib/plans/supplements";
 import { saveCustomIngredient, saveIngredientEdit, type IngredientEdit } from "@/lib/sourced/custom";
+import { rememberInPerson } from "@/lib/recipes/idb";
 import { formatAmount } from "@/lib/recipes/amount";
 import type { Recipe, SlimRecipe } from "@/lib/recipes/types";
 import { packageMeasure, parentBuy, parentPackage } from "@/lib/plans/grocery";
@@ -124,6 +125,15 @@ export function IngredientLibrary({ onClose }: { onClose: () => void }) {
   useEffect(() => {
     householdSupplementNames();
     seedRestock([...plateIngredientNames(), ...householdSupplementNames().filter((name) => getIngredient(name))]);
+    const refresh = () => setTick((value) => value + 1);
+    window.addEventListener("restock-tags", refresh);
+    window.addEventListener("food-tags", refresh);
+    window.addEventListener("supplement-tags", refresh);
+    return () => {
+      window.removeEventListener("restock-tags", refresh);
+      window.removeEventListener("food-tags", refresh);
+      window.removeEventListener("supplement-tags", refresh);
+    };
   }, []);
 
   const onToggle = (name: string) => {
@@ -458,6 +468,21 @@ function IngredientTags({ name, bap, onBap }: { name: string; bap: boolean; onBa
   const [supplement, setSupplementOn] = useState(() => isSupplement(name));
   const [custom, setCustom] = useState("");
   const choices = foodChoices().includes(food) ? foodChoices() : [food, ...foodChoices()];
+  useEffect(() => {
+    const sync = () => {
+      setFood(foodTag(name));
+      setRestockOn(isRestock(name));
+      setSupplementOn(isSupplement(name));
+    };
+    window.addEventListener("food-tags", sync);
+    window.addEventListener("restock-tags", sync);
+    window.addEventListener("supplement-tags", sync);
+    return () => {
+      window.removeEventListener("food-tags", sync);
+      window.removeEventListener("restock-tags", sync);
+      window.removeEventListener("supplement-tags", sync);
+    };
+  }, [name]);
   const applyFood = (value: string) => {
     const next = value.trim();
     if (!next) return;
@@ -951,11 +976,18 @@ function Directory({ title, count, onClose, toolbar, children }: { title: string
 
 function IngredientFacts({ item, onPriced }: { item: SourcedIngredient; onPriced: () => void }) {
   const [form, setForm] = useState(() => editFrom(item));
+  const [place, setPlace] = useState(() => inPersonStore(item.name));
   const [message, setMessage] = useState("");
   useEffect(() => {
     setForm(editFrom(item));
+    setPlace(inPersonStore(item.name));
     setMessage("");
   }, [item]);
+  useEffect(() => {
+    const sync = () => setPlace(inPersonStore(item.name));
+    window.addEventListener("in-person-stores", sync);
+    return () => window.removeEventListener("in-person-stores", sync);
+  }, [item.name]);
   const set = (key: keyof IngredientEdit, value: string) => {
     setForm((current) => ({ ...current, [key]: value }));
     setMessage("");
@@ -1009,6 +1041,21 @@ function IngredientFacts({ item, onPriced }: { item: SourcedIngredient; onPriced
       }}
     >
       <p className="text-xs text-muted">Recipes stay linked to this ingredient. These numbers are what they use.</p>
+      {place ? <p className="text-sm font-semibold">In person · {place}</p> : null}
+      <label className="flex flex-col gap-1 text-xs text-muted">
+        Buy in person at
+        <input
+          value={place}
+          onChange={(event) => setPlace(event.target.value)}
+          onBlur={(event) => {
+            const value = event.target.value;
+            setPlace(value);
+            void rememberInPerson(item.name, value);
+          }}
+          placeholder="Store, not an online order"
+          className="h-11 rounded-2xl border border-line bg-bg px-3 text-sm text-ink outline-none focus:border-tomato"
+        />
+      </label>
       <Field label="Full name" value={form.fullName} onChange={(value) => set("fullName", value)} />
       <Field label="Brand" value={form.brand} onChange={(value) => set("brand", value)} />
       <Field label="Package size" value={form.size} onChange={(value) => set("size", value)} />

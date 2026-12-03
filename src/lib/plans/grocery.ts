@@ -4,6 +4,7 @@ import { recipeWithoutSwaps } from "@/lib/plans/gce";
 import { formatAmount, formatTsp, parseAmount } from "@/lib/recipes/amount";
 import type { Recipe } from "@/lib/recipes/types";
 import { getIngredient, listIngredients, shopLink, type SourcedIngredient } from "@/lib/sourced";
+import { inPersonStore } from "@/lib/sourced/tags";
 import { libraryServings, spoonLabel } from "@/lib/sourced/convert";
 import { mealScale, recipeFromLines, smoothedServings, usedLibraryServings } from "@/lib/sourced/meal";
 
@@ -14,6 +15,8 @@ export interface GroceryLine {
   packages: number;
   extra?: boolean;
   source?: string;
+  /** Where to buy this in person, instead of the online link. */
+  inPerson?: string;
 }
 
 export interface GroceryList {
@@ -38,6 +41,7 @@ export interface GroceryRow {
   packagePrice: number;
   packages: number;
   batchNote?: string;
+  inPerson?: string;
 }
 
 const CATEGORY_ORDER = ["Meat", "Dairy", "Fats", "Produce", "Pantry", "Other"];
@@ -89,7 +93,12 @@ export function aisle(name: string): { category: string; sub: string } {
 export function packagesFor(servings: number, perPackage: number | null): number {
   const size = perPackage && perPackage > 0 ? perPackage : 1;
   if (servings <= 0) return 0;
-  return Math.max(1, Math.ceil(servings / size - 1e-6));
+  const raw = servings / size;
+  const whole = Math.round(raw);
+  // Amounts are often stored to 2 decimals. 10.125 servings becomes 10.13,
+  // which is a hair over one package and used to ceil into an extra unit.
+  if (whole >= 1 && Math.abs(servings - whole * size) <= 0.0051) return whole;
+  return Math.max(1, Math.ceil(raw - 1e-9));
 }
 
 export function packLabel(row: Pick<GroceryRow, "name" | "product" | "packageSize" | "sub">, count: number): string {
@@ -138,7 +147,7 @@ export function parentBuy(name: string, wanted: number): { count: number; price:
   const item = getIngredient(name);
   if (!item) return null;
   const per = item.servingsPerPackage && item.servingsPerPackage > 0 ? item.servingsPerPackage : 1;
-  const count = wanted > 0 ? Math.max(1, Math.ceil(wanted / per - 1e-9)) : 1;
+  const count = wanted > 0 ? Math.max(1, packagesFor(wanted, per)) : 1;
   const row = extraRow(name, count);
   if (!row) return null;
   const measure = parseServingAmount(item.servingSize);
@@ -330,7 +339,11 @@ function compareRows(a: GroceryRow, b: GroceryRow): number {
 export function stampGrocerySources(lists: GroceryList[]): GroceryList[] {
   return lists.map((list) => ({
     ...list,
-    lines: list.lines.map((line) => ({ ...line, source: ingredientSource(line.name) || line.source || "" })),
+    lines: list.lines.map((line) => ({
+      ...line,
+      source: ingredientSource(line.name) || line.source || "",
+      inPerson: inPersonStore(line.name),
+    })),
   }));
 }
 

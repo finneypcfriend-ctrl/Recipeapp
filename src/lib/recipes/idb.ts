@@ -1,6 +1,7 @@
 import type { MacroGoals, MealPlan, PersonGroup, PlanDefaults, SavedMacroGoal, SavedPerson } from "@/lib/plans/model";
 import { datedName, defaultMacroName, EMPTY_GOALS, householdGoal, todayKey } from "@/lib/plans/model";
 import { stampGrocerySources, type GroceryList } from "@/lib/plans/grocery";
+import { setInPersonStore } from "@/lib/sourced/tags";
 import type { MacroLog } from "@/lib/plans/logs";
 import { emitCloud } from "@/lib/cloud/bridge";
 
@@ -116,6 +117,13 @@ export async function writeGroceryLists(lists: GroceryList[]): Promise<void> {
   }).then(() => {
     emitCloud({ groceryLists: stamped });
   });
+}
+
+/** Saves the in-person store on the ingredient and copies it onto any grocery list that already has that item. */
+export async function rememberInPerson(name: string, place: string): Promise<void> {
+  setInPersonStore(name, place);
+  const lists = await readGroceryLists();
+  if (lists.some((list) => list.lines.some((line) => line.name === name))) await writeGroceryLists(lists);
 }
 
 export async function readSavedPeople(): Promise<SavedPerson[]> {

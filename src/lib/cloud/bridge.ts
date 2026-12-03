@@ -21,6 +21,8 @@ export interface CloudPatch {
   meatStars?: string[];
   toppingStars?: ToppingStars[];
   leftovers?: PlanBatch[];
+  /** Ingredient name to the store where it should be bought in person. */
+  inPersonStores?: Record<string, string>;
 }
 
 let sink: ((patch: CloudPatch) => void) | null = null;

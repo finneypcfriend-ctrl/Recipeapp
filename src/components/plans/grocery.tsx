@@ -1,4 +1,4 @@
-import { Check, ChevronDown, ShoppingCart } from "lucide-react";
+import { Check, ChevronDown, MapPin, ShoppingCart } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   collectUsage,
@@ -20,8 +20,8 @@ import { CLOUD_EVENT } from "@/lib/cloud/sync";
 import { datedName, todayKey, type MealPlan, type PlanRoute } from "@/lib/plans/model";
 import { householdSupplementNames } from "@/lib/plans/supplements";
 import { groupPlateNames, plateIngredientNames } from "@/components/plans/plate";
-import { restockNames, seedRestock } from "@/lib/sourced/tags";
-import { readGroceryLists, writeGroceryLists } from "@/lib/recipes/idb";
+import { restockNames, seedRestock, inPersonStore } from "@/lib/sourced/tags";
+import { readGroceryLists, rememberInPerson, writeGroceryLists } from "@/lib/recipes/idb";
 import type { Recipe } from "@/lib/recipes/types";
 import { getIngredient, ingredientTitle, searchIngredients, type SourcedIngredient } from "@/lib/sourced";
 
@@ -63,6 +63,7 @@ export function ShopCheckout({
   const [pulse, setPulse] = useState(false);
   const [plateOpen, setPlateOpen] = useState(false);
   const [openCats, setOpenCats] = useState<string[]>([]);
+  const [restockTick, setRestockTick] = useState(0);
   const cartOpen = cartOpenProp ?? cartOpenState;
   const setCartOpen = (open: boolean) => {
     onCartOpen?.(open);
@@ -77,7 +78,13 @@ export function ShopCheckout({
     }
     if (!restockList) return [];
     return plateIngredientNames().slice().sort((a, b) => ingredientTitle(a).localeCompare(ingredientTitle(b), undefined, { sensitivity: "base" }));
-  }, [restock, restockList]);
+  }, [restock, restockList, restockTick]);
+
+  useEffect(() => {
+    const refresh = () => setRestockTick((value) => value + 1);
+    window.addEventListener("restock-tags", refresh);
+    return () => window.removeEventListener("restock-tags", refresh);
+  }, []);
 
   useEffect(() => {
     setPackages(Object.fromEntries(rows.map((row) => [row.name, existing?.lines.find((line) => line.name === row.name)?.packages ?? row.packages])));
@@ -149,6 +156,33 @@ export function ShopCheckout({
     if (!restock) setQuery("");
   };
   const cartTotal = extras.reduce((sum, item) => sum + (item.wanted > 0 ? parentBuy(item.name, item.wanted)?.price ?? 0 : 0), 0);
+  const addMarked = (source: HTMLElement) => {
+    const names = [...plateShown, ...otherHits.map((item) => item.name)];
+    const ready = names.filter((name) => {
+      const saved = extras.find((item) => item.name === name);
+      const shown = draft[name] ?? saved?.wanted ?? 0;
+      const dirty = saved != null && draft[name] != null && draft[name] !== saved.wanted;
+      return shown > 0 && (saved == null || dirty);
+    });
+    if (!ready.length) return;
+    setExtras((current) => {
+      let next = current;
+      for (const name of ready) {
+        const wanted = draft[name] ?? next.find((row) => row.name === name)?.wanted ?? 0;
+        const row = { name, wanted };
+        next = next.some((item) => item.name === name) ? next.map((item) => (item.name === name ? row : item)) : [row, ...next];
+      }
+      return next;
+    });
+    setDraft((current) => {
+      const next = { ...current };
+      for (const name of ready) delete next[name];
+      return next;
+    });
+    flyToCart(source);
+    setPulse(true);
+    window.setTimeout(() => setPulse(false), 420);
+  };
   const commitFrom = (name: string, wanted: number, source?: HTMLElement) => {
     addExtra(name, wanted);
     if (source) flyToCart(source);
@@ -319,6 +353,9 @@ export function ShopCheckout({
           })}
           {needle && !plateShown.length && !otherHits.length ? <p className="text-sm text-muted">Nothing in the library matches that.</p> : null}
           {!plateNames.length && !needle ? <p className="text-sm text-muted">No plate ingredients yet. Search to add something.</p> : null}
+          <button type="button" onClick={(event) => addMarked(event.currentTarget)} className="h-11 rounded-full bg-tomato text-sm font-semibold text-tomato-ink">
+            Add all
+          </button>
         </div>
       ) : null}
       {extraRows.length && !restock ? (
@@ -504,7 +541,10 @@ function AddChoice({
   return (
     <article className="flex flex-col gap-2 rounded-card border border-line bg-surface px-3 py-2">
       <div className="flex items-start gap-2">
-        <span className="min-w-0 flex-1 pt-1.5 text-sm font-semibold">{ingredientTitle(name)}</span>
+        <div className="min-w-0 flex-1">
+          <span className="block pt-1.5 text-sm font-semibold">{ingredientTitle(name)}</span>
+          <InPersonMark name={name} />
+        </div>
         <div className="flex shrink-0 flex-col items-end">
           <button
             type="button"
@@ -523,6 +563,46 @@ function AddChoice({
       </div>
       <ParentPackage name={name} wanted={wanted} onWanted={onWanted} zero alert={warn} />
     </article>
+  );
+}
+
+function InPersonMark({ name }: { name: string }) {
+  const [place, setPlace] = useState(() => inPersonStore(name));
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const sync = () => setPlace(inPersonStore(name));
+    window.addEventListener("in-person-stores", sync);
+    return () => window.removeEventListener("in-person-stores", sync);
+  }, [name]);
+  return (
+    <div className="mt-1">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-label={place ? `Buy in person at ${place}` : "Set an in-person store"}
+        onClick={() => setOpen((value) => !value)}
+        className={`inline-flex size-8 items-center justify-center rounded-full border ${place ? "border-tomato bg-tomato text-tomato-ink" : "border-line text-muted"}`}
+      >
+        <MapPin className="size-3.5" />
+      </button>
+      {place && !open ? <p className="mt-1 text-xs font-semibold">In person · {place}</p> : null}
+      {open ? (
+        <label className="mt-2 flex flex-col gap-1 text-xs text-muted">
+          Buy in person at
+          <input
+            value={place}
+            onChange={(event) => setPlace(event.target.value)}
+            onBlur={(event) => {
+              const value = event.target.value;
+              setPlace(value);
+              void rememberInPerson(name, value);
+            }}
+            placeholder="Store, not an online order"
+            className="h-11 rounded-2xl border border-line bg-bg px-3 text-sm text-ink outline-none focus:border-tomato"
+          />
+        </label>
+      ) : null}
+    </div>
   );
 }
 
@@ -552,7 +632,10 @@ function RestockCart({
         items.map((item) => (
           <article key={item.name} className="rounded-card border border-line bg-surface px-3 py-3">
             <div className="flex items-start justify-between gap-2">
-              <p className="text-sm font-semibold">{ingredientTitle(item.name)}</p>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-semibold">{ingredientTitle(item.name)}</p>
+                <InPersonMark name={item.name} />
+              </div>
               <button type="button" onClick={() => onRemove(item.name)} className="text-sm font-semibold text-muted">
                 Remove
               </button>
@@ -606,7 +689,7 @@ function ParentPackage({ name, wanted, onWanted, zero = false, alert = false }: 
         alert={alert}
         onChange={(next) => {
           const packages = Math.max(zero ? 0 : 1, Math.round(next));
-          onWanted(packages <= 0 ? 0 : roundQty(packages * pack.servings));
+          onWanted(packages <= 0 ? 0 : packages * pack.servings);
         }}
       />
       <span className="text-sm font-semibold">
@@ -677,7 +760,7 @@ function WantAndPackage({ name, wanted, onWanted }: { name: string; wanted: numb
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
       <AmountField value={shown} unit={measure.unit} onChange={(amount) => onWanted(amount <= 0 ? 0 : amount / measure.each)} />
       <div className="flex items-center gap-2">
-        <AmountField value={buy.count} min={1} onChange={(count) => onWanted(roundQty(Math.max(1, count) * pack.servings))} />
+        <AmountField value={buy.count} min={1} onChange={(count) => onWanted(Math.max(1, Math.round(count)) * pack.servings)} />
         <span className="text-sm font-semibold">
           {pack.name}
           <span className="mt-0.5 block tabular-nums text-muted">{money(buy.price)}</span>
@@ -862,14 +945,14 @@ function PurchaseList({ list, restock = false, onUpdate }: { list: GroceryList; 
         <section className="flex flex-col gap-2">
           {restock ? null : <h3 className="font-display text-lg font-semibold">Single items</h3>}
           {addedRows.map((row) => (
-            <GroceryCard key={row.name} row={row} />
+            <GroceryCard key={row.name} row={row} inPerson={list.lines.find((line) => line.name === row.name)?.inPerson} />
           ))}
         </section>
       ) : null}
       {rows.length ? (
         <ul className="flex flex-col gap-2">
           {rows.map((row) => (
-            <GroceryCard key={row.name} row={row} />
+            <GroceryCard key={row.name} row={row} inPerson={list.lines.find((line) => line.name === row.name)?.inPerson} />
           ))}
         </ul>
       ) : addedRows.length ? null : (
@@ -879,10 +962,12 @@ function PurchaseList({ list, restock = false, onUpdate }: { list: GroceryList; 
   );
 }
 
-function GroceryCard({ row }: { row: GroceryRow }) {
+function GroceryCard({ row, inPerson = "" }: { row: GroceryRow; inPerson?: string }) {
+  const place = inPerson || inPersonStore(row.name);
   return (
     <li className="rounded-card border border-line bg-surface px-3 py-3">
       <p className="text-sm font-semibold">{row.name}</p>
+      {place ? <p className="mt-0.5 text-sm font-semibold">In person · {place}</p> : null}
       <p className="mt-0.5 text-sm text-muted">{row.usedLabel === "Added" ? "Added" : `${row.usedLabel} used`}</p>
       <p className="mt-0.5 text-sm text-muted">{productTitle(row.product)}</p>
       <p className="mt-1 flex items-baseline justify-between gap-3 text-sm tabular-nums">

@@ -63,6 +63,16 @@ export function ensureSupplementTags() {
   seedSupplements(seeded);
 }
 
+export function applyAccountSupplements(names: string[]) {
+  const cleaned = [...new Set(names.filter((name) => typeof name === "string" && name.trim()))];
+  replaceSupplementTags(cleaned);
+  const current = loadSupplements();
+  const starred = new Set(current.filter((item) => item.kind === "ingredient" && item.starred).map((item) => item.name));
+  const ingredients: SupplementItem[] = cleaned.map((name) => ({ kind: "ingredient", name, starred: starred.has(name) }));
+  const sides = current.filter((item) => item.kind !== "ingredient");
+  saveSupplements(ensurePreferred([...ingredients, ...sides]));
+}
+
 export function tagSupplement(name: string, on: boolean) {
   ensureSupplementTags();
   setSupplement(name, on);
